@@ -24,7 +24,7 @@ export const profile = {
 };
 
 export type Highlight = {
-  id: "grid" | "synone" | "starter" | "school-os";
+  id: "grid" | "synone" | "studia" | "synapse" | "starter" | "school-os";
   name: string;
   label: string;
   year: string;
@@ -86,6 +86,49 @@ export const highlights: Highlight[] = [
       ["License", "MIT / Apache-2.0"],
     ],
     github: "https://github.com/shabirkhan-dev/personal-os",
+  },
+  {
+    id: "studia",
+    name: "Studia",
+    label: "Study workspace",
+    year: "2026",
+    isNew: true,
+    image: "/projects/studia-library.webp",
+    screens: [
+      "/projects/studia-schedule.webp",
+      "/projects/studia-analytics.webp",
+      "/projects/studia-focus.webp",
+    ],
+    about: [
+      "A local-first, offline study workspace for students: organize courses, readings and links, plan your week, review with spaced repetition, and track your streak, with no account and no server",
+      "Offline-first PWA that installs on iOS, Android and desktop; everything stays in the browser, in IndexedDB on the device",
+    ],
+    facts: [
+      ["Role", "Author"],
+      ["Stack", "React, Vite, IndexedDB"],
+      ["License", "MIT"],
+    ],
+    github: "https://github.com/shabirkhan-dev/studia",
+    live: "https://studia.rabtx.dev",
+  },
+  {
+    id: "synapse",
+    name: "Synapse",
+    label: "AI platform",
+    year: "2026",
+    isNew: true,
+    image: "/projects/synapse-documents.webp",
+    about: [
+      "An AI platform monorepo — ingestion, knowledge, retrieval, generation and evaluation — on Bun workspaces and Turborepo",
+      "A Bun + Hono API with RAG on pgvector and streaming tool-calling chat, a background worker on pg-boss, and a Next.js console",
+    ],
+    facts: [
+      ["Role", "Author"],
+      ["Stack", "Bun, Hono, Next.js, PostgreSQL, Turborepo"],
+      ["Status", "In development"],
+      ["License", "MIT / Apache-2.0"],
+    ],
+    github: "https://github.com/shabirkhan-dev/synapse",
   },
   {
     id: "starter",
