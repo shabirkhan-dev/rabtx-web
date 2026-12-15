@@ -2,6 +2,7 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://shabirkhan.rabtx.dev";
 
 export const links = {
+  rabtx: "https://rabtx.dev",
   grid: "https://grid.rabtx.dev",
   github: "https://github.com/shabirkhan-dev",
   linkedin: "https://linkedin.com/in/shabirkhan23",
@@ -15,7 +16,7 @@ export const profile = {
   location: "Islamabad, Pakistan",
   availability: "Open to full-time and contract work",
   introduction:
-    "Hi, I’m Shabir Khan, a senior full-stack engineer in Islamabad. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. Today I lead frontend development for Auspira at Nexora AI. I’m also building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.",
+    "Hi, I’m Shabir Khan, a senior full-stack engineer in Islamabad. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.",
   description:
     "Senior full-stack engineer in Islamabad with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.",
 };
@@ -196,23 +197,23 @@ export type Job = {
   to: string;
 };
 
-/** Newest first, by start year. */
+/** Current roles first, then past roles by end date. */
 export const work: Job[] = [
-  {
-    company: "Nexora AI",
-    role: "Senior Frontend Lead",
-    type: "Contract",
-    summary: "Built shared components for Auspira that helped cut duplicate code by over 50%.",
-    from: "2026",
-    to: "Now",
-  },
   {
     company: "RabtX",
     logo: "/companies/rabtx.png",
     role: "Founder and Lead Engineer",
     summary: "Launched Grid in public beta. Built the web app, API and Rust runner.",
-    from: "2025",
+    from: "Jul 2025",
     to: "Now",
+  },
+  {
+    company: "Nexora AI",
+    role: "Senior Frontend Lead",
+    type: "Contract",
+    summary: "Built shared components for Auspira that helped cut duplicate code by over 50%.",
+    from: "Aug",
+    to: "Nov 2026",
   },
   {
     company: "Kansai Group",

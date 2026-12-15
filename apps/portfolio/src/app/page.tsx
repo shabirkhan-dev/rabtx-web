@@ -63,7 +63,8 @@ function Intro() {
           <Mark delay={0.95}>35% faster</Mark>.
         </p>
         <p className="focus-in" style={{ "--delay": "0.3s" } as React.CSSProperties}>
-          I lead the frontend of <span className={strong}>Auspira</span> at Nexora AI and build{" "}
+          I founded{" "}
+          <a className={`${strong} underline decoration-faint/60 underline-offset-4`} href={links.rabtx}>RabtX</a>, where I’m building{" "}
           <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
@@ -274,7 +275,7 @@ const personJsonLd = {
   email: links.email.replace("mailto:", ""),
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
   worksFor: work.filter((job) => job.to === "Now").map((job) => ({ "@type": "Organization", name: job.company })),
-  sameAs: [links.github, links.linkedin, "https://rabtx.dev"],
+  sameAs: [links.github, links.linkedin, links.rabtx],
   knowsAbout: skills.flatMap(({ items }) => items.map((skill) => skill.name)),
 };
 

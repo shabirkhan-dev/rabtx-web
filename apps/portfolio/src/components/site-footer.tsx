@@ -2,6 +2,7 @@ import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { Github, Linkedin } from "@/components/brand-icons";
 import { links, profile } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
+import { LocalTime } from "@/components/local-time";
 import { IslamabadSkyline } from "@/components/islamabad-skyline";
 
 const social = [
@@ -12,7 +13,7 @@ const social = [
 
 export function SiteFooter() {
   return (
-    <footer>
+    <footer id="contact" className="scroll-mt-8">
       <SectionTitle>Let’s talk</SectionTitle>
       <p className="mt-2 max-w-[440px] text-[15px] leading-6 text-pretty text-muted">
         {profile.availability}. I can work remotely, join a hybrid team or relocate.
@@ -45,7 +46,7 @@ export function SiteFooter() {
       <IslamabadSkyline />
       <div className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted">
         <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p>{profile.location}</p>
+        <p className="inline-flex items-baseline gap-2">Islamabad <LocalTime /></p>
       </div>
     </footer>
   );
