@@ -1,8 +1,8 @@
-/** The single 550px column every page sits in, from the Figma frames. */
-export function PageColumn({ children }: { children: React.ReactNode }) {
+/** Give the home project grid extra space while keeping the Lab reading width. */
+export function PageColumn({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
     <div className="overflow-x-clip">
-      <main className="mx-auto flex w-full max-w-[590px] flex-col px-5 pt-10 pb-36 md:pt-[88px] md:pb-40">
+      <main className={`mx-auto flex w-full flex-col px-5 pt-10 pb-36 md:pb-40 ${wide ? "max-w-[680px] md:pt-16" : "max-w-[590px] md:pt-[88px]"}`}>
         {children}
       </main>
     </div>

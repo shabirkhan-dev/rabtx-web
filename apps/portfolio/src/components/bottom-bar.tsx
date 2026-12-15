@@ -13,9 +13,9 @@ import {
 import { links } from "@/data/profile";
 
 const sections: { id: string; label: string; icon: IconSvgElement }[] = [
-  { id: "highlights", label: "Highlights", icon: StarsIcon },
+  { id: "highlights", label: "Projects", icon: StarsIcon },
+  { id: "work", label: "Experience", icon: Briefcase01Icon },
   { id: "lab", label: "Lab", icon: TestTube01Icon },
-  { id: "work", label: "Work", icon: Briefcase01Icon },
   { id: "skills", label: "Skills", icon: Layers01Icon },
   { id: "writing", label: "Writing", icon: QuillWrite02Icon },
 ];
@@ -75,7 +75,7 @@ export function BottomBar() {
       aria-label="Sections"
       className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-2 min-[384px]:px-5"
     >
-      <div className="pointer-events-auto flex w-full max-w-[550px] items-center justify-between gap-2 min-[384px]:gap-3">
+      <div className="pointer-events-auto flex w-full max-w-[640px] items-center justify-between gap-2 min-[384px]:gap-3">
         <ul className={`relative flex items-center rounded-full p-1.5 ${glass}`}>
           <li
             aria-hidden="true"

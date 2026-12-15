@@ -14,6 +14,8 @@ export const profile = {
   role: "Senior Full-Stack Engineer",
   location: "Islamabad, Pakistan",
   availability: "Open to full-time and contract work",
+  introduction:
+    "Hi, I’m Shabir Khan, a senior full-stack engineer in Islamabad. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. Today I lead frontend development for Auspira at Nexora AI. I’m also building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.",
   description:
     "Senior full-stack engineer in Islamabad with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.",
 };
@@ -22,6 +24,8 @@ export type Highlight = {
   id: "grid" | "synone" | "studia" | "synapse" | "starter" | "school-os";
   name: string;
   label: string;
+  preview: string;
+  building?: boolean;
   year: string;
   isNew?: boolean;
   /** Product screenshot in public/projects, shown on the card and first in the dialog. */
@@ -40,6 +44,8 @@ export const highlights: Highlight[] = [
     id: "grid",
     name: "Grid",
     label: "Workspace for AI coding agents",
+    preview: "Assign work to AI agents and review their changes from your phone.",
+    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/grid-board.webp",
@@ -70,6 +76,8 @@ export const highlights: Highlight[] = [
     id: "synone",
     name: "Synone",
     label: "Offline daily planner",
+    preview: "Plan meals, workouts and spending on one calendar, even offline.",
+    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/synone-today.webp",
@@ -94,6 +102,7 @@ export const highlights: Highlight[] = [
     id: "studia",
     name: "Studia",
     label: "Offline study planner",
+    preview: "Organize course notes and schedule reviews with spaced repetition.",
     year: "2026",
     isNew: true,
     image: "/projects/studia-library.webp",
@@ -118,9 +127,10 @@ export const highlights: Highlight[] = [
     id: "synapse",
     name: "Synapse",
     label: "Document search with citations",
+    preview: "Ask questions about your documents and check the source of each answer.",
     year: "2026",
     isNew: true,
-    image: "/projects/synapse-documents.webp",
+    image: "/projects/synapse-chat.webp",
     about: [
       "Synapse lets teams ask questions about their own documents and follow each citation back to the exact passage behind the answer.",
       "I split document processing into a background worker and built an inspector to compare keyword, vector and hybrid search results for the same question.",
@@ -137,6 +147,7 @@ export const highlights: Highlight[] = [
     id: "starter",
     name: "Starter",
     label: "SaaS starter for web and mobile",
+    preview: "Start a SaaS product with web, mobile and API projects already connected.",
     year: "2025",
     image: "/projects/starter.webp",
     about: [
@@ -155,6 +166,8 @@ export const highlights: Highlight[] = [
     id: "school-os",
     name: "School OS",
     label: "Attendance and school management",
+    preview: "Manage attendance, homework and student records across schools.",
+    building: true,
     year: "2025",
     image: "/projects/school-os.webp",
     screens: ["/projects/school-os-students.webp"],
@@ -173,6 +186,8 @@ export const highlights: Highlight[] = [
 
 export type Job = {
   company: string;
+  initials: string;
+  badge: string;
   role: string;
   /** Shown next to the role when it is not a full-time job. */
   type?: "Contract" | "Part-time";
@@ -186,45 +201,57 @@ export type Job = {
 export const work: Job[] = [
   {
     company: "Nexora AI",
+    initials: "N",
+    badge: "bg-violet-200 text-violet-950",
     role: "Senior Frontend Lead",
     type: "Contract",
-    summary: "I lead frontend development for Auspira, a UK contract management platform. Shared components and feature modules cut duplicated code by more than 50%.",
+    summary: "Built shared components for Auspira that helped cut duplicate code by over 50%.",
     from: "2026",
     to: "Now",
   },
   {
     company: "RabtX",
+    initials: "RX",
+    badge: "bg-foreground text-background",
     role: "Founder and Lead Engineer",
-    summary: "I launched Grid in public beta and built its web app, API and Rust runner. I also manage deployments and releases.",
+    summary: "Launched Grid in public beta. Built the web app, API and Rust runner.",
     from: "2025",
     to: "Now",
   },
   {
     company: "Kansai Group",
+    initials: "K",
+    badge: "bg-rose-200 text-rose-950",
     role: "Frontend Engineer, Web and Mobile",
     type: "Part-time",
-    summary: "I built web and mobile apps for an Osaka car exporter. Returning only the data each screen needed cut API response sizes by 50%.",
+    summary: "Built vehicle listings and an Expo app for an Osaka exporter. Cut API response sizes by 50%.",
     from: "2024",
     to: "2026",
   },
   {
     company: "Excelorithm",
+    initials: "EX",
+    badge: "bg-sky-200 text-sky-950",
     role: "Lead Frontend Engineer",
-    summary: "I led the frontend rebuild of BullseyeEngagement. Caching and smaller bundles helped key pages load 35% faster. Redesigning how the app fetched data reduced server load by 20%.",
+    summary: "Led the BullseyeEngagement rebuild. Key pages loaded 35% faster and server load fell 20%.",
     from: "2023",
     to: "2025",
   },
   {
     company: "Revoxai",
+    initials: "R",
+    badge: "bg-amber-200 text-amber-950",
     role: "Senior Full-Stack Developer",
-    summary: "I built the Next.js interface and Node.js APIs for an e-learning platform, connected its AI services and deployed it to production.",
+    summary: "Connected a Next.js learning platform to AI services through Node.js APIs.",
     from: "2021",
     to: "2023",
   },
   {
     company: "Freelance",
+    initials: "</>",
+    badge: "bg-surface text-muted",
     role: "Software Developer",
-    summary: "I built web and mobile apps for clients on Fiverr and through direct contracts.",
+    summary: "Built web and mobile apps for direct clients and customers on Fiverr.",
     from: "2018",
     to: "2021",
   },
