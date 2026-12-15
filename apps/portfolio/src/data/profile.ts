@@ -186,8 +186,7 @@ export const highlights: Highlight[] = [
 
 export type Job = {
   company: string;
-  initials: string;
-  badge: string;
+  logo?: string;
   role: string;
   /** Shown next to the role when it is not a full-time job. */
   type?: "Contract" | "Part-time";
@@ -201,8 +200,6 @@ export type Job = {
 export const work: Job[] = [
   {
     company: "Nexora AI",
-    initials: "N",
-    badge: "bg-violet-200 text-violet-950",
     role: "Senior Frontend Lead",
     type: "Contract",
     summary: "Built shared components for Auspira that helped cut duplicate code by over 50%.",
@@ -211,8 +208,7 @@ export const work: Job[] = [
   },
   {
     company: "RabtX",
-    initials: "RX",
-    badge: "bg-foreground text-background",
+    logo: "/companies/rabtx.png",
     role: "Founder and Lead Engineer",
     summary: "Launched Grid in public beta. Built the web app, API and Rust runner.",
     from: "2025",
@@ -220,8 +216,7 @@ export const work: Job[] = [
   },
   {
     company: "Kansai Group",
-    initials: "K",
-    badge: "bg-rose-200 text-rose-950",
+    logo: "/companies/kansai.png",
     role: "Frontend Engineer, Web and Mobile",
     type: "Part-time",
     summary: "Built vehicle listings and an Expo app for an Osaka exporter. Cut API response sizes by 50%.",
@@ -230,8 +225,7 @@ export const work: Job[] = [
   },
   {
     company: "Excelorithm",
-    initials: "EX",
-    badge: "bg-sky-200 text-sky-950",
+    logo: "/companies/excelorithm.png",
     role: "Lead Frontend Engineer",
     summary: "Led the BullseyeEngagement rebuild. Key pages loaded 35% faster and server load fell 20%.",
     from: "2023",
@@ -239,8 +233,6 @@ export const work: Job[] = [
   },
   {
     company: "Revoxai",
-    initials: "R",
-    badge: "bg-amber-200 text-amber-950",
     role: "Senior Full-Stack Developer",
     summary: "Connected a Next.js learning platform to AI services through Node.js APIs.",
     from: "2021",
@@ -248,8 +240,6 @@ export const work: Job[] = [
   },
   {
     company: "Freelance",
-    initials: "</>",
-    badge: "bg-surface text-muted",
     role: "Software Developer",
     summary: "Built web and mobile apps for direct clients and customers on Fiverr.",
     from: "2018",

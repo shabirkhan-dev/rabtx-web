@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, FileText, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, FileText, Mail } from "lucide-react";
 import { ClickSound, ListenIntro } from "@/components/intro-audio";
 import { Github } from "@/components/brand-icons";
 import { links, profile, siteUrl, skills, work } from "@/data/profile";
@@ -172,7 +172,6 @@ function Work() {
       <div className="mb-6 flex items-center gap-4">
         <SectionTitle>Experience</SectionTitle>
         <span className="dotted-t h-0.5 flex-1" aria-hidden />
-        <span className="font-mono text-xs text-muted">{work.at(-1)?.from} — Now</span>
       </div>
       <ol>
         {work.map((job) => (
@@ -180,12 +179,19 @@ function Work() {
             {job !== work.at(-1) && (
               <span aria-hidden className="absolute top-11 bottom-1.5 left-[19px] w-px bg-line" />
             )}
-            <span
-              aria-hidden
-              className={`grid size-10 shrink-0 place-items-center rounded-full font-mono text-sm font-semibold tracking-tight ${job.badge}`}
-            >
-              {job.initials}
-            </span>
+            {job.logo ? (
+              <Image
+                src={job.logo}
+                alt=""
+                width={40}
+                height={40}
+                className="size-10 shrink-0 rounded-xl bg-white object-contain"
+              />
+            ) : (
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-muted">
+                {job.company === "Freelance" ? <BriefcaseBusiness size={19} /> : <Building2 size={19} />}
+              </span>
+            )}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <h3 className="font-medium tracking-tight">{job.company}</h3>
