@@ -55,12 +55,8 @@ export function Highlights() {
         </div>
       </section>
       <section id="highlights" className="mt-7 scroll-mt-16" aria-labelledby="projects-title">
-        <div className="mb-5 flex items-center gap-4">
-          <SectionTitle><span id="projects-title">Projects</span></SectionTitle>
-          <span className="dotted-t h-0.5 flex-1" aria-hidden />
-          <span className="font-mono text-xs text-muted">{String(highlights.length).padStart(2, "0")}</span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
+        <SectionTitle><span id="projects-title">Projects</span></SectionTitle>
+        <div className="mt-5 grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
           {highlights.map((project, i) => (
             <button
               type="button"

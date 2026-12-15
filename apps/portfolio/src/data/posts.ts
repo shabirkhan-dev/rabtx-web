@@ -18,7 +18,7 @@ export type Post = {
 
 /**
  * Posts with a small cover in public/writing/{slug}.webp, cut from the rabtx.dev cover at 160x128.
- * A post that is not listed gets the plain tile.
+ * Posts without a local cover are shown as text links.
  */
 const THUMBNAILS = new Set([
   "architecture-for-the-agent-era",

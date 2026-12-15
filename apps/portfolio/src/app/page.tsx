@@ -10,7 +10,6 @@ import { Highlights } from "@/components/highlights";
 import { PageColumn, SectionTitle } from "@/components/page-column";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { iconButton } from "@/lib/icon-button";
 import { LabList } from "@/components/lab/lab-list";
 import Link from "next/link";
 
@@ -103,43 +102,60 @@ function Intro() {
   );
 }
 
+const postDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 async function Writing() {
-  const posts = await getPosts();
+  const posts = (await getPosts()).slice(0, 4);
   if (posts.length === 0) return null;
+
   return (
-    <section id="writing" className="flex scroll-mt-16 flex-col">
-      <SectionTitle>Writing</SectionTitle>
-      <div className="h-4" />
-      {posts.map((post) => (
+    <section id="writing" className="scroll-mt-16">
+      <div className="flex items-center justify-between gap-4">
+        <SectionTitle>Writing</SectionTitle>
         <a
-          key={post.slug}
-          href={post.url}
-          className="reveal group dotted-t flex items-center gap-4 py-4 last:dotted-y"
+          href="https://rabtx.dev/writing"
+          className="inline-flex min-h-11 items-center gap-1 text-sm text-muted transition-colors hover-capable:hover:text-foreground"
         >
-          {post.thumbnail ? (
-            <Image
-              src={post.thumbnail}
-              alt={`Cover image for ${post.title}`}
-              width={80}
-              height={64}
-              sizes="80px"
-              className="h-16 w-20 shrink-0 rounded-lg object-cover"
-            />
-          ) : (
-            <span className="h-16 w-20 shrink-0 rounded-lg bg-linear-to-r from-raised to-chip" />
-          )}
-          <div className="flex flex-1 flex-col gap-1 text-sm leading-5 sm:text-base sm:leading-6">
-            <p className="font-medium text-foreground">{post.title}</p>
-            <p className="max-w-[400px] text-muted">{post.excerpt}</p>
-          </div>
-          <span
-            className={`${iconButton} group-hover:bg-raised group-hover:text-foreground`}
-            aria-hidden="true"
-          >
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-          </span>
+          All posts <ArrowUpRight aria-hidden className="size-4" />
         </a>
-      ))}
+      </div>
+      <ul className="mt-3">
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <a
+              href={post.url}
+              className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover-capable:hover:bg-surface focus-visible:bg-surface sm:gap-4"
+            >
+              {post.thumbnail && (
+                <Image
+                  src={post.thumbnail}
+                  alt=""
+                  width={60}
+                  height={48}
+                  className="w-[50px] shrink-0 rounded-lg ring-1 ring-line sm:w-[60px]"
+                />
+              )}
+              <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+                <span className="flex-1 text-[15px] leading-5 font-medium text-pretty tracking-tight sm:text-base sm:leading-[22px]">
+                  {post.title}
+                </span>
+                <time dateTime={post.publishedAt} className="text-xs text-muted tabular-nums">
+                  {postDate.format(new Date(post.publishedAt))}
+                </time>
+              </span>
+              <ArrowUpRight
+                aria-hidden
+                className="size-4 shrink-0 text-muted group-hover:text-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -169,11 +185,8 @@ function Lab() {
 function Work() {
   return (
     <section id="work" className="scroll-mt-16">
-      <div className="mb-6 flex items-center gap-4">
-        <SectionTitle>Experience</SectionTitle>
-        <span className="dotted-t h-0.5 flex-1" aria-hidden />
-      </div>
-      <ol>
+      <SectionTitle>Experience</SectionTitle>
+      <ol className="mt-6">
         {work.map((job) => (
           <li key={job.company} className="relative flex gap-3 pb-7 last:pb-0 sm:gap-4">
             {job !== work.at(-1) && (
@@ -217,12 +230,11 @@ function Skills() {
   return (
     <section id="skills" className="flex scroll-mt-16 flex-col">
       <SectionTitle>Skills</SectionTitle>
-      <div className="h-4" />
-      <dl>
+      <dl className="mt-5 flex flex-col gap-6">
         {skills.map(({ area, items }) => (
           <div
             key={area}
-            className="reveal dotted-t flex flex-col gap-3 py-4 text-sm leading-5 tracking-[-0.0064em] last:dotted-y md:flex-row md:gap-4"
+            className="reveal flex flex-col gap-3 text-sm leading-5 tracking-[-0.0064em] md:flex-row md:gap-4"
           >
             <dt className="font-medium text-foreground md:w-[140px] md:shrink-0 md:pt-1">{area}</dt>
             <dd className="flex flex-wrap gap-1.5">

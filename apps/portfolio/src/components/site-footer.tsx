@@ -1,45 +1,50 @@
-import { FileText, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { Github, Linkedin } from "@/components/brand-icons";
 import { links, profile } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
-import { iconButton } from "@/lib/icon-button";
+import { IslamabadSkyline } from "@/components/islamabad-skyline";
 
 const social = [
   { label: "GitHub", href: links.github, Icon: Github },
   { label: "LinkedIn", href: links.linkedin, Icon: Linkedin },
-  { label: "Email", href: links.email, Icon: Mail },
-  { label: "CV (PDF)", href: links.cv, Icon: FileText },
+  { label: "CV", href: links.cv, Icon: FileText },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="dotted-t flex flex-col gap-9 pt-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:gap-6">
-        <div className="flex flex-1 flex-col gap-3">
-          <SectionTitle>Elsewhere</SectionTitle>
-          <p className="max-w-[300px] text-sm leading-6 tracking-[-0.0064em] text-muted">
-            {profile.availability}. I can work remotely, join a hybrid team or relocate.
-          </p>
-        </div>
-        <ul className="flex items-center gap-2">
+    <footer>
+      <SectionTitle>Let’s talk</SectionTitle>
+      <p className="mt-2 max-w-[440px] text-[15px] leading-6 text-pretty text-muted">
+        {profile.availability}. I can work remotely, join a hybrid team or relocate.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a
+          href={links.email}
+          className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium underline-offset-4 hover-capable:hover:underline"
+        >
+          <Mail aria-hidden className="size-4" />
+          {links.email.replace("mailto:", "")}
+          <ArrowUpRight aria-hidden className="size-4" />
+        </a>
+        <ul className="flex gap-5 sm:ml-auto">
           {social.map(({ label, href, Icon }) => (
             <li key={label}>
               <a
                 href={href}
-                aria-label={label}
-                {...(href.startsWith("mailto:")
-                  ? {}
-                  : { target: "_blank", rel: "noopener noreferrer" })}
-                className={iconButton}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors hover-capable:hover:text-foreground"
               >
-                <Icon className="size-4" strokeWidth={1.5} />
+                <Icon aria-hidden className="size-4" strokeWidth={1.5} />
+                {label}
               </a>
             </li>
           ))}
         </ul>
       </div>
-      <div className="flex gap-4 text-[11px] leading-4 tracking-[-0.0064em] text-muted">
-        <p className="flex-1">© {new Date().getFullYear()} {profile.name}</p>
+      <IslamabadSkyline />
+      <div className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
         <p>{profile.location}</p>
       </div>
     </footer>
