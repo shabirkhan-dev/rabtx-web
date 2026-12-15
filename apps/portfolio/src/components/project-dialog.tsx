@@ -10,6 +10,7 @@ import { ScreenshotCarousel } from "@/components/screenshot-carousel";
 type Props = {
   ref: Ref<HTMLDialogElement>;
   project: Highlight | null;
+  onClose: () => void;
 };
 
 const pill =
@@ -19,55 +20,48 @@ const pill =
  * The project details from the Figma "Project" frames: a centred dialog on desktop and a
  * bottom sheet on phones. Built on <dialog>, so Escape, focus and the backdrop come free.
  */
-export function ProjectDialog({ ref, project }: Props) {
+export function ProjectDialog({ ref, project, onClose }: Props) {
   return (
     <dialog
       ref={ref}
       aria-labelledby="project-title"
+      onClose={onClose}
       onClick={(event) => {
         // A click on the backdrop lands on the dialog element itself.
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[20px] border border-b-0 border-line bg-surface p-2 pb-4 text-foreground backdrop:bg-black/70 md:m-auto md:max-h-[calc(100dvh-48px)] md:w-[560px] md:rounded-[20px] md:border-b md:pb-0"
+      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain scroll-pt-16 rounded-t-[20px] border border-b-0 border-line bg-surface px-2 pb-[max(16px,env(safe-area-inset-bottom))] text-foreground backdrop:bg-black/70 md:m-auto md:max-h-[calc(100dvh-48px)] md:w-[560px] md:rounded-[20px] md:border-b md:pb-0"
     >
       {project ? (
         <div className="flex flex-col items-center gap-2 md:gap-0">
-          <span className="h-1 w-9 rounded-full bg-line md:hidden" aria-hidden="true" />
-          <div className="relative w-full">
-            <ScreenshotCarousel
-              key={project.id}
-              images={[project.image, ...(project.screens ?? [])]}
-              alt={project.name}
-            />
+          <div className="sticky top-0 z-10 flex w-full items-center gap-2 bg-surface py-1.5 pl-2 md:pl-3">
+            <ProjectMark id={project.id} />
+            <h2 id="project-title" className="text-lg font-medium tracking-tight sm:text-xl">
+              {project.name}
+            </h2>
+            {project.isNew && (
+              <span className="rounded-full border border-current px-2 text-xs text-emerald-700 dark:text-new">
+                New
+              </span>
+            )}
+            <span className="ml-auto font-mono text-xs text-muted">{project.year}</span>
             <form method="dialog">
               <button
                 type="submit"
                 aria-label="Close"
-                className="absolute top-2.5 right-2.5 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-background/80 text-foreground md:top-3 md:right-3"
+                className="grid size-11 cursor-pointer place-items-center rounded-full text-foreground hover-capable:hover:bg-raised"
               >
                 <X className="size-5" strokeWidth={1.75} />
               </button>
             </form>
           </div>
-
-          <div className="flex w-full flex-col gap-5 px-3 pt-2 md:px-4 md:pb-4">
-            <div className="flex items-start gap-2">
-              <div className="flex flex-1 flex-col gap-0.5">
-                <div className="flex items-center gap-2">
-                  <ProjectMark id={project.id} />
-                  <h2 id="project-title" className="text-xl leading-7 font-medium tracking-[-0.0064em]">
-                    {project.name}
-                  </h2>
-                  {project.isNew ? (
-                    <span className="rounded-full border border-new px-[7px] pb-px font-hand text-[15px] leading-4 text-new">
-                      New
-                    </span>
-                  ) : null}
-                </div>
-                <p className="text-sm leading-5 tracking-[-0.0064em] text-muted">{project.label}</p>
-              </div>
-              <p className="font-mono text-xs leading-7 text-muted">{project.year}</p>
-            </div>
+          <ScreenshotCarousel
+            key={project.id}
+            images={[project.image, ...(project.screens ?? [])]}
+            alt={project.name}
+          />
+          <div className="flex w-full flex-col gap-4 px-3 pt-2 md:px-4 md:pt-4 md:pb-4">
+            <p className="text-lg leading-6 font-medium tracking-tight">{project.label}</p>
 
             <div className="flex flex-col gap-3 text-base leading-6 tracking-[-0.0064em] text-muted">
               {project.about.map((paragraph) => (

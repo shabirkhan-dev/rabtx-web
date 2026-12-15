@@ -211,7 +211,7 @@ export const work: Job[] = [
     company: "Nexora AI",
     role: "Senior Frontend Lead",
     type: "Contract",
-    summary: "Built shared components for Auspira that helped cut duplicate code by over 50%.",
+    summary: "Built shared UI components that cut duplicate code in Auspira by over 50%.",
     from: "Aug",
     to: "Nov 2026",
   },
@@ -252,18 +252,19 @@ export type Skill = {
   name: string;
   /** Simple Icons slug, served from public/skills/{icon}.svg (CC0). */
   icon?: string;
-  /** Brand colour shown on hover. Very dark brands fall back to the text colour. */
+  /** Brand colour for the category icon. */
   hex?: string;
 };
 
+// The first three tools appear in the summary. The first supplies the icon.
 export const skills: { area: string; items: Skill[] }[] = [
   {
     area: "Frontend",
     items: [
       { name: "React 19", icon: "react", hex: "61DAFB" },
       { name: "Next.js", icon: "nextdotjs" },
-      { name: "SolidJS", icon: "solid", hex: "4F88C6" },
       { name: "React Native & Expo", icon: "expo" },
+      { name: "SolidJS", icon: "solid", hex: "4F88C6" },
       { name: "TanStack Query", icon: "reactquery", hex: "FF4154" },
       { name: "Zustand" },
       { name: "Tailwind CSS", icon: "tailwindcss", hex: "06B6D4" },
@@ -274,13 +275,13 @@ export const skills: { area: string; items: Skill[] }[] = [
     area: "Backend & data",
     items: [
       { name: "Node.js", icon: "nodedotjs", hex: "5FA04E" },
+      { name: "Rust", icon: "rust" },
+      { name: "PostgreSQL", icon: "postgresql", hex: "4169E1" },
       { name: "NestJS", icon: "nestjs", hex: "E0234E" },
       { name: "Hono", icon: "hono", hex: "E36002" },
       { name: "Bun", icon: "bun", hex: "FBF0DF" },
-      { name: "Rust", icon: "rust" },
       { name: "Go", icon: "go", hex: "00ADD8" },
       { name: "Express", icon: "express" },
-      { name: "PostgreSQL", icon: "postgresql", hex: "4169E1" },
       { name: "Redis", icon: "redis", hex: "FF4438" },
       { name: "SQLite", icon: "sqlite", hex: "0F80CC" },
       { name: "Drizzle", icon: "drizzle", hex: "C5F74F" },
@@ -292,8 +293,8 @@ export const skills: { area: string; items: Skill[] }[] = [
     items: [
       { name: "Docker", icon: "docker", hex: "2496ED" },
       { name: "GitHub Actions", icon: "githubactions", hex: "2088FF" },
-      { name: "Azure Pipelines" },
       { name: "AWS" },
+      { name: "Azure Pipelines" },
       { name: "Vitest", icon: "vitest", hex: "6E9F18" },
       { name: "Biome", icon: "biome", hex: "60A5FA" },
       { name: "Lefthook", icon: "lefthook", hex: "FF1E1E" },
@@ -302,9 +303,9 @@ export const skills: { area: string; items: Skill[] }[] = [
   {
     area: "AI",
     items: [
-      { name: "LLM APIs", icon: "anthropic" },
       { name: "Claude Code", icon: "claude", hex: "D97757" },
       { name: "Codex" },
+      { name: "LLM APIs", icon: "anthropic" },
       { name: "ACP agents" },
       { name: "RAG" },
       { name: "Local models", icon: "ollama" },

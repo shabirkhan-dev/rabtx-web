@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, FileText, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, FileText, Mail, Plus } from "lucide-react";
 import { ClickSound, ListenIntro } from "@/components/intro-audio";
 import { Github } from "@/components/brand-icons";
 import { links, profile, siteUrl, skills, work } from "@/data/profile";
@@ -194,8 +194,8 @@ function Work() {
                 className="size-10 shrink-0 rounded-xl bg-white object-contain"
               />
             ) : (
-              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-muted">
-                {job.company === "Freelance" ? <BriefcaseBusiness size={19} /> : <Building2 size={19} />}
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-lg font-semibold text-muted">
+                {job.company === "Freelance" ? <BriefcaseBusiness size={19} /> : job.company[0]}
               </span>
             )}
             <div className="min-w-0 flex-1">
@@ -210,7 +210,7 @@ function Work() {
               <p className="mt-0.5 text-sm leading-5 text-pretty text-muted">
                 {job.role}{job.type && <span className="whitespace-nowrap"> · {job.type}</span>}
               </p>
-              <p className="mt-1.5 text-[15px] leading-[22px] text-pretty text-muted">{job.summary}</p>
+              <p className="mt-1.5 text-[15px] leading-[22px] text-pretty text-foreground/80">{job.summary}</p>
             </div>
           </li>
         ))}
@@ -221,44 +221,55 @@ function Work() {
 
 function Skills() {
   return (
-    <section id="skills" className="flex scroll-mt-8 flex-col">
+    <section id="skills" className="scroll-mt-8">
       <SectionTitle>Skills</SectionTitle>
-      <dl className="mt-5 flex flex-col gap-6">
-        {skills.map(({ area, items }) => (
-          <div
-            key={area}
-            className="reveal flex flex-col gap-3 text-sm leading-5 tracking-[-0.0064em] md:flex-row md:gap-4"
-          >
-            <dt className="font-medium text-foreground md:w-[140px] md:shrink-0 md:pt-1">{area}</dt>
-            <dd className="flex flex-wrap gap-1.5">
-              {items.map((skill) => (
+      <div className="mt-4 grid gap-1">
+        {skills.map(({ area, items }) => {
+          const lead = items[0];
+          return (
+            <details
+              key={area}
+              className="group -mx-2 rounded-2xl open:bg-inset hover-capable:hover:bg-inset sm:-mx-3"
+            >
+              <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-2 py-3 focus-visible:outline-2 focus-visible:outline-foreground sm:gap-4 sm:px-3 [&::-webkit-details-marker]:hidden">
                 <span
-                  key={skill.name}
-                  className="group inline-flex h-7 items-center gap-1.5 rounded-full bg-surface px-2.5 text-[13px] leading-4 text-muted transition-colors hover-capable:hover:bg-raised hover-capable:hover:text-foreground"
-                  style={{ "--brand": skill.hex ? `#${skill.hex}` : "var(--foreground)" } as React.CSSProperties}
+                  aria-hidden
+                  className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--brand)_12%,transparent)]"
+                  style={{ "--brand": lead.hex ? `#${lead.hex}` : "var(--foreground)" } as React.CSSProperties}
                 >
-                  {skill.icon ? (
-                    <span
-                      aria-hidden="true"
-                      className="size-3.5 shrink-0 bg-faint transition-colors duration-300 hover-capable:group-hover:bg-(--brand)"
-                      style={{
-                        maskImage: `url(/skills/${skill.icon}.svg)`,
-                        WebkitMaskImage: `url(/skills/${skill.icon}.svg)`,
-                        maskSize: "contain",
-                        maskRepeat: "no-repeat",
-                        maskPosition: "center",
-                      }}
-                    />
-                  ) : (
-                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-faint/70" />
-                  )}
-                  {skill.name}
+                  <span
+                    className="size-6 bg-[color-mix(in_srgb,var(--brand)_78%,black)] dark:bg-(--brand)"
+                    style={{ mask: `url(/skills/${lead.icon}.svg) center / contain no-repeat` }}
+                  />
                 </span>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium tracking-tight">{area}</span>
+                  <span className="mt-0.5 block text-sm leading-5 text-pretty text-muted">
+                    {items.slice(0, 3).map(({ name }) => name).join(", ")}
+                  </span>
+                </span>
+                <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-surface text-muted group-open:text-foreground">
+                  <Plus className="size-4 group-open:rotate-45 motion-safe:transition-transform" />
+                </span>
+              </summary>
+              <ul className="flex flex-wrap gap-x-4 gap-y-2 pr-3 pb-4 pl-[60px] text-sm text-muted sm:pl-[68px]">
+                {items.slice(3).map((skill) => (
+                  <li key={skill.name} className="inline-flex items-center gap-1.5">
+                    {skill.icon && (
+                      <span
+                        aria-hidden
+                        className="size-3.5 shrink-0 bg-current"
+                        style={{ mask: `url(/skills/${skill.icon}.svg) center / contain no-repeat` }}
+                      />
+                    )}
+                    {skill.name}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -78,7 +78,7 @@ export function Highlights() {
           ))}
         </div>
       </section>
-      <ProjectDialog ref={dialogRef} project={open} />
+      <ProjectDialog ref={dialogRef} project={open} onClose={() => setOpen(null)} />
     </>
   );
 }
