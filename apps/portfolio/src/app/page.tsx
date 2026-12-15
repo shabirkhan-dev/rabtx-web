@@ -15,7 +15,7 @@ import Link from "next/link";
 
 const strong = "font-medium text-foreground";
 const action =
-  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors min-[375px]:gap-2 min-[375px]:px-3 sm:px-4";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors min-[390px]:gap-2 min-[390px]:px-3 sm:px-4";
 
 /** A highlighter stroke over a key phrase; it swipes across once on load (`.marker` in globals.css). */
 function Mark({ delay, children }: { delay: number; children: React.ReactNode }) {
@@ -29,20 +29,20 @@ function Mark({ delay, children }: { delay: number; children: React.ReactNode })
 function Intro() {
   return (
     <header className="flex flex-col gap-5">
-      <div className="flex items-center gap-2 min-[360px]:gap-3.5">
+      <div className="flex items-center gap-2 min-[360px]:gap-2.5 min-[375px]:gap-3.5">
         <Image
           src="/avatar.webp"
           alt=""
           width={56}
           height={56}
           priority
-          className="size-12 min-[360px]:size-14 rounded-[10px] object-cover"
+          className="size-10 min-[340px]:size-12 min-[360px]:size-14 rounded-[10px] object-cover"
         />
         <div className="flex-1">
           <h1 className="text-xl min-[360px]:text-2xl leading-8 font-semibold tracking-tight text-foreground">{profile.name}</h1>
-          <p className="text-[13px] leading-6 text-muted min-[360px]:text-sm sm:text-base">{profile.role}</p>
+          <p className="text-xs leading-5 tracking-tight text-muted min-[340px]:text-[13px] min-[375px]:text-sm sm:text-base">{profile.role}</p>
         </div>
-        <div className="flex shrink-0 gap-1.5">
+        <div className="flex shrink-0 gap-1.5 [&_button]:relative [&_button]:after:absolute [&_button]:after:-inset-x-[3px] [&_button]:after:-inset-y-1.5">
           <ClickSound />
           <ThemeToggle />
         </div>
@@ -82,7 +82,7 @@ function Intro() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View CV (PDF, opens in a new tab)"
-          className={`${action} min-w-10 border border-line hover-capable:hover:bg-surface`}
+          className={`${action} min-w-11 border border-line hover-capable:hover:bg-surface`}
         >
           <FileText className="hidden size-4 min-[350px]:block" aria-hidden />
           CV
@@ -91,7 +91,7 @@ function Intro() {
         <a
           href={links.github}
           aria-label="GitHub"
-          className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium transition-colors hover-capable:hover:bg-surface sm:px-4"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium transition-colors hover-capable:hover:bg-surface sm:px-4"
         >
           <Github className="size-4" aria-hidden />
           <span className="hidden sm:inline">GitHub</span>
@@ -111,10 +111,9 @@ const postDate = new Intl.DateTimeFormat("en-GB", {
 
 async function Writing() {
   const posts = (await getPosts()).slice(0, 4);
-  if (posts.length === 0) return null;
 
   return (
-    <section id="writing" className="scroll-mt-16">
+    <section id="writing" className="scroll-mt-8">
       <div className="flex items-center justify-between gap-4">
         <SectionTitle>Writing</SectionTitle>
         <a
@@ -124,7 +123,7 @@ async function Writing() {
           All posts <ArrowUpRight aria-hidden className="size-4" />
         </a>
       </div>
-      <ul className="mt-3">
+      <ul className="mt-3 empty:hidden">
         {posts.map((post) => (
           <li key={post.slug}>
             <a
@@ -162,12 +161,12 @@ async function Writing() {
 
 function Lab() {
   return (
-    <section id="lab" className="flex scroll-mt-16 flex-col">
-      <div className="flex items-end justify-between gap-4">
+    <section id="lab" className="flex scroll-mt-8 flex-col">
+      <div className="flex items-center justify-between gap-4">
         <SectionTitle>Lab</SectionTitle>
         <Link
           href="/lab"
-          className="flex items-center gap-1.5 pb-1 text-[13px] leading-4 text-muted transition-colors hover-capable:hover:text-foreground"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors hover-capable:hover:text-foreground"
         >
           All experiments
           <ArrowRight className="size-3.5" strokeWidth={1.5} />
@@ -184,7 +183,7 @@ function Lab() {
 
 function Work() {
   return (
-    <section id="work" className="scroll-mt-16">
+    <section id="work" className="scroll-mt-8">
       <SectionTitle>Experience</SectionTitle>
       <ol className="mt-6">
         {work.map((job) => (
@@ -228,7 +227,7 @@ function Work() {
 
 function Skills() {
   return (
-    <section id="skills" className="flex scroll-mt-16 flex-col">
+    <section id="skills" className="flex scroll-mt-8 flex-col">
       <SectionTitle>Skills</SectionTitle>
       <dl className="mt-5 flex flex-col gap-6">
         {skills.map(({ area, items }) => (

@@ -1,38 +1,25 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  ArrowUpRight, Blocks, BookOpen, GraduationCap, LayoutGrid, Orbit, ScanText,
-} from "lucide-react";
+import { flushSync } from "react-dom";
+import { ArrowUpRight } from "lucide-react";
+import { ProjectMark } from "@/components/project-mark";
 import { highlights, type Highlight } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
 import { ProjectDialog } from "@/components/project-dialog";
-
-const marks = {
-  grid: { Icon: LayoutGrid, color: "bg-emerald-200 text-emerald-950" },
-  synone: { Icon: Orbit, color: "bg-sky-200 text-sky-950" },
-  studia: { Icon: BookOpen, color: "bg-amber-200 text-amber-950" },
-  synapse: { Icon: ScanText, color: "bg-violet-200 text-violet-950" },
-  starter: { Icon: Blocks, color: "bg-rose-200 text-rose-950" },
-  "school-os": { Icon: GraduationCap, color: "bg-orange-200 text-orange-950" },
-};
-
-function ProjectMark({ id }: { id: Highlight["id"] }) {
-  const { Icon, color } = marks[id];
-  return (
-    <span className={`grid size-5 min-[350px]:size-6 shrink-0 place-items-center rounded-[7px] ${color}`} aria-hidden>
-      <Icon className="size-4" />
-    </span>
-  );
-}
 
 export function Highlights() {
   const [open, setOpen] = useState<Highlight | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   function show(project: Highlight) {
-    setOpen(project);
-    dialogRef.current?.showModal();
+    // Mount the right content before the browser moves focus into the dialog.
+    flushSync(() => setOpen(project));
+    const dialog = dialogRef.current;
+    if (dialog) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
   }
 
   return (
@@ -46,7 +33,7 @@ export function Highlights() {
               key={project.id}
               aria-haspopup="dialog"
               onClick={() => show(project)}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-1 min-[350px]:gap-1.5 rounded-xl border border-line bg-inset pr-2 pl-1.5 text-xs min-[350px]:text-[13px] font-medium transition-colors hover-capable:hover:bg-raised min-[375px]:pr-3 sm:text-sm"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-1 min-[350px]:gap-1.5 rounded-xl border border-line bg-inset pr-1.5 pl-1.5 min-[350px]:pr-2 text-xs min-[350px]:text-[13px] font-medium transition-colors hover-capable:hover:bg-raised min-[390px]:pr-3 sm:text-sm"
             >
               <ProjectMark id={project.id} />
               {project.name}
@@ -54,7 +41,7 @@ export function Highlights() {
           ))}
         </div>
       </section>
-      <section id="highlights" className="mt-7 scroll-mt-16" aria-labelledby="projects-title">
+      <section id="highlights" className="mt-7 scroll-mt-8" aria-labelledby="projects-title">
         <SectionTitle><span id="projects-title">Projects</span></SectionTitle>
         <div className="mt-5 grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
           {highlights.map((project, i) => (
@@ -84,7 +71,7 @@ export function Highlights() {
                   className="size-4 text-muted motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                 />
               </span>
-              <span className="px-2 pt-2 pb-2.5 text-sm leading-5 text-pretty text-muted">
+              <span className="px-2 pt-2 pb-2.5 text-[15px] leading-[22px] text-pretty text-muted">
                 {project.preview}
               </span>
             </button>

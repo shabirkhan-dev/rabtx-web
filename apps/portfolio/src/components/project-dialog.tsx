@@ -4,6 +4,7 @@ import type { Ref } from "react";
 import { ArrowUpRight, Globe, X } from "lucide-react";
 import { Github } from "@/components/brand-icons";
 import type { Highlight } from "@/data/profile";
+import { ProjectMark } from "@/components/project-mark";
 import { ScreenshotCarousel } from "@/components/screenshot-carousel";
 
 type Props = {
@@ -42,17 +43,18 @@ export function ProjectDialog({ ref, project }: Props) {
               <button
                 type="submit"
                 aria-label="Close"
-                className="absolute top-2.5 right-2.5 grid size-8 cursor-pointer place-items-center rounded-full border border-line bg-background/80 text-foreground md:top-3 md:right-3"
+                className="absolute top-2.5 right-2.5 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-background/80 text-foreground md:top-3 md:right-3"
               >
-                <X className="size-4" strokeWidth={1.5} />
+                <X className="size-5" strokeWidth={1.75} />
               </button>
             </form>
           </div>
 
-          <div className="flex w-full flex-col gap-5 px-3 pt-1 md:px-4 md:pt-2 md:pb-4">
+          <div className="flex w-full flex-col gap-5 px-3 pt-2 md:px-4 md:pb-4">
             <div className="flex items-start gap-2">
               <div className="flex flex-1 flex-col gap-0.5">
                 <div className="flex items-center gap-2">
+                  <ProjectMark id={project.id} />
                   <h2 id="project-title" className="text-xl leading-7 font-medium tracking-[-0.0064em]">
                     {project.name}
                   </h2>
@@ -64,7 +66,7 @@ export function ProjectDialog({ ref, project }: Props) {
                 </div>
                 <p className="text-sm leading-5 tracking-[-0.0064em] text-muted">{project.label}</p>
               </div>
-              <p className="font-mono text-[9px] leading-[14px] text-muted">{project.year}</p>
+              <p className="font-mono text-xs leading-7 text-muted">{project.year}</p>
             </div>
 
             <div className="flex flex-col gap-3 text-base leading-6 tracking-[-0.0064em] text-muted">

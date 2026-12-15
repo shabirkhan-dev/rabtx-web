@@ -61,7 +61,7 @@ export function parseFeed(xml: string): Post[] {
   });
 }
 
-/** Newest first, refreshed daily. An unreachable feed hides the section rather than failing the build. */
+/** Newest first, refreshed daily. Keep the archive link available if the feed is unreachable. */
 export async function getPosts(): Promise<Post[]> {
   try {
     const res = await fetch(FEED_URL, { next: { revalidate: 86400 } });
