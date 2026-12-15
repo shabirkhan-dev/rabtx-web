@@ -9,8 +9,8 @@ const images = {
   "school-os": "/marks/school-os-mark.webp",
 };
 
-export function ProjectMark({ id }: { id: Highlight["id"] }) {
-  const size = "size-[22px] shrink-0 min-[360px]:size-6";
+export function ProjectMark({ id, compact = false }: { id: Highlight["id"]; compact?: boolean }) {
+  const size = compact ? "size-[18px] min-[350px]:size-5 shrink-0" : "size-[22px] shrink-0 min-[360px]:size-6";
   // The two layers follow the portfolio theme even when the OS theme differs.
   if (id === "grid") {
     return (

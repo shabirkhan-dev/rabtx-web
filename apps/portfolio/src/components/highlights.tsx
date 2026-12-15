@@ -25,25 +25,25 @@ export function Highlights() {
   return (
     <>
       <section aria-label="Building now" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 className="font-mono text-xs tracking-wide text-muted">Building now</h2>
-        <div className="flex flex-wrap gap-1.5 min-[360px]:gap-2">
+        <h2 className="text-sm font-medium text-muted">Building now</h2>
+        <div className="flex w-full flex-wrap gap-1.5 min-[360px]:gap-2 sm:w-auto">
           {highlights.filter((project) => project.building).map((project) => (
             <button
               type="button"
               key={project.id}
               aria-haspopup="dialog"
               onClick={() => show(project)}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-1 min-[350px]:gap-1.5 rounded-xl border border-line bg-inset pr-1.5 pl-1.5 min-[350px]:pr-2 text-xs min-[350px]:text-[13px] font-medium transition-colors hover-capable:hover:bg-raised min-[390px]:pr-3 sm:text-sm"
+              className="inline-flex min-h-11 grow cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-inset px-1.5 text-xs font-medium transition-colors hover-capable:hover:bg-raised min-[350px]:px-2 min-[350px]:text-[13px] min-[390px]:gap-2 min-[390px]:text-sm sm:grow-0 sm:px-4"
             >
-              <ProjectMark id={project.id} />
+              <ProjectMark id={project.id} compact />
               {project.name}
             </button>
           ))}
         </div>
       </section>
-      <section id="highlights" className="mt-7 scroll-mt-8" aria-labelledby="projects-title">
+      <section id="highlights" className="mt-5 scroll-mt-8" aria-labelledby="projects-title">
         <SectionTitle><span id="projects-title">Projects</span></SectionTitle>
-        <div className="mt-5 grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
           {highlights.map((project, i) => (
             <button
               type="button"

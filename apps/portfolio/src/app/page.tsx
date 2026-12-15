@@ -29,7 +29,7 @@ function Mark({ delay, children }: { delay: number; children: React.ReactNode })
 
 function Intro() {
   return (
-    <header className="flex flex-col gap-5">
+    <header id="home" className="flex scroll-mt-20 flex-col gap-5">
       <div className="flex items-center gap-2 min-[360px]:gap-2.5 min-[375px]:gap-3.5">
         <Image
           src="/avatar.webp"
@@ -52,14 +52,14 @@ function Intro() {
         <span className="size-2 shrink-0 rounded-full bg-new ring-4 ring-new/10" aria-hidden="true" />
         {profile.availability}
       </p>
-      <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted">
+      <div className="flex flex-col gap-3 text-base leading-6 text-balance text-muted">
         <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
-          I’m based in <span className={strong}>Islamabad</span> with{" "}
-          <Mark delay={0.7}>8+ years</Mark> building web apps, mobile apps and the APIs behind them.
+          I’m based in <span className={strong}>Islamabad</span>. I’ve spent{" "}
+          <Mark delay={0.7}>8+ years</Mark> building web apps, mobile apps and APIs.
         </p>
         <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
           I led the frontend rebuild of an HR platform used by{" "}
-          <span className={strong}>PepsiCo and Intel</span>. Key pages now load{" "}
+          <span className={`${strong} whitespace-nowrap`}>PepsiCo and Intel</span>. Key pages load{" "}
           <Mark delay={0.95}>35% faster</Mark>.
         </p>
         <p className="focus-in" style={{ "--delay": "0.3s" } as React.CSSProperties}>
@@ -68,10 +68,10 @@ function Intro() {
           <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
-          , an open-source workspace for developers and AI agents.
+          , an open‑source workspace for developers and AI agents.
         </p>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2">
+      <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2 [&>:is(a,button)]:max-sm:grow">
         <a
           href={links.email}
           className={`${action} bg-foreground text-background hover-capable:hover:opacity-85`}
@@ -93,7 +93,7 @@ function Intro() {
         <a
           href={links.github}
           aria-label="GitHub"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium transition-colors hover-capable:hover:bg-surface sm:px-4"
+          className="inline-flex max-sm:grow-0! min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium transition-colors hover-capable:hover:bg-surface sm:px-4"
         >
           <Github className="size-4" aria-hidden />
           <span className="hidden sm:inline">GitHub</span>
@@ -170,7 +170,7 @@ function Lab() {
         Small experiments in interaction design, animation and rendering.
       </p>
       <div className="h-5" />
-      <LabList />
+      <LabList compact />
     </section>
   );
 }
@@ -201,16 +201,16 @@ function Work() {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <h3 className="font-medium tracking-tight">{job.company}</h3>
-                <p className="font-mono text-[11px] text-muted sm:text-xs">
+                <p className="font-mono text-[11px] text-muted tabular-nums sm:text-xs">
                   {job.from} — {job.to === "Now" ? (
                     <span className="text-emerald-700 dark:text-new">Now</span>
                   ) : job.to}
                 </p>
               </div>
-              <p className="text-sm leading-5 text-muted">
+              <p className="mt-0.5 text-sm leading-5 text-pretty text-muted">
                 {job.role}{job.type && <span className="whitespace-nowrap"> · {job.type}</span>}
               </p>
-              <p className="mt-2 text-[15px] leading-[22px] text-pretty text-muted">{job.summary}</p>
+              <p className="mt-1.5 text-[15px] leading-[22px] text-pretty text-muted">{job.summary}</p>
             </div>
           </li>
         ))}
@@ -287,7 +287,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="flex flex-col gap-14 md:gap-[72px]">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-5">
           <Intro />
           <Highlights />
         </div>

@@ -5,7 +5,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Briefcase01Icon,
   Layers01Icon,
-  Mail01Icon,
+  Home03Icon,
+  SentIcon,
   QuillWrite02Icon,
   StarsIcon,
   TestTube01Icon,
@@ -13,6 +14,7 @@ import {
 import { links } from "@/data/profile";
 
 const sections = [
+  { id: "home", label: "Home", icon: Home03Icon },
   { id: "highlights", label: "Projects", icon: StarsIcon },
   { id: "work", label: "Experience", icon: Briefcase01Icon },
   { id: "lab", label: "Lab", icon: TestTube01Icon },
@@ -20,14 +22,11 @@ const sections = [
   { id: "writing", label: "Writing", icon: QuillWrite02Icon },
 ];
 
-const glass =
-  "pointer-events-auto rounded-full border border-black/10 bg-background/85 bg-linear-to-b from-white/10 to-transparent shadow-[0_6px_24px_#0001,0_2px_5px_#0001,inset_0_1px_0_#fff] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:from-white/5 dark:bg-[#191918]/85 dark:shadow-[0_8px_28px_#0005,inset_0_1px_0_#ffffff12]";
-
-function Hint({ children, visible = false }: { children: string; visible?: boolean }) {
+function Hint({ children, visible = false, end = false }: { children: string; visible?: boolean; end?: boolean }) {
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute bottom-[calc(100%+14px)] left-1/2 -translate-x-1/2 rounded-lg bg-foreground px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-background shadow-sm motion-safe:transition-all group-focus-visible:translate-y-0 group-focus-visible:opacity-100 hover-capable:group-hover:translate-y-0 hover-capable:group-hover:opacity-100 ${
+      className={`pointer-events-none absolute bottom-[calc(100%+14px)] left-1/2 -translate-x-1/2 ${end ? "max-[380px]:-ml-2" : ""} rounded-full bg-foreground px-2 py-1.5 text-xs font-medium whitespace-nowrap text-background shadow-sm motion-safe:transition-all group-focus-visible:translate-y-0 group-focus-visible:opacity-100 hover-capable:group-hover:translate-y-0 hover-capable:group-hover:opacity-100 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
       }`}
     >
@@ -37,10 +36,10 @@ function Hint({ children, visible = false }: { children: string; visible?: boole
 }
 
 export function BottomBar() {
-  const [active, setActive] = useState(-1);
+  const [active, setActive] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
   const pointer = useRef<{ id: number; start: number; index: number | null } | null>(null);
-  const selected = preview ?? active;
+  const selected = preview === null ? active : Math.round(preview);
 
   function track(event: PointerEvent<HTMLDivElement>) {
     const drag = pointer.current;
@@ -55,9 +54,10 @@ export function BottomBar() {
     // Capture horizontal drags on the bar so a release won't also click the starting link.
     if (drag.index === null) bar.setPointerCapture(event.pointerId);
     const { left, width } = bar.getBoundingClientRect();
-    const index = Math.floor(((event.clientX - left) / width) * sections.length);
-    drag.index = Math.min(sections.length - 1, Math.max(0, index));
-    setPreview(drag.index);
+    const position = ((event.clientX - left) / width) * sections.length - 0.5;
+    const clamped = Math.max(0, Math.min(sections.length - 1, position));
+    drag.index = Math.round(clamped);
+    setPreview(clamped);
   }
 
   function release(event: PointerEvent<HTMLDivElement>) {
@@ -82,7 +82,7 @@ export function BottomBar() {
       let index = targets.length - 1;
       // A short final section may never reach the reading line.
       if (!atEnd) {
-        while (index >= 0 && (targets[index]?.getBoundingClientRect().top ?? Infinity) > line) index--;
+        while (index > 0 && (targets[index]?.getBoundingClientRect().top ?? Infinity) > line) index--;
       }
       setActive(index);
     }
@@ -101,9 +101,9 @@ export function BottomBar() {
   return (
     <nav
       aria-label="Sections"
-      className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex items-center justify-center gap-3 min-[360px]:gap-4"
+      className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex items-center justify-center gap-2 min-[360px]:gap-3"
     >
-      <div className={`${glass} p-1.5`}>
+      <div className="section-dock pointer-events-auto rounded-full p-1 sm:p-1.5">
         <div
           className="relative flex touch-pan-y select-none"
           onPointerDown={(event) => {
@@ -117,15 +117,16 @@ export function BottomBar() {
         >
           <span
             aria-hidden
-            className={`absolute inset-y-0 left-0 rounded-full bg-white shadow-[0_2px_6px_#0002,inset_0_0_0_1px_#0000000a] motion-safe:transition-[transform,opacity] motion-safe:ease-[cubic-bezier(.2,.9,.3,1.18)] dark:bg-white/15 dark:shadow-[inset_0_1px_1px_#ffffff30,0_2px_6px_#0004] ${
-              preview === null ? "motion-safe:duration-300" : "motion-safe:duration-100"
+            className={`absolute inset-y-0 grid place-items-center motion-safe:transition-transform motion-safe:ease-[cubic-bezier(.23,1,.32,1)] ${
+              preview === null ? "motion-safe:duration-300" : "motion-safe:duration-75"
             }`}
             style={{
               width: `${100 / sections.length}%`,
-              transform: `translateX(${Math.max(0, selected) * 100}%)`,
-              opacity: selected < 0 ? 0 : 1,
+              transform: `translateX(${(preview ?? active) * 100}%)`,
             }}
-          />
+          >
+            <span className="dock-lens size-[38px] rounded-full min-[360px]:size-10 sm:size-11" />
+          </span>
           {sections.map(({ id, label, icon }, i) => (
             <a
               key={id}
@@ -133,20 +134,20 @@ export function BottomBar() {
               aria-label={label}
               draggable={false}
               aria-current={active === i ? "location" : undefined}
-              className={`group relative grid h-11 w-[clamp(44px,13vw,54px)] place-items-center rounded-full transition-colors hover-capable:hover:text-foreground sm:h-12 sm:w-14 ${
-                selected === i ? "text-foreground" : "text-muted"
+              className={`group relative grid h-11 w-[clamp(40px,12.45vw,52px)] place-items-center rounded-full transition-colors sm:h-12 sm:w-14 ${
+                selected === i ? "text-[#31250d]" : "text-muted hover-capable:hover:text-foreground"
               }`}
             >
               <HugeiconsIcon
                 icon={icon}
                 aria-hidden
-                size={21}
-                strokeWidth={selected === i ? 2 : 1.7}
+                size={20}
+                strokeWidth={selected === i ? 2 : 1.8}
                 className={`motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-active:scale-90 hover-capable:motion-safe:group-hover:-translate-y-0.5 ${
-                  selected === i ? "motion-safe:scale-110" : ""
+                  selected === i ? "motion-safe:scale-105" : ""
                 }`}
               />
-              <Hint visible={preview === i}>{label}</Hint>
+              <Hint visible={preview !== null && selected === i}>{label}</Hint>
             </a>
           ))}
         </div>
@@ -154,11 +155,16 @@ export function BottomBar() {
       <a
         href={links.email}
         aria-label="Email me"
-        className={`${glass} group relative grid size-[58px] place-items-center text-foreground motion-safe:transition-transform motion-safe:active:scale-95 hover-capable:motion-safe:hover:-translate-y-0.5 sm:size-[62px]`}
+        className="group pointer-events-auto relative grid size-[54px] place-items-center rounded-full border border-black/5 bg-foreground text-background shadow-[0_5px_16px_#0003] motion-safe:transition-transform motion-safe:active:scale-95 hover-capable:motion-safe:hover:-translate-y-0.5 sm:size-[62px]"
       >
-        <HugeiconsIcon icon={Mail01Icon} size={22} strokeWidth={1.8} aria-hidden />
-        <span aria-hidden className="absolute top-2.5 right-2.5 size-1.5 rounded-full bg-new ring-2 ring-background" />
-        <Hint>Email me</Hint>
+        <HugeiconsIcon
+          icon={SentIcon}
+          size={22}
+          strokeWidth={1.9}
+          aria-hidden
+          className="motion-safe:transition-transform hover-capable:motion-safe:group-hover:translate-x-0.5 hover-capable:motion-safe:group-hover:-translate-y-0.5"
+        />
+        <Hint end>Email me</Hint>
       </a>
     </nav>
   );
