@@ -7,7 +7,7 @@
 :root {
   --background: #fafaf8;
   --foreground: #161615;
-  --muted: #6f6e6a;
+  --muted: #605f5b;
   --faint: #8e8d89;
   --surface: #efeeea;
   --inset: #f7f6f3;
@@ -22,7 +22,7 @@
 :root[data-theme="dark"] {
   --background: #0d0d0c;
   --foreground: #f0efeb;
-  --muted: #8e8d89;
+  --muted: #aaa9a4;
   --faint: #777570;
   --surface: #191918;
   --inset: #131312;

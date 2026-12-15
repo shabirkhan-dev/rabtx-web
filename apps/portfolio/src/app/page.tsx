@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { highlights, links, now, profile, siteUrl, skills, work } from "@/data/profile";
+import { ArrowRight, FileText, Mail } from "lucide-react";
+import { Github } from "@/components/brand-icons";
+import { links, profile, siteUrl, skills, work } from "@/data/profile";
 import { getPosts } from "@/data/posts";
 import { BottomBar } from "@/components/bottom-bar";
 import { EdgeFade } from "@/components/edge-fade";
@@ -13,12 +14,13 @@ import { LabList } from "@/components/lab/lab-list";
 import Link from "next/link";
 
 const strong = "font-medium text-foreground";
-const underlined = `${strong} underline decoration-from-font underline-offset-2`;
+const action =
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors min-[360px]:gap-2 min-[360px]:px-3 sm:px-4";
 
 /** A highlighter stroke over a key phrase; it swipes across once on load (`.marker` in globals.css). */
 function Mark({ delay, children }: { delay: number; children: React.ReactNode }) {
   return (
-    <mark className={`marker ${strong}`} style={{ "--delay": `${delay}s` } as React.CSSProperties}>
+    <mark className={`marker whitespace-nowrap ${strong}`} style={{ "--delay": `${delay}s` } as React.CSSProperties}>
       {children}
     </mark>
   );
@@ -26,65 +28,65 @@ function Mark({ delay, children }: { delay: number; children: React.ReactNode })
 
 function Intro() {
   return (
-    <header className="flex flex-col gap-7">
-      <div className="flex items-center gap-3.5">
+    <header className="flex flex-col gap-5">
+      <div className="flex items-center gap-2 min-[360px]:gap-3.5">
         <Image
           src="/avatar.webp"
-          alt={profile.name}
+          alt=""
           width={56}
           height={56}
           priority
-          className="size-14 rounded-[10px] object-cover"
+          className="size-12 min-[360px]:size-14 rounded-[10px] object-cover"
         />
-        <div className="flex-1 text-sm leading-5 tracking-[-0.0064em]">
-          <h1 className="font-medium text-foreground">{profile.name}</h1>
-          <p className="text-muted">{profile.role}</p>
+        <div className="flex-1">
+          <h1 className="text-2xl leading-8 font-semibold tracking-tight text-foreground">{profile.name}</h1>
+          <p className="text-[13px] leading-6 text-muted min-[360px]:text-sm sm:text-base">{profile.role}</p>
         </div>
         <ThemeToggle />
       </div>
-      <p className="focus-in flex w-fit max-w-full items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-2.5 text-[13px] leading-4 tracking-[-0.0064em] text-muted">
-        <span className="relative flex size-2 shrink-0" aria-hidden="true">
-          <span className="absolute inset-0 animate-ping rounded-full bg-new opacity-60 motion-reduce:hidden" />
-          <span className="relative size-2 rounded-full bg-new" />
-        </span>
-        <span className="font-medium text-foreground">Now</span>
-        <span className="truncate">{now.text}</span>
-        <span className="hidden shrink-0 font-mono text-[11px] text-faint sm:inline">· {now.updated}</span>
+      <p className="focus-in flex w-fit items-center gap-2.5 rounded-2xl bg-surface px-3.5 py-1.5 text-sm leading-5 text-foreground">
+        <span className="size-2 shrink-0 rounded-full bg-new ring-4 ring-new/10" aria-hidden="true" />
+        {profile.availability}
       </p>
-      <div className="flex flex-col gap-4 text-sm leading-5 tracking-[-0.0064em] text-muted">
-        <p className="focus-in" style={{ "--delay": "0.15s" } as React.CSSProperties}>
-          Based in <span className={strong}>Islamabad</span>, building web and mobile products{" "}
-          <Mark delay={0.9}>end to end</Mark>, from the interface and the API to the pipeline that
-          ships them
+      <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted">
+        <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
+          I’m based in <span className={strong}>Islamabad</span> and have spent{" "}
+          <Mark delay={0.7}>8+ years</Mark> building web and mobile products, from React Native
+          apps to the APIs behind them.
         </p>
-        <p className="focus-in" style={{ "--delay": "0.33s" } as React.CSSProperties}>
-          Right now I am leading the frontend of <span className={strong}>Auspira</span> at{" "}
-          <span className={strong}>Nexora AI</span>, and building{" "}
-          <a href={highlights[0].live}>
+        <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
+          I led the frontend rebuild of an HR platform used by{" "}
+          <span className={strong}>PepsiCo and Intel</span>. Key pages now load{" "}
+          <Mark delay={0.95}>35% faster</Mark>.
+        </p>
+        <p className="focus-in" style={{ "--delay": "0.3s" } as React.CSSProperties}>
+          Today I lead frontend development for <span className={strong}>Auspira</span> at Nexora AI.
+          I’m also building{" "}
+          <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
-          , an open-source workspace where people and AI coding agents work on the same project, now
-          in public beta
+          , an open-source workspace for developers and AI agents, now in public beta.
         </p>
-        <p className="focus-in" style={{ "--delay": "0.51s" } as React.CSSProperties}>
-          The last eight years have moved between freelance work, an AI startup, and leading
-          frontend teams, most recently on the rebuild of an HR platform used by{" "}
-          <Mark delay={1.5}>PepsiCo and Intel</Mark>
-        </p>
-        <p className="focus-in" style={{ "--delay": "0.69s" } as React.CSSProperties}>
-          I share my work on{" "}
-          <a href={links.github} className={underlined}>
-            GitHub
-          </a>
-          , my{" "}
-          <a href={links.cv} target="_blank" rel="noopener" className={underlined}>
-            CV
-          </a>{" "}
-          is a PDF, and I can be reached by{" "}
-          <a href={links.email} className={underlined}>
-            email
-          </a>
-        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <a href={links.email} className={`${action} bg-foreground text-background hover-capable:hover:opacity-85`}>
+          <Mail className="size-4" aria-hidden="true" />
+          Email me
+        </a>
+        <a
+          href={links.cv}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View CV (PDF, opens in a new tab)"
+          className={`${action} border border-line hover-capable:hover:bg-surface`}
+        >
+          <FileText className="size-4" aria-hidden="true" />
+          View CV
+        </a>
+        <a href={links.github} className={`${action} text-muted hover-capable:hover:text-foreground`}>
+          <Github className="hidden size-4 sm:block" aria-hidden="true" />
+          GitHub
+        </a>
       </div>
     </header>
   );
@@ -115,7 +117,7 @@ async function Writing() {
           ) : (
             <span className="h-16 w-20 shrink-0 rounded-lg bg-linear-to-r from-raised to-chip" />
           )}
-          <div className="flex flex-1 flex-col gap-1 text-sm leading-5 tracking-[-0.0064em]">
+          <div className="flex flex-1 flex-col gap-1 text-sm leading-5 sm:text-base sm:leading-6">
             <p className="font-medium text-foreground">{post.title}</p>
             <p className="max-w-[400px] text-muted">{post.excerpt}</p>
           </div>
@@ -144,8 +146,8 @@ function Lab() {
           <ArrowRight className="size-3.5" strokeWidth={1.5} />
         </Link>
       </div>
-      <p className="mt-2 max-w-[440px] text-sm leading-5 tracking-[-0.0064em] text-muted">
-        Experiments I build to learn something: interface studies, rendering tricks and components
+      <p className="mt-2 max-w-[440px] text-base leading-6 text-muted">
+        Small experiments in interaction design, animation and rendering.
       </p>
       <div className="h-5" />
       <LabList />
@@ -165,7 +167,7 @@ function Work() {
           return (
             <li
               key={job.company}
-              className="reveal relative grid grid-cols-[20px_1fr] gap-x-3 pb-8 text-sm leading-5 tracking-[-0.0064em] last:pb-0"
+              className="reveal relative grid grid-cols-[20px_1fr] gap-x-3 pb-9 text-base leading-6 last:pb-0"
             >
               {/* The rail: one dot per role, joined by a dotted trail down to the next. */}
               {last ? null : (
@@ -192,7 +194,7 @@ function Work() {
                   </p>
                 </div>
                 <p className="text-muted">{job.role}</p>
-                <p className="mt-2 max-w-[440px] text-faint">{job.summary}</p>
+                <p className="mt-2 max-w-[480px] text-pretty text-muted">{job.summary}</p>
               </div>
             </li>
           );
@@ -271,8 +273,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="flex flex-col gap-16 md:gap-[88px]">
-        <Intro />
-        <Highlights />
+        <div className="flex flex-col gap-12 sm:gap-14">
+          <Intro />
+          <Highlights />
+        </div>
         <Lab />
         <Work />
         <Skills />

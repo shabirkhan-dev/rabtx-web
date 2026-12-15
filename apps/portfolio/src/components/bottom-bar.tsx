@@ -73,9 +73,9 @@ export function BottomBar() {
   return (
     <nav
       aria-label="Sections"
-      className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-5"
+      className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-2 min-[384px]:px-5"
     >
-      <div className="pointer-events-auto flex w-full max-w-[550px] items-center justify-between gap-3">
+      <div className="pointer-events-auto flex w-full max-w-[550px] items-center justify-between gap-2 min-[384px]:gap-3">
         <ul className={`relative flex items-center rounded-full p-1.5 ${glass}`}>
           <li
             aria-hidden="true"
@@ -99,7 +99,7 @@ export function BottomBar() {
                   aria-label={label}
                   aria-current={on ? "location" : undefined}
                   title={label}
-                  className={`flex h-11 items-center rounded-full px-4 text-sm leading-5 font-medium tracking-[-0.0064em] transition-colors duration-300 active:scale-95 md:h-12 md:px-5 ${
+                  className={`flex h-11 items-center rounded-full px-3 min-[384px]:px-4 text-sm leading-5 font-medium tracking-[-0.0064em] transition-colors duration-300 active:scale-95 md:h-12 md:px-5 ${
                     on ? "text-foreground" : "text-muted hover-capable:hover:text-foreground"
                   }`}
                 >

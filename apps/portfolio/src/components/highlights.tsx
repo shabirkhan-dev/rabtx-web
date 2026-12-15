@@ -46,12 +46,12 @@ function HighlightCard({
       </div>
       <div className="flex w-full gap-2">
         <div className="flex flex-1 flex-col gap-0.5">
-          <p className="text-sm leading-5 font-medium tracking-[-0.0064em] text-foreground">
+          <p className="text-base leading-6 font-medium tracking-[-0.0064em] text-foreground">
             {highlight.name}
           </p>
-          <p className="text-xs leading-4 tracking-[-0.0064em] text-muted">{highlight.label}</p>
+          <p className="text-sm leading-5 tracking-[-0.0064em] text-muted">{highlight.label}</p>
         </div>
-        <p className="font-mono text-[9px] leading-[14px] text-muted">{highlight.year}</p>
+        <p className="font-mono text-xs leading-6 text-muted">{highlight.year}</p>
       </div>
     </button>
   );
