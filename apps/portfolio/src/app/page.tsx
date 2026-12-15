@@ -4,6 +4,7 @@ import { ClickSound, ListenIntro } from "@/components/intro-audio";
 import { Github } from "@/components/brand-icons";
 import { links, profile, siteUrl, skills, work } from "@/data/profile";
 import { getPosts } from "@/data/posts";
+import { ArticleCover } from "@/components/article-cover";
 import { BottomBar } from "@/components/bottom-bar";
 import { EdgeFade } from "@/components/edge-fade";
 import { Highlights } from "@/components/highlights";
@@ -123,34 +124,26 @@ async function Writing() {
           All posts <ArrowUpRight aria-hidden className="size-4" />
         </a>
       </div>
-      <ul className="mt-3 empty:hidden">
-        {posts.map((post) => (
-          <li key={post.slug}>
+      <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 empty:hidden min-[370px]:gap-x-4 sm:gap-x-5 sm:gap-y-7">
+        {posts.map((post, index) => (
+          <li key={post.slug} className="min-w-0">
             <a
               href={post.url}
-              className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover-capable:hover:bg-surface focus-visible:bg-surface sm:gap-4"
+              className="group flex h-full flex-col rounded-xl"
             >
-              {post.thumbnail && (
-                <Image
-                  src={post.thumbnail}
-                  alt=""
-                  width={60}
-                  height={48}
-                  className="w-[50px] shrink-0 rounded-lg ring-1 ring-line sm:w-[60px]"
-                />
-              )}
-              <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-                <span className="flex-1 text-[15px] leading-5 font-medium text-pretty tracking-tight sm:text-base sm:leading-[22px]">
-                  {post.title}
-                </span>
-                <time dateTime={post.publishedAt} className="text-xs text-muted tabular-nums">
+              <ArticleCover slug={post.slug} index={index} />
+              <span className="mt-2.5 flex items-center justify-between text-muted">
+                <time dateTime={post.publishedAt} className="font-mono text-[11px] sm:text-xs">
                   {postDate.format(new Date(post.publishedAt))}
                 </time>
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-4 group-hover:text-foreground motion-safe:transition-transform hover-capable:motion-safe:group-hover:translate-x-0.5 hover-capable:motion-safe:group-hover:-translate-y-0.5"
+                />
               </span>
-              <ArrowUpRight
-                aria-hidden
-                className="size-4 shrink-0 text-muted group-hover:text-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-              />
+              <span className="mt-1 text-sm leading-5 font-medium text-balance tracking-tight [overflow-wrap:anywhere] min-[370px]:text-[15px] sm:text-[17px] sm:leading-[23px]">
+                {post.title}
+              </span>
             </a>
           </li>
         ))}
