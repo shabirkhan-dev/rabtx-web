@@ -12,7 +12,7 @@ type Props = {
 };
 
 const pill =
-  "flex items-center justify-center gap-2 rounded-full py-2.5 pr-3.5 pl-4 text-sm leading-5 font-medium tracking-[-0.0064em] transition-opacity hover-capable:hover:opacity-85 max-md:flex-1";
+  "flex items-center justify-center gap-1.5 rounded-full px-2 py-3 sm:px-4 text-sm leading-5 font-medium tracking-[-0.0064em] transition-opacity hover-capable:hover:opacity-85 max-md:grow";
 
 /**
  * The project details from the Figma "Project" frames: a centred dialog on desktop and a
@@ -67,10 +67,21 @@ export function ProjectDialog({ ref, project }: Props) {
               <p className="font-mono text-[9px] leading-[14px] text-muted">{project.year}</p>
             </div>
 
-            <div className="flex flex-col gap-3 text-sm leading-[22px] tracking-[-0.0064em] text-muted">
+            <div className="flex flex-col gap-3 text-base leading-6 tracking-[-0.0064em] text-muted">
               {project.about.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {project.writeup ? (
+                <a
+                  href={project.writeup.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-fit text-sm font-medium text-foreground underline underline-offset-4"
+                >
+                  {project.writeup.title}
+                  <ArrowUpRight className="ml-1 inline size-4" aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
 
             <dl className="flex flex-col text-sm leading-5 tracking-[-0.0064em]">
@@ -86,7 +97,7 @@ export function ProjectDialog({ ref, project }: Props) {
             </dl>
 
             {project.live || project.github ? (
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {project.live ? (
                   <a
                     href={project.live}

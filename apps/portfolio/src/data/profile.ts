@@ -2,23 +2,20 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://shabirkhan.rabtx.dev";
 
 export const links = {
+  grid: "https://grid.rabtx.dev",
   github: "https://github.com/shabirkhan-dev",
   linkedin: "https://linkedin.com/in/shabirkhan23",
   email: "mailto:shabirkhan.dev@gmail.com",
   cv: "/shabir-khan-cv.pdf",
 };
 
-/** The "Now" line under the name. Update the text and month when the focus changes. */
-export const now = {
-  text: "Shipping Grid's public beta and leading the Auspira frontend",
-  updated: "November 2026",
-};
-
 export const profile = {
   name: "Shabir Khan",
   role: "Senior Full-Stack Engineer",
   location: "Islamabad, Pakistan",
-  availability: "Open to remote, hybrid and relocation, full-time or contract",
+  availability: "Open to full-time and contract work",
+  introduction:
+    "Hi, I’m Shabir Khan, a senior full-stack engineer in Islamabad. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. Today I lead frontend development for Auspira at Nexora AI. I’m also building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.",
   description:
     "Senior full-stack engineer in Islamabad with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.",
 };
@@ -27,6 +24,8 @@ export type Highlight = {
   id: "grid" | "synone" | "studia" | "synapse" | "starter" | "school-os";
   name: string;
   label: string;
+  preview: string;
+  building?: boolean;
   year: string;
   isNew?: boolean;
   /** Product screenshot in public/projects, shown on the card and first in the dialog. */
@@ -36,7 +35,7 @@ export type Highlight = {
   about: string[];
   facts: [label: string, value: string][];
   github?: string;
-  /** The running product; the dialog's one button opens it, otherwise GitHub. */
+  writeup?: { title: string; url: string };
   live?: string;
 };
 
@@ -44,7 +43,9 @@ export const highlights: Highlight[] = [
   {
     id: "grid",
     name: "Grid",
-    label: "Agent workspace",
+    label: "Workspace for AI coding agents",
+    preview: "Assign work to AI agents and review their changes from your phone.",
+    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/grid-board.webp",
@@ -55,29 +56,35 @@ export const highlights: Highlight[] = [
       "/projects/grid-ship.webp",
     ],
     about: [
-      "A self-hosted workspace where people and AI coding agents share one project board, live agent threads, a file editor, terminals and pull request checks, from desktop or phone",
-      "Works with Claude Code, Codex, opencode and any ACP agent",
+      "I built Grid to keep a task, its code and the agent working on it in one place. You can start a task on your laptop and review the changes on your phone.",
+      "A Rust runner works in the project folder and streams edits, commands and test results over WebSockets. The work keeps running when you close the browser.",
     ],
     facts: [
       ["Role", "Founder and lead engineer"],
-      ["Stack", "SolidJS, Hono, PostgreSQL, Bun"],
+      ["Stack", "SolidJS, Hono, PostgreSQL, Bun, Rust"],
       ["Status", "Public beta"],
       ["License", "MIT / Apache-2.0"],
     ],
     github: "https://github.com/Rabtx/grid",
-    live: "https://grid.rabtx.dev",
+    live: links.grid,
+    writeup: {
+      title: "How I built Grid with the agents it runs",
+      url: "https://rabtx.dev/writing/building-grid-with-the-agents-it-runs",
+    },
   },
   {
     id: "synone",
     name: "Synone",
-    label: "Life app",
+    label: "Offline daily planner",
+    preview: "Plan meals, workouts and spending on one calendar, even offline.",
+    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/synone-today.webp",
     screens: ["/projects/synone-training.webp", "/projects/synone-insights.webp"],
     about: [
-      "A mobile-first life app: plan the day, train, track money and meals, keep care routines and prayer times, and see all of it on one calendar",
-      "Offline first: everything is written on the phone and synced to your account in the background",
+      "Synone brings workouts, meals, spending and routines onto one calendar. You can log a set at the gym even when the connection drops.",
+      "I built Synone to save changes on the phone first and sync them in the background when the connection returns.",
     ],
     facts: [
       ["Role", "Author"],
@@ -86,11 +93,16 @@ export const highlights: Highlight[] = [
       ["License", "MIT / Apache-2.0"],
     ],
     github: "https://github.com/shabirkhan-dev/personal-os",
+    writeup: {
+      title: "How Synone works offline",
+      url: "https://rabtx.dev/writing/synone-a-life-app-that-works-offline",
+    },
   },
   {
     id: "studia",
     name: "Studia",
-    label: "Study workspace",
+    label: "Offline study planner",
+    preview: "Organize course notes and schedule reviews with spaced repetition.",
     year: "2026",
     isNew: true,
     image: "/projects/studia-library.webp",
@@ -100,8 +112,8 @@ export const highlights: Highlight[] = [
       "/projects/studia-focus.webp",
     ],
     about: [
-      "A local-first, offline study workspace for students: organize courses, readings and links, plan your week, review with spaced repetition, and track your streak, with no account and no server",
-      "Offline-first PWA that installs on iOS, Android and desktop; everything stays in the browser, in IndexedDB on the device",
+      "Students can plan a week of reading, organize course materials and review them with spaced repetition, even without internet access.",
+      "I built Studia as an installable web app. IndexedDB keeps study history on the device, so students can start without an account or a server.",
     ],
     facts: [
       ["Role", "Author"],
@@ -114,13 +126,14 @@ export const highlights: Highlight[] = [
   {
     id: "synapse",
     name: "Synapse",
-    label: "AI platform",
+    label: "Document search with citations",
+    preview: "Ask questions about your documents and check the source of each answer.",
     year: "2026",
     isNew: true,
-    image: "/projects/synapse-documents.webp",
+    image: "/projects/synapse-chat.webp",
     about: [
-      "An AI platform monorepo — ingestion, knowledge, retrieval, generation and evaluation — on Bun workspaces and Turborepo",
-      "A Bun + Hono API with RAG on pgvector and streaming tool-calling chat, a background worker on pg-boss, and a Next.js console",
+      "Synapse lets teams ask questions about their own documents and follow each citation back to the exact passage behind the answer.",
+      "I split document processing into a background worker and built an inspector to compare keyword, vector and hybrid search results for the same question.",
     ],
     facts: [
       ["Role", "Author"],
@@ -133,11 +146,13 @@ export const highlights: Highlight[] = [
   {
     id: "starter",
     name: "Starter",
-    label: "SaaS monorepo",
+    label: "SaaS starter for web and mobile",
+    preview: "Start a SaaS product with web, mobile and API projects already connected.",
     year: "2025",
     image: "/projects/starter.webp",
     about: [
-      "A production-ready SaaS monorepo on Bun and Turborepo: Next.js, Expo, NestJS and Fumadocs apps sharing one UI layer, one TypeScript config and one CI pipeline",
+      "I built Starter so I could begin a new SaaS project without setting up the web app, mobile app, API and documentation from scratch each time.",
+      "The apps share UI components, TypeScript settings and one CI pipeline in a Bun workspace managed with Turborepo.",
     ],
     facts: [
       ["Role", "Author"],
@@ -150,13 +165,15 @@ export const highlights: Highlight[] = [
   {
     id: "school-os",
     name: "School OS",
-    label: "School platform",
+    label: "Attendance and school management",
+    preview: "Manage attendance, homework and student records across schools.",
+    building: true,
     year: "2025",
     image: "/projects/school-os.webp",
     screens: ["/projects/school-os-students.webp"],
     about: [
-      "A multi-tenant school platform: a teacher scans a student's QR code at the gate, the parent gets a WhatsApp alert, and the principal's dashboard updates",
-      "Students, guardians, staff, attendance, homework and assessments are built; parent alerts are next",
+      "Teachers can record attendance and manage homework and assessments. Principals can see attendance across the school from one dashboard.",
+      "I built one platform for multiple schools. Each school manages its own student, guardian and staff records.",
     ],
     facts: [
       ["Role", "Author"],
@@ -169,6 +186,7 @@ export const highlights: Highlight[] = [
 
 export type Job = {
   company: string;
+  logo?: string;
   role: string;
   /** Shown next to the role when it is not a full-time job. */
   type?: "Contract" | "Part-time";
@@ -184,43 +202,46 @@ export const work: Job[] = [
     company: "Nexora AI",
     role: "Senior Frontend Lead",
     type: "Contract",
-    summary: "Leading the frontend of Auspira, a contract-management platform for a UK client",
+    summary: "Built shared components for Auspira that helped cut duplicate code by over 50%.",
     from: "2026",
     to: "Now",
   },
   {
     company: "RabtX",
-    role: "Founder",
-    summary: "Building Grid, Synone, School OS and Starter, each designed and shipped end to end",
+    logo: "/companies/rabtx.png",
+    role: "Founder and Lead Engineer",
+    summary: "Launched Grid in public beta. Built the web app, API and Rust runner.",
     from: "2025",
     to: "Now",
   },
   {
     company: "Kansai Group",
+    logo: "/companies/kansai.png",
     role: "Frontend Engineer, Web and Mobile",
     type: "Part-time",
-    summary: "Built the Expo app, the vehicle listing site and the admin panel for a used-car exporter in Osaka",
+    summary: "Built vehicle listings and an Expo app for an Osaka exporter. Cut API response sizes by 50%.",
     from: "2024",
     to: "2026",
   },
   {
     company: "Excelorithm",
+    logo: "/companies/excelorithm.png",
     role: "Lead Frontend Engineer",
-    summary: "Led the rebuild of BullseyeEngagement, an HR platform used by PepsiCo, Intel and Emory, with 35% faster page loads",
+    summary: "Led the BullseyeEngagement rebuild. Key pages loaded 35% faster and server load fell 20%.",
     from: "2023",
     to: "2025",
   },
   {
     company: "Revoxai",
     role: "Senior Full-Stack Developer",
-    summary: "Built an AI e-learning platform: the Next.js frontend and the Node.js APIs behind it",
+    summary: "Connected a Next.js learning platform to AI services through Node.js APIs.",
     from: "2021",
     to: "2023",
   },
   {
     company: "Freelance",
     role: "Software Developer",
-    summary: "Web and mobile apps for clients, on Fiverr and direct",
+    summary: "Built web and mobile apps for direct clients and customers on Fiverr.",
     from: "2018",
     to: "2021",
   },

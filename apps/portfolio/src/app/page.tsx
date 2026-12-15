@@ -1,6 +1,8 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { highlights, links, now, profile, siteUrl, skills, work } from "@/data/profile";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, FileText, Mail } from "lucide-react";
+import { ClickSound, ListenIntro } from "@/components/intro-audio";
+import { Github } from "@/components/brand-icons";
+import { links, profile, siteUrl, skills, work } from "@/data/profile";
 import { getPosts } from "@/data/posts";
 import { BottomBar } from "@/components/bottom-bar";
 import { EdgeFade } from "@/components/edge-fade";
@@ -13,12 +15,13 @@ import { LabList } from "@/components/lab/lab-list";
 import Link from "next/link";
 
 const strong = "font-medium text-foreground";
-const underlined = `${strong} underline decoration-from-font underline-offset-2`;
+const action =
+  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors min-[375px]:gap-2 min-[375px]:px-3 sm:px-4";
 
 /** A highlighter stroke over a key phrase; it swipes across once on load (`.marker` in globals.css). */
 function Mark({ delay, children }: { delay: number; children: React.ReactNode }) {
   return (
-    <mark className={`marker ${strong}`} style={{ "--delay": `${delay}s` } as React.CSSProperties}>
+    <mark className={`marker whitespace-nowrap ${strong}`} style={{ "--delay": `${delay}s` } as React.CSSProperties}>
       {children}
     </mark>
   );
@@ -26,65 +29,75 @@ function Mark({ delay, children }: { delay: number; children: React.ReactNode })
 
 function Intro() {
   return (
-    <header className="flex flex-col gap-7">
-      <div className="flex items-center gap-3.5">
+    <header className="flex flex-col gap-5">
+      <div className="flex items-center gap-2 min-[360px]:gap-3.5">
         <Image
           src="/avatar.webp"
-          alt={profile.name}
+          alt=""
           width={56}
           height={56}
           priority
-          className="size-14 rounded-[10px] object-cover"
+          className="size-12 min-[360px]:size-14 rounded-[10px] object-cover"
         />
-        <div className="flex-1 text-sm leading-5 tracking-[-0.0064em]">
-          <h1 className="font-medium text-foreground">{profile.name}</h1>
-          <p className="text-muted">{profile.role}</p>
+        <div className="flex-1">
+          <h1 className="text-xl min-[360px]:text-2xl leading-8 font-semibold tracking-tight text-foreground">{profile.name}</h1>
+          <p className="text-[13px] leading-6 text-muted min-[360px]:text-sm sm:text-base">{profile.role}</p>
         </div>
-        <ThemeToggle />
+        <div className="flex shrink-0 gap-1.5">
+          <ClickSound />
+          <ThemeToggle />
+        </div>
       </div>
-      <p className="focus-in flex w-fit max-w-full items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-2.5 text-[13px] leading-4 tracking-[-0.0064em] text-muted">
-        <span className="relative flex size-2 shrink-0" aria-hidden="true">
-          <span className="absolute inset-0 animate-ping rounded-full bg-new opacity-60 motion-reduce:hidden" />
-          <span className="relative size-2 rounded-full bg-new" />
-        </span>
-        <span className="font-medium text-foreground">Now</span>
-        <span className="truncate">{now.text}</span>
-        <span className="hidden shrink-0 font-mono text-[11px] text-faint sm:inline">· {now.updated}</span>
+      <p className="focus-in flex items-center gap-2.5 pl-1 text-sm leading-5 text-muted">
+        <span className="size-2 shrink-0 rounded-full bg-new ring-4 ring-new/10" aria-hidden="true" />
+        {profile.availability}
       </p>
-      <div className="flex flex-col gap-4 text-sm leading-5 tracking-[-0.0064em] text-muted">
-        <p className="focus-in" style={{ "--delay": "0.15s" } as React.CSSProperties}>
-          Based in <span className={strong}>Islamabad</span>, building web and mobile products{" "}
-          <Mark delay={0.9}>end to end</Mark>, from the interface and the API to the pipeline that
-          ships them
+      <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted">
+        <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
+          I’m based in <span className={strong}>Islamabad</span> with{" "}
+          <Mark delay={0.7}>8+ years</Mark> building web apps, mobile apps and the APIs behind them.
         </p>
-        <p className="focus-in" style={{ "--delay": "0.33s" } as React.CSSProperties}>
-          Right now I am leading the frontend of <span className={strong}>Auspira</span> at{" "}
-          <span className={strong}>Nexora AI</span>, and building{" "}
-          <a href={highlights[0].live}>
+        <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
+          I led the frontend rebuild of an HR platform used by{" "}
+          <span className={strong}>PepsiCo and Intel</span>. Key pages now load{" "}
+          <Mark delay={0.95}>35% faster</Mark>.
+        </p>
+        <p className="focus-in" style={{ "--delay": "0.3s" } as React.CSSProperties}>
+          I lead the frontend of <span className={strong}>Auspira</span> at Nexora AI and build{" "}
+          <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
-          , an open-source workspace where people and AI coding agents work on the same project, now
-          in public beta
+          , an open-source workspace for developers and AI agents.
         </p>
-        <p className="focus-in" style={{ "--delay": "0.51s" } as React.CSSProperties}>
-          The last eight years have moved between freelance work, an AI startup, and leading
-          frontend teams, most recently on the rebuild of an HR platform used by{" "}
-          <Mark delay={1.5}>PepsiCo and Intel</Mark>
-        </p>
-        <p className="focus-in" style={{ "--delay": "0.69s" } as React.CSSProperties}>
-          I share my work on{" "}
-          <a href={links.github} className={underlined}>
-            GitHub
-          </a>
-          , my{" "}
-          <a href={links.cv} target="_blank" rel="noopener" className={underlined}>
-            CV
-          </a>{" "}
-          is a PDF, and I can be reached by{" "}
-          <a href={links.email} className={underlined}>
-            email
-          </a>
-        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2">
+        <a
+          href={links.email}
+          className={`${action} bg-foreground text-background hover-capable:hover:opacity-85`}
+        >
+          <Mail className="hidden size-4 min-[350px]:block" aria-hidden />
+          Email me
+        </a>
+        <a
+          href={links.cv}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View CV (PDF, opens in a new tab)"
+          className={`${action} min-w-10 border border-line hover-capable:hover:bg-surface`}
+        >
+          <FileText className="hidden size-4 min-[350px]:block" aria-hidden />
+          CV
+          <ArrowUpRight className="hidden size-3.5 sm:block" aria-hidden />
+        </a>
+        <a
+          href={links.github}
+          aria-label="GitHub"
+          className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium transition-colors hover-capable:hover:bg-surface sm:px-4"
+        >
+          <Github className="size-4" aria-hidden />
+          <span className="hidden sm:inline">GitHub</span>
+        </a>
+        <ListenIntro text={profile.introduction} />
       </div>
     </header>
   );
@@ -115,7 +128,7 @@ async function Writing() {
           ) : (
             <span className="h-16 w-20 shrink-0 rounded-lg bg-linear-to-r from-raised to-chip" />
           )}
-          <div className="flex flex-1 flex-col gap-1 text-sm leading-5 tracking-[-0.0064em]">
+          <div className="flex flex-1 flex-col gap-1 text-sm leading-5 sm:text-base sm:leading-6">
             <p className="font-medium text-foreground">{post.title}</p>
             <p className="max-w-[400px] text-muted">{post.excerpt}</p>
           </div>
@@ -144,8 +157,8 @@ function Lab() {
           <ArrowRight className="size-3.5" strokeWidth={1.5} />
         </Link>
       </div>
-      <p className="mt-2 max-w-[440px] text-sm leading-5 tracking-[-0.0064em] text-muted">
-        Experiments I build to learn something: interface studies, rendering tricks and components
+      <p className="mt-2 max-w-[440px] text-base leading-6 text-muted">
+        Small experiments in interaction design, animation and rendering.
       </p>
       <div className="h-5" />
       <LabList />
@@ -155,48 +168,46 @@ function Lab() {
 
 function Work() {
   return (
-    <section id="work" className="flex scroll-mt-16 flex-col">
-      <SectionTitle>Work</SectionTitle>
-      <div className="h-6" />
-      <ol className="flex flex-col">
-        {work.map((job, i) => {
-          const current = job.to === "Now";
-          const last = i === work.length - 1;
-          return (
-            <li
-              key={job.company}
-              className="reveal relative grid grid-cols-[20px_1fr] gap-x-3 pb-8 text-sm leading-5 tracking-[-0.0064em] last:pb-0"
-            >
-              {/* The rail: one dot per role, joined by a dotted trail down to the next. */}
-              {last ? null : (
-                <span className="absolute top-4 -bottom-1 left-[9px] w-[2px] bg-[radial-gradient(circle,var(--faint)_0.8px,transparent_1.1px)] bg-size-[2px_6px] bg-repeat-y opacity-55" aria-hidden="true" />
-              )}
-              <span
-                className={`relative mt-1.5 size-2 justify-self-center rounded-full ${
-                  current ? "bg-new ring-4 ring-new/15" : "border border-faint bg-background"
-                }`}
-                aria-hidden="true"
+    <section id="work" className="scroll-mt-16">
+      <div className="mb-6 flex items-center gap-4">
+        <SectionTitle>Experience</SectionTitle>
+        <span className="dotted-t h-0.5 flex-1" aria-hidden />
+      </div>
+      <ol>
+        {work.map((job) => (
+          <li key={job.company} className="relative flex gap-3 pb-7 last:pb-0 sm:gap-4">
+            {job !== work.at(-1) && (
+              <span aria-hidden className="absolute top-11 bottom-1.5 left-[19px] w-px bg-line" />
+            )}
+            {job.logo ? (
+              <Image
+                src={job.logo}
+                alt=""
+                width={40}
+                height={40}
+                className="size-10 shrink-0 rounded-xl bg-white object-contain"
               />
-              <div className="flex flex-col">
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-medium text-foreground">{job.company}</span>
-                    {job.type ? (
-                      <span className="rounded-full border border-line px-2 text-[11px] leading-[18px] text-muted">
-                        {job.type}
-                      </span>
-                    ) : null}
-                  </p>
-                  <p className="shrink-0 font-mono text-[11px] leading-5 whitespace-nowrap text-faint">
-                    {job.from} — {current ? <span className="text-new">Now</span> : job.to}
-                  </p>
-                </div>
-                <p className="text-muted">{job.role}</p>
-                <p className="mt-2 max-w-[440px] text-faint">{job.summary}</p>
+            ) : (
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-muted">
+                {job.company === "Freelance" ? <BriefcaseBusiness size={19} /> : <Building2 size={19} />}
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                <h3 className="font-medium tracking-tight">{job.company}</h3>
+                <p className="font-mono text-[11px] text-muted sm:text-xs">
+                  {job.from} — {job.to === "Now" ? (
+                    <span className="text-emerald-700 dark:text-new">Now</span>
+                  ) : job.to}
+                </p>
               </div>
-            </li>
-          );
-        })}
+              <p className="text-sm leading-5 text-muted">
+                {job.role}{job.type && <span className="whitespace-nowrap"> · {job.type}</span>}
+              </p>
+              <p className="mt-2 text-[15px] leading-[22px] text-pretty text-muted">{job.summary}</p>
+            </div>
+          </li>
+        ))}
       </ol>
     </section>
   );
@@ -265,16 +276,18 @@ const personJsonLd = {
 
 export default function Home() {
   return (
-    <PageColumn>
+    <PageColumn wide>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
-      <div className="flex flex-col gap-16 md:gap-[88px]">
-        <Intro />
-        <Highlights />
-        <Lab />
+      <div className="flex flex-col gap-14 md:gap-[72px]">
+        <div className="flex flex-col gap-6">
+          <Intro />
+          <Highlights />
+        </div>
         <Work />
+        <Lab />
         <Skills />
         <Writing />
         <SiteFooter />

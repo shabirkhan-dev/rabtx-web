@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div className="flex flex-1 flex-col gap-3">
           <SectionTitle>Elsewhere</SectionTitle>
           <p className="max-w-[300px] text-sm leading-6 tracking-[-0.0064em] text-muted">
-            {profile.availability}
+            {profile.availability}. I can work remotely, join a hybrid team or relocate.
           </p>
         </div>
         <ul className="flex items-center gap-2">
