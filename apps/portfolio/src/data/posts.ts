@@ -1,57 +1,53 @@
 import "server-only";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { cache } from "react";
+import matter from "gray-matter";
 
-/**
- * Posts are written once, on rabtx.dev, and this site lists them from its RSS feed. Each entry
- * links to the post there, so search engines see one original instead of two copies.
- * POSTS_FEED_URL points it at another feed, such as a local rabtx-landing server.
- */
-export const FEED_URL = process.env.POSTS_FEED_URL ?? "https://rabtx.dev/writing/feed.xml";
+const directory = path.join(process.cwd(), "content", "writing");
 
 export type Post = {
   slug: string;
   title: string;
-  excerpt: string;
+  description: string;
   publishedAt: string;
-  url: string;
+  readingTime: string;
+  cover?: string;
+  body: string;
 };
 
-function tag(item: string, name: string) {
-  const match = item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
-  return match ? unescape(match[1].trim()) : "";
-}
-
-function unescape(text: string) {
-  return text
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&");
-}
-
-/** Reads the feed's items. Exported for tests; the feed is our own, so a small parser is enough. */
-export function parseFeed(xml: string): Post[] {
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => {
-    const url = tag(item, "link");
-    const slug = url.split("/").filter(Boolean).pop() ?? url;
-    return {
-      slug,
-      title: tag(item, "title"),
-      excerpt: tag(item, "description"),
-      publishedAt: new Date(tag(item, "pubDate")).toISOString(),
-      url,
-    };
-  });
-}
-
-/** Newest first, refreshed daily. Keep the archive link available if the feed is unreachable. */
-export async function getPosts(): Promise<Post[]> {
-  try {
-    const res = await fetch(FEED_URL, { next: { revalidate: 86400 } });
-    if (!res.ok) throw new Error(`feed returned ${res.status}`);
-    return parseFeed(await res.text());
-  } catch (error) {
-    console.error(`Could not read ${FEED_URL}:`, error);
-    return [];
+async function readPost(file: string): Promise<Post | null> {
+  const { data, content } = matter(await readFile(path.join(directory, file), "utf8"));
+  if (data.draft === true || data.status === "draft") return null;
+  const slug = data.slug ?? file.slice(0, -3);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !data.title || !data.publishedAt || !content.trim()) {
+    throw new Error(`Check the slug, title, publishedAt and article body in ${file}`);
   }
+  const body = content.trim().replace(/^::lead\s+/gm, "").replace(/^>\s*\[!NOTE\]\s*/gm, "> ");
+  const words = body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).length;
+  return {
+    slug,
+    title: data.title,
+    description: data.standfirst || data.excerpt || "",
+    publishedAt: new Date(data.publishedAt).toISOString(),
+    readingTime: `${Math.max(1, Math.round(words / 200))} min read`,
+    cover: data.cover,
+    body,
+  };
+}
+
+// Resolve URLs against published entries only. Never use request parameters as file paths.
+export const getPosts = cache(async () => {
+  const files = (await readdir(directory)).filter((file) => file.endsWith(".md")).sort();
+  const posts = (await Promise.all(files.map(readPost))).filter((post) => post !== null);
+  if (new Set(posts.map(({ slug }) => slug)).size !== posts.length) {
+    throw new Error("Duplicate article slug in content/writing");
+  }
+  return posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+});
+
+export function formatPostDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
 }

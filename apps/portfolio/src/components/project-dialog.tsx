@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import type { Ref } from "react";
-import { ArrowUpRight, Globe, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, X } from "lucide-react";
 import { Github } from "@/components/brand-icons";
 import type { Highlight } from "@/data/profile";
 import { ProjectMark } from "@/components/project-mark";
@@ -68,15 +69,13 @@ export function ProjectDialog({ ref, project, onClose }: Props) {
                 <p key={paragraph}>{paragraph}</p>
               ))}
               {project.writeup ? (
-                <a
+                <Link
                   href={project.writeup.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="w-fit text-sm font-medium text-foreground underline underline-offset-4"
                 >
                   {project.writeup.title}
-                  <ArrowUpRight className="ml-1 inline size-4" aria-hidden="true" />
-                </a>
+                  <ArrowRight className="ml-1 inline size-4" aria-hidden="true" />
+                </Link>
               ) : null}
             </div>
 

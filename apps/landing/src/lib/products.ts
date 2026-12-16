@@ -1,3 +1,4 @@
+import type { ArticleSlug } from "./posts";
 import type { ProductName } from "@/components/product-logo";
 
 export type Product = {
@@ -20,7 +21,7 @@ export type Product = {
 	/** How it's built, from the studio's side. */
 	built: string[];
 	/** Slugs of posts that relate to this product. */
-	posts: string[];
+	posts: ArticleSlug[];
 	facts: [string, string][];
 	screens: string[];
 	github?: string;

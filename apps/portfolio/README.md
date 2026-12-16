@@ -2,7 +2,7 @@
 
 A portfolio and blog built with Next.js App Router, TypeScript and Tailwind CSS,
 with the design from the "Portfolio" page of the Rabtx Figma file. Profile, projects and work
-live in `src/data/profile.ts`. Posts are written on rabtx.dev; this site lists them from its RSS feed.
+live in `src/data/profile.ts`. Articles live in `content/writing` alongside this app.
 
 ## Getting Started
 
@@ -32,44 +32,31 @@ Open [http://localhost:3000](http://localhost:3000).
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Optional | Public URL for sitemap/metadata. |
 
-## Content
+## Publishing an article
 
-- Profile, projects and work: `src/data/profile.ts`.
-- Writing: posts live in the rabtx-landing repo (`content/writing/*.md`) and are published at
-  rabtx.dev/writing. This site reads https://rabtx.dev/writing/feed.xml once a day
-  (`src/data/posts.ts`) and links each post there, so there is one original for search engines.
-  Old `/blog/...` URLs redirect permanently to the same post on rabtx.dev.
-- To add a post, add it to rabtx-landing. It appears here within a day. To show a cover image,
-  put it in `public/writing/` and add its slug to `THUMBNAILS` in `src/data/posts.ts`.
-- `POSTS_FEED_URL` points the list at another feed, such as a local rabtx-landing server.
+Add a Markdown file to `apps/portfolio/content/writing`. Use a lowercase, hyphenated
+filename such as `offline-sync.md`. The filename becomes the slug unless you specify
+one in the front matter. Keep published slugs stable so old links continue to work.
 
-## Section
+```md
+---
+title: "Offline sync in Synone"
+publishedAt: 2026-11-03
+standfirst: "How edits survive a dropped connection."
+draft: true
+---
 
-Body markdown...
+Write the article here.
 ```
 
-Set `draft: true` (or `status: draft`) to keep a post out of the published list.
+Remove `draft: true` to publish at the next build. An optional `cover` can point to a
+local screenshot such as `/writing/offline-sync.jpg` in `public/writing`. The cards use
+illustrations from `src/components/article-cover.tsx` with a geometric fallback.
 
-### Markdown format
-
-| Syntax | Renders as |
-| --- | --- |
-| `## Heading` | Section heading (collected into the table of contents) |
-| `### Subheading` | Subheading (not in TOC) |
-| `::lead Your text` | Large lead paragraph |
-| `> quote` | Pull quote |
-| `> [!NOTE] text` | Callout box (label can be any word) |
-| ` ```ts filename.ts ` | Code block with window chrome |
-| `- item` / `1. item` | Styled bullet / numbered list |
-| `---` | Decorative divider |
-
-## Project Structure
-
-- `src/app` — App Router pages; `/blog/...` redirects to rabtx.dev in `next.config.ts`
-- `src/components` — layout and UI components
-- `src/data/site.ts` — static profile, projects, testimonials, nav
-- `src/data/posts.ts` — reads the rabtx.dev writing feed
-- `src/data/posts.server.ts` — filesystem post loader
+The same files supply the four most recent articles on the home page, the archive
+at `/writing`, the individual reading pages, the sitemap and `/writing/feed.xml`.
+The portfolio handles legacy `/blog` paths. RabtX forwards old writing links here.
+Publishing a new post only requires deploying the portfolio.
 
 ## Useful Commands
 

@@ -4,7 +4,7 @@ import { ClickSound, ListenIntro } from "@/components/intro-audio";
 import { Github } from "@/components/brand-icons";
 import { links, profile, siteUrl, skills, work } from "@/data/profile";
 import { getPosts } from "@/data/posts";
-import { ArticleCover } from "@/components/article-cover";
+import { PostGrid } from "@/components/post-grid";
 import { BottomBar } from "@/components/bottom-bar";
 import { EdgeFade } from "@/components/edge-fade";
 import { Skills } from "@/components/skills";
@@ -53,14 +53,14 @@ function Intro() {
         <span className="size-2 shrink-0 rounded-full bg-new ring-4 ring-new/10" aria-hidden="true" />
         {profile.availability}
       </p>
-      <div className="flex flex-col gap-3 text-base leading-6 text-balance text-muted">
+      <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted sm:gap-4 sm:text-lg sm:leading-7">
         <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
           I’m based in <span className={strong}>Islamabad</span>. I’ve spent{" "}
-          <Mark delay={0.7}>8+ years</Mark> building web apps, mobile apps and APIs.
+          <Mark delay={0.7}>8+ years</Mark> building web and mobile apps and the APIs behind&nbsp;them.
         </p>
         <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
           I led the frontend rebuild of an HR platform used by{" "}
-          <span className={`${strong} whitespace-nowrap`}>PepsiCo and Intel</span>. Key pages load{" "}
+          <span className={`${strong} whitespace-nowrap`}>PepsiCo and Intel</span>. <span className="whitespace-nowrap">Key pages</span> load{" "}
           <Mark delay={0.95}>35% faster</Mark>.
         </p>
         <p className="focus-in" style={{ "--delay": "0.3s" } as React.CSSProperties}>
@@ -69,7 +69,7 @@ function Intro() {
           <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
-          , an open‑source workspace for developers and AI agents.
+          , an open‑source workspace for developers and AI&nbsp;agents.
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2 [&>:is(a,button)]:max-sm:grow">
@@ -105,13 +105,6 @@ function Intro() {
   );
 }
 
-const postDate = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
 async function Writing() {
   const posts = (await getPosts()).slice(0, 4);
 
@@ -119,37 +112,14 @@ async function Writing() {
     <section id="writing" className="scroll-mt-8">
       <div className="flex items-center justify-between gap-4">
         <SectionTitle>Writing</SectionTitle>
-        <a
-          href="https://rabtx.dev/writing"
-          className="inline-flex min-h-11 items-center gap-1 text-sm text-muted transition-colors hover-capable:hover:text-foreground"
+        <Link
+          href="/writing"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors hover-capable:hover:text-foreground"
         >
-          All posts <ArrowUpRight aria-hidden className="size-4" />
-        </a>
+          All posts <ArrowRight aria-hidden className="size-4" />
+        </Link>
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 empty:hidden min-[370px]:gap-x-4 sm:gap-x-5 sm:gap-y-7">
-        {posts.map((post, index) => (
-          <li key={post.slug} className="min-w-0">
-            <a
-              href={post.url}
-              className="group flex h-full flex-col rounded-xl"
-            >
-              <ArticleCover slug={post.slug} index={index} />
-              <span className="mt-2.5 flex items-center justify-between text-muted">
-                <time dateTime={post.publishedAt} className="font-mono text-[11px] sm:text-xs">
-                  {postDate.format(new Date(post.publishedAt))}
-                </time>
-                <ArrowUpRight
-                  aria-hidden
-                  className="size-4 group-hover:text-foreground motion-safe:transition-transform hover-capable:motion-safe:group-hover:translate-x-0.5 hover-capable:motion-safe:group-hover:-translate-y-0.5"
-                />
-              </span>
-              <span className="mt-1 text-sm leading-5 font-medium text-balance tracking-tight [overflow-wrap:anywhere] min-[370px]:text-[15px] sm:text-[17px] sm:leading-[23px]">
-                {post.title}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <PostGrid posts={posts} />
     </section>
   );
 }

@@ -7,7 +7,6 @@ import { ArrowIcon, GithubIcon } from "@/components/icons";
 import { ProductLogo } from "@/components/product-logo";
 import { ScreenshotCarousel } from "@/components/screenshot-carousel";
 import { PostList } from "@/components/post-list";
-import { getPosts } from "@/lib/posts";
 import { getProduct, PRODUCTS, STATUS_TONE } from "@/lib/products";
 import { breadcrumbs, JsonLd, ORGANIZATION_ID } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
@@ -63,7 +62,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
 		["Products", "/products"],
 		[product.name, `/products/${product.slug}`],
 	]);
-	const posts = (await getPosts()).filter((post) => product.posts.includes(post.slug));
+	const posts = product.posts;
 	const others = PRODUCTS.filter((p) => p.slug !== product.slug);
 
 	return (

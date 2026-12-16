@@ -71,4 +71,4 @@ If I started again tomorrow, I would keep three things:
 2. **Parse on read.** Treating stored data as untrusted made schema changes painless.
 3. **Give AI a fallback before giving it a feature.** An ask bar that degrades to a parser is better than one that breaks on a train.
 
-Synone is open source and in active development. The code is on [GitHub](https://github.com/shabirkhan-dev/personal-os), and the [product page](/products/synone) has the screens.
+Synone is open source and in active development. The code is on [GitHub](https://github.com/shabirkhan-dev/personal-os), and the [product page](https://rabtx.dev/products/synone) has the screens.

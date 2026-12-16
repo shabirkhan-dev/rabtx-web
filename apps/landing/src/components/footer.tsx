@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LogoTile, Mark, Wordmark } from "./logo";
-import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
+import { FOUNDER_LINKS, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 import { Pill } from "./ui";
 
 export const EMAIL = "mailto:shabir@rabtx.dev";
@@ -8,7 +8,7 @@ export const EMAIL = "mailto:shabir@rabtx.dev";
 const LINKS = [
 	["Products", "/products"],
 	["How we work", "/#how"],
-	["Writing", "/writing"],
+	["Writing", `${FOUNDER_LINKS.site}/writing`],
 	["About", "/#about"],
 	["LinkedIn", LINKEDIN_URL],
 	["GitHub", GITHUB_URL],

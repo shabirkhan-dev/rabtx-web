@@ -64,6 +64,7 @@ export default function RootLayout({
     >
       <head>
         <ThemeScript />
+        <link rel="alternate" type="application/rss+xml" title="Shabir Khan — Writing" href="/writing/feed.xml" />
       </head>
       <body>
         {children}
