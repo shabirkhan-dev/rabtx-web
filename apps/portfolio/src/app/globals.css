@@ -71,7 +71,7 @@ body {
   color: var(--background);
 }
 
-/* Keep the page still behind an open project dialog. */
+/* Keep the page still behind an open dialog. */
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -207,89 +207,4 @@ html {
 
 [data-theme="dark"] .dock-lens {
   box-shadow: inset 0 1px 1px #fff9, 0 0 15px #ffcf6126, 0 2px 5px #0004;
-}
-
-/* The three project marks get one staggered introduction and react to direct input. */
-.building-pill {
-  --accent: #647cfe;
-  --delay: 1s;
-  --motion: grid-turn;
-  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
-  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 14%, var(--background)), var(--inset));
-  box-shadow: inset 0 1px 0 #ffffff18, 0 2px 4px #00000006;
-  transition: border-color .2s, box-shadow .2s;
-}
-
-.building-pill[data-project="synone"] {
-  --accent: #229bea;
-  --delay: 1.45s;
-  --motion: synone-swing;
-}
-
-.building-pill[data-project="school-os"] {
-  --accent: #00a875;
-  --delay: 1.9s;
-  --motion: school-toss;
-}
-
-.building-pill:is(:active, :focus-visible) {
-  border-color: var(--accent);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .building-pill:hover {
-    border-color: var(--accent);
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 18%, transparent);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .building-pill {
-    animation: pill-lift .76s var(--delay) ease-in-out;
-    transition: scale .16s, translate .2s, border-color .2s, box-shadow .2s;
-  }
-
-  .building-pill::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 28%, #ffffff47, transparent 65%);
-    transform: translateX(-100%);
-    animation: pill-glint .84s var(--delay) ease-in-out;
-  }
-
-  .building-logo {
-    animation: var(--motion) .76s var(--delay) ease-in-out;
-    transition: scale .28s cubic-bezier(.18, .92, .22, 1.6), rotate .28s;
-  }
-
-  .building-pill:active { scale: .95; }
-  .building-pill:focus-visible .building-logo { scale: 1.12; rotate: -8deg; }
-
-  @media (hover: hover) and (pointer: fine) {
-    .building-pill:hover { translate: 0 -2px; }
-    .building-pill:hover .building-logo { scale: 1.14; rotate: -8deg; }
-  }
-
-  @keyframes pill-lift {
-    35% { transform: translateY(-3px); border-color: var(--accent); }
-    70% { transform: translateY(1px); }
-  }
-  @keyframes pill-glint { to { transform: translateX(100%); } }
-  @keyframes grid-turn {
-    22% { transform: rotate(-16deg) scale(.94); }
-    72% { transform: rotate(370deg) scale(1.12); }
-    100% { transform: rotate(360deg); }
-  }
-  @keyframes synone-swing {
-    28% { transform: translateX(-2px) rotate(-15deg) scale(1.12); }
-    55% { transform: translateX(2px) rotate(12deg); }
-    79% { transform: rotate(-5deg); }
-  }
-  @keyframes school-toss {
-    20% { transform: translateY(2px) scale(1.06,.93); }
-    46% { transform: translateY(-6px) rotate(13deg); }
-    76% { transform: translateY(1px) rotate(-5deg); }
-  }
 }

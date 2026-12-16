@@ -26,7 +26,6 @@ export type Highlight = {
   name: string;
   label: string;
   preview: string;
-  building?: boolean;
   year: string;
   isNew?: boolean;
   /** Product screenshot in public/projects, shown on the card and first in the dialog. */
@@ -46,7 +45,6 @@ export const highlights: Highlight[] = [
     name: "Grid",
     label: "Workspace for AI coding agents",
     preview: "Assign work to AI agents and review their changes from your phone.",
-    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/grid-board.webp",
@@ -78,7 +76,6 @@ export const highlights: Highlight[] = [
     name: "Synone",
     label: "Offline daily planner",
     preview: "Plan meals, workouts and spending on one calendar, even offline.",
-    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/synone-today.webp",
@@ -168,7 +165,6 @@ export const highlights: Highlight[] = [
     name: "School OS",
     label: "Attendance and school management",
     preview: "Manage attendance, homework and student records across schools.",
-    building: true,
     year: "2025",
     image: "/projects/school-os.webp",
     screens: ["/projects/school-os-students.webp"],
@@ -255,9 +251,20 @@ export type Skill = { name: string } & (
   | { symbol: "agents" | "retrieval" | "api" }
 );
 
-export const skills: { area: string; items: Skill[] }[] = [
+export type SkillGroup = {
+  area: string;
+  art: "devices" | "database" | "package" | "stars";
+  project: Highlight["id"];
+  example: string;
+  items: Skill[];
+};
+
+export const skills: SkillGroup[] = [
   {
-    area: "Frontend",
+    area: "Web & mobile",
+    art: "devices",
+    project: "synone",
+    example: "I built Synone to save edits on the phone first. You can log a workout offline and sync it when you reconnect.",
     items: [
       { name: "React 19", icon: "react", hex: "16BCE2" },
       { name: "Next.js", icon: "nextdotjs" },
@@ -272,7 +279,10 @@ export const skills: { area: string; items: Skill[] }[] = [
     ],
   },
   {
-    area: "Backend",
+    area: "Backend & data",
+    art: "database",
+    project: "grid",
+    example: "In Grid, a Rust runner keeps tasks going even after you close the browser. It streams edits and test results over WebSockets.",
     items: [
       { name: "Node.js", icon: "nodedotjs", hex: "5FA04E" },
       { name: "Rust", icon: "rust" },
@@ -289,11 +299,14 @@ export const skills: { area: string; items: Skill[] }[] = [
     ],
   },
   {
-    area: "Delivery",
+    area: "Testing & deployment",
+    art: "package",
+    project: "starter",
+    example: "I put Starter’s web app, mobile app, API and docs in one Bun workspace so they share TypeScript settings and a single CI pipeline.",
     items: [
       { name: "Docker", icon: "docker", hex: "2496ED" },
-      { name: "GitHub Actions", icon: "githubactions", hex: "2088FF" },
       { name: "AWS", logo: "amazonwebservices.svg" },
+      { name: "GitHub Actions", icon: "githubactions", hex: "2088FF" },
       { name: "Azure Pipelines", logo: "azurepipelines.svg" },
       { name: "Vitest", icon: "vitest", hex: "6E9F18" },
       { name: "Biome", icon: "biome", hex: "60A5FA" },
@@ -301,7 +314,10 @@ export const skills: { area: string; items: Skill[] }[] = [
     ],
   },
   {
-    area: "AI",
+    area: "AI & search",
+    art: "stars",
+    project: "synapse",
+    example: "I built an inspector in Synapse to compare keyword, vector and hybrid search. Each answer links back to the passage it came from.",
     items: [
       { name: "Claude Code", icon: "claude", hex: "D97757" },
       { name: "Codex", logo: "codex.svg" },

@@ -44,7 +44,7 @@ function Intro() {
           <h1 className="text-xl min-[360px]:text-2xl leading-8 font-semibold tracking-tight text-foreground">{profile.name}</h1>
           <p className="text-xs leading-5 tracking-tight text-muted min-[340px]:text-[13px] min-[375px]:text-sm sm:text-base">{profile.role}</p>
         </div>
-        <div className="flex shrink-0 gap-1.5 [&_button]:relative [&_button]:after:absolute [&_button]:after:-inset-x-[3px] [&_button]:after:-inset-y-1.5">
+        <div className="-mr-1.5 flex shrink-0 [&_button]:relative [&_button]:after:absolute [&_button]:after:-inset-1.5 [&_button]:mx-1.5 max-[360px]:[&_button]:mx-1 max-[360px]:[&_button]:after:-inset-x-1">
           <ClickSound />
           <ThemeToggle />
         </div>
@@ -244,10 +244,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="flex flex-col gap-14 md:gap-[72px]">
-        <div className="flex flex-col gap-5">
-          <Intro />
-          <Highlights />
-        </div>
+        <Intro />
+        <Highlights />
         <Work />
         <Lab />
         <Skills />

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ProjectMark } from "@/components/project-mark";
 import { highlights, type Highlight } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
@@ -24,30 +24,7 @@ export function Highlights() {
 
   return (
     <>
-      <section aria-label="Building now" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 className="flex items-center gap-1.5 text-sm font-medium">
-          <Sparkles aria-hidden className="size-4 fill-amber-300 text-amber-600 dark:text-amber-300" strokeWidth={1.6} />
-          Building now
-        </h2>
-        <div className="flex w-full flex-wrap gap-1.5 min-[360px]:gap-2 sm:w-auto">
-          {highlights.filter((project) => project.building).map((project) => (
-            <button
-              type="button"
-              key={project.id}
-              aria-haspopup="dialog"
-              onClick={() => show(project)}
-              data-project={project.id}
-              className="building-pill relative inline-flex min-h-11 grow cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-full border px-1.5 text-xs font-medium min-[350px]:min-h-12 min-[350px]:px-2 min-[350px]:text-[13px] min-[390px]:gap-2 min-[390px]:text-sm sm:grow-0 sm:px-4"
-            >
-              <span className="building-logo inline-flex">
-                <ProjectMark id={project.id} compact />
-              </span>
-              {project.name}
-            </button>
-          ))}
-        </div>
-      </section>
-      <section id="highlights" className="mt-5 scroll-mt-8" aria-labelledby="projects-title">
+      <section id="highlights" className="scroll-mt-8" aria-labelledby="projects-title">
         <SectionTitle><span id="projects-title">Projects</span></SectionTitle>
         <div className="mt-4 grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
           {highlights.map((project, i) => (
@@ -56,7 +33,7 @@ export function Highlights() {
               key={project.id}
               aria-haspopup="dialog"
               onClick={() => show(project)}
-              className="group flex min-w-0 cursor-pointer flex-col rounded-[18px] border border-line bg-inset p-1.5 text-left transition-colors hover-capable:hover:border-faint/50 hover-capable:hover:bg-surface"
+              className="group flex min-w-0 cursor-pointer flex-col rounded-[18px] border border-line bg-inset p-1.5 text-left transition-colors hover-capable:hover:border-faint/50 hover-capable:hover:bg-surface motion-safe:transition-[border-color,background-color,scale] motion-safe:active:scale-[.99]"
             >
               {/* The preview and full image share a 16:10 frame. Keep all four edges in view. */}
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized static asset */}
@@ -74,7 +51,7 @@ export function Highlights() {
                 <span className="font-mono text-[11px] text-muted">{project.year}</span>
                 <ArrowUpRight
                   aria-hidden
-                  className="size-4 text-muted motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  className="size-4 text-muted group-focus-visible:text-foreground hover-capable:group-hover:text-foreground motion-safe:transition-transform hover-capable:motion-safe:group-hover:translate-x-0.5 hover-capable:motion-safe:group-hover:-translate-y-0.5"
                 />
               </span>
               <span className="px-2 pt-2 pb-2.5 text-[15px] leading-[22px] text-pretty text-muted">
