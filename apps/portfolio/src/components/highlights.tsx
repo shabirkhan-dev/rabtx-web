@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import { ProjectMark } from "@/components/project-mark";
 import { highlights, type Highlight } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
@@ -25,7 +25,10 @@ export function Highlights() {
   return (
     <>
       <section aria-label="Building now" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 className="text-sm font-medium text-muted">Building now</h2>
+        <h2 className="flex items-center gap-1.5 text-sm font-medium">
+          <Sparkles aria-hidden className="size-4 fill-amber-300 text-amber-600 dark:text-amber-300" strokeWidth={1.6} />
+          Building now
+        </h2>
         <div className="flex w-full flex-wrap gap-1.5 min-[360px]:gap-2 sm:w-auto">
           {highlights.filter((project) => project.building).map((project) => (
             <button
@@ -33,9 +36,12 @@ export function Highlights() {
               key={project.id}
               aria-haspopup="dialog"
               onClick={() => show(project)}
-              className="inline-flex min-h-11 grow cursor-pointer items-center justify-center gap-1.5 rounded-full border border-line bg-inset px-1.5 text-xs font-medium transition-colors hover-capable:hover:bg-raised min-[350px]:px-2 min-[350px]:text-[13px] min-[390px]:gap-2 min-[390px]:text-sm sm:grow-0 sm:px-4"
+              data-project={project.id}
+              className="building-pill relative inline-flex min-h-11 grow cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-full border px-1.5 text-xs font-medium min-[350px]:min-h-12 min-[350px]:px-2 min-[350px]:text-[13px] min-[390px]:gap-2 min-[390px]:text-sm sm:grow-0 sm:px-4"
             >
-              <ProjectMark id={project.id} compact />
+              <span className="building-logo inline-flex">
+                <ProjectMark id={project.id} compact />
+              </span>
               {project.name}
             </button>
           ))}
