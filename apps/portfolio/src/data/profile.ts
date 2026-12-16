@@ -2,6 +2,7 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://shabirkhan.rabtx.dev";
 
 export const links = {
+  rabtx: "https://rabtx.dev",
   grid: "https://grid.rabtx.dev",
   github: "https://github.com/shabirkhan-dev",
   linkedin: "https://linkedin.com/in/shabirkhan23",
@@ -15,7 +16,7 @@ export const profile = {
   location: "Islamabad, Pakistan",
   availability: "Open to full-time and contract work",
   introduction:
-    "Hi, I’m Shabir Khan, a senior full-stack engineer in Islamabad. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. Today I lead frontend development for Auspira at Nexora AI. I’m also building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.",
+    "Hi, I’m Shabir Khan, a senior full-stack engineer in Islamabad. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.",
   description:
     "Senior full-stack engineer in Islamabad with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.",
 };
@@ -25,7 +26,6 @@ export type Highlight = {
   name: string;
   label: string;
   preview: string;
-  building?: boolean;
   year: string;
   isNew?: boolean;
   /** Product screenshot in public/projects, shown on the card and first in the dialog. */
@@ -45,7 +45,6 @@ export const highlights: Highlight[] = [
     name: "Grid",
     label: "Workspace for AI coding agents",
     preview: "Assign work to AI agents and review their changes from your phone.",
-    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/grid-board.webp",
@@ -77,7 +76,6 @@ export const highlights: Highlight[] = [
     name: "Synone",
     label: "Offline daily planner",
     preview: "Plan meals, workouts and spending on one calendar, even offline.",
-    building: true,
     year: "2026",
     isNew: true,
     image: "/projects/synone-today.webp",
@@ -167,7 +165,6 @@ export const highlights: Highlight[] = [
     name: "School OS",
     label: "Attendance and school management",
     preview: "Manage attendance, homework and student records across schools.",
-    building: true,
     year: "2025",
     image: "/projects/school-os.webp",
     screens: ["/projects/school-os-students.webp"],
@@ -196,23 +193,23 @@ export type Job = {
   to: string;
 };
 
-/** Newest first, by start year. */
+/** Current roles first, then past roles by end date. */
 export const work: Job[] = [
-  {
-    company: "Nexora AI",
-    role: "Senior Frontend Lead",
-    type: "Contract",
-    summary: "Built shared components for Auspira that helped cut duplicate code by over 50%.",
-    from: "2026",
-    to: "Now",
-  },
   {
     company: "RabtX",
     logo: "/companies/rabtx.png",
     role: "Founder and Lead Engineer",
     summary: "Launched Grid in public beta. Built the web app, API and Rust runner.",
-    from: "2025",
+    from: "Jul 2025",
     to: "Now",
+  },
+  {
+    company: "Nexora AI",
+    role: "Senior Frontend Lead",
+    type: "Contract",
+    summary: "Built shared UI components that cut duplicate code in Auspira by over 50%.",
+    from: "Aug",
+    to: "Nov 2026",
   },
   {
     company: "Kansai Group",
@@ -247,65 +244,86 @@ export const work: Job[] = [
   },
 ];
 
-export type Skill = {
-  name: string;
-  /** Simple Icons slug, served from public/skills/{icon}.svg (CC0). */
-  icon?: string;
-  /** Brand colour shown on hover. Very dark brands fall back to the text colour. */
-  hex?: string;
+// Full-colour artwork, single-colour marks and symbols for unbranded concepts.
+export type Skill = { name: string } & (
+  | { logo: string }
+  | { icon: string; hex?: string }
+  | { symbol: "agents" | "retrieval" | "api" }
+);
+
+export type SkillGroup = {
+  area: string;
+  art: "devices" | "database" | "package" | "stars";
+  project: Highlight["id"];
+  example: string;
+  items: Skill[];
 };
 
-export const skills: { area: string; items: Skill[] }[] = [
+export const skills: SkillGroup[] = [
   {
-    area: "Frontend",
+    area: "Web & mobile",
+    art: "devices",
+    project: "synone",
+    example: "I built Synone to save edits on the phone first. You can log a workout offline and sync it when you reconnect.",
     items: [
-      { name: "React 19", icon: "react", hex: "61DAFB" },
+      { name: "React 19", icon: "react", hex: "16BCE2" },
       { name: "Next.js", icon: "nextdotjs" },
-      { name: "SolidJS", icon: "solid", hex: "4F88C6" },
-      { name: "React Native & Expo", icon: "expo" },
-      { name: "TanStack Query", icon: "reactquery", hex: "FF4154" },
-      { name: "Zustand" },
+      { name: "TypeScript", logo: "typescript.svg" },
       { name: "Tailwind CSS", icon: "tailwindcss", hex: "06B6D4" },
-      { name: "Design systems", icon: "figma", hex: "F24E1E" },
+      { name: "React Native", icon: "react", hex: "16BCE2" },
+      { name: "Expo", icon: "expo" },
+      { name: "SolidJS", logo: "solid.svg" },
+      { name: "Zustand", logo: "zustand.webp" },
+      { name: "TanStack Query", icon: "reactquery", hex: "FF4154" },
+      { name: "Design systems", logo: "figma.svg" },
     ],
   },
   {
     area: "Backend & data",
+    art: "database",
+    project: "grid",
+    example: "In Grid, a Rust runner keeps tasks going even after you close the browser. It streams edits and test results over WebSockets.",
     items: [
       { name: "Node.js", icon: "nodedotjs", hex: "5FA04E" },
+      { name: "Rust", icon: "rust" },
+      { name: "PostgreSQL", logo: "postgresql.svg" },
       { name: "NestJS", icon: "nestjs", hex: "E0234E" },
       { name: "Hono", icon: "hono", hex: "E36002" },
-      { name: "Bun", icon: "bun", hex: "FBF0DF" },
-      { name: "Rust", icon: "rust" },
+      { name: "Bun", logo: "bun.svg" },
       { name: "Go", icon: "go", hex: "00ADD8" },
       { name: "Express", icon: "express" },
-      { name: "PostgreSQL", icon: "postgresql", hex: "4169E1" },
       { name: "Redis", icon: "redis", hex: "FF4438" },
       { name: "SQLite", icon: "sqlite", hex: "0F80CC" },
-      { name: "Drizzle", icon: "drizzle", hex: "C5F74F" },
+      { name: "Drizzle", icon: "drizzle", hex: "9BCE2E" },
       { name: "Prisma", icon: "prisma" },
     ],
   },
   {
-    area: "Delivery",
+    area: "Testing & deployment",
+    art: "package",
+    project: "starter",
+    example: "I put Starter’s web app, mobile app, API and docs in one Bun workspace so they share TypeScript settings and a single CI pipeline.",
     items: [
       { name: "Docker", icon: "docker", hex: "2496ED" },
+      { name: "AWS", logo: "amazonwebservices.svg" },
       { name: "GitHub Actions", icon: "githubactions", hex: "2088FF" },
-      { name: "Azure Pipelines" },
-      { name: "AWS" },
+      { name: "Azure Pipelines", logo: "azurepipelines.svg" },
       { name: "Vitest", icon: "vitest", hex: "6E9F18" },
       { name: "Biome", icon: "biome", hex: "60A5FA" },
       { name: "Lefthook", icon: "lefthook", hex: "FF1E1E" },
     ],
   },
   {
-    area: "AI",
+    area: "AI & search",
+    art: "stars",
+    project: "synapse",
+    example: "I built an inspector in Synapse to compare keyword, vector and hybrid search. Each answer links back to the passage it came from.",
     items: [
-      { name: "LLM APIs", icon: "anthropic" },
       { name: "Claude Code", icon: "claude", hex: "D97757" },
-      { name: "Codex" },
-      { name: "ACP agents" },
-      { name: "RAG" },
+      { name: "Codex", logo: "codex.svg" },
+      { name: "LLM APIs", symbol: "api" },
+      { name: "ACP agents", symbol: "agents" },
+      { name: "RAG", symbol: "retrieval" },
       { name: "Local models", icon: "ollama" },
     ],
   },

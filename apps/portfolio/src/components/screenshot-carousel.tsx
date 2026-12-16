@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const arrow =
-  "absolute top-1/2 hidden size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-background/80 text-foreground transition-opacity disabled:pointer-events-none disabled:opacity-0 hover-capable:grid";
+  "absolute top-1/2 hidden size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-background/80 text-foreground transition-opacity disabled:pointer-events-none disabled:opacity-0 hover-capable:grid";
 
 /** Product screens one at a time: swipe on touch, arrows with a mouse or keys, dots for position. */
 export function ScreenshotCarousel({ images, alt }: { images: string[]; alt: string }) {
@@ -15,7 +15,7 @@ export function ScreenshotCarousel({ images, alt }: { images: string[]; alt: str
   function go(to: number) {
     const el = track.current;
     if (!el) return;
-    el.scrollTo({ left: to * el.clientWidth, behavior: "smooth" });
+    el.scrollTo({ left: to * el.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
   return (
@@ -76,7 +76,7 @@ export function ScreenshotCarousel({ images, alt }: { images: string[]; alt: str
         ) : null}
       </div>
       {many ? (
-        <div className="flex justify-center gap-1.5">
+        <div className="-my-1.5 flex justify-center">
           {images.map((src, i) => (
             <button
               key={src}
@@ -84,10 +84,13 @@ export function ScreenshotCarousel({ images, alt }: { images: string[]; alt: str
               aria-current={i === index ? "true" : undefined}
               aria-label={`Show screen ${i + 1} of ${images.length}`}
               onClick={() => go(i)}
-              className={`h-1.5 cursor-pointer rounded-full transition-[width,background-color] ${
-                i === index ? "w-4 bg-foreground" : "w-1.5 bg-line"
-              }`}
-            />
+              className="grid h-8 w-8 cursor-pointer place-items-center rounded-full"
+            >
+              <span
+                aria-hidden
+                className={`h-1.5 rounded-full motion-safe:transition-[width,background-color] ${i === index ? "w-5 bg-foreground" : "w-1.5 bg-faint"}`}
+              />
+            </button>
           ))}
         </div>
       ) : null}

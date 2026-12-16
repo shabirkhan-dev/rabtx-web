@@ -1,22 +1,23 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, FileText, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, FileText, Mail } from "lucide-react";
 import { ClickSound, ListenIntro } from "@/components/intro-audio";
 import { Github } from "@/components/brand-icons";
 import { links, profile, siteUrl, skills, work } from "@/data/profile";
 import { getPosts } from "@/data/posts";
+import { ArticleCover } from "@/components/article-cover";
 import { BottomBar } from "@/components/bottom-bar";
 import { EdgeFade } from "@/components/edge-fade";
+import { Skills } from "@/components/skills";
 import { Highlights } from "@/components/highlights";
 import { PageColumn, SectionTitle } from "@/components/page-column";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { iconButton } from "@/lib/icon-button";
 import { LabList } from "@/components/lab/lab-list";
 import Link from "next/link";
 
 const strong = "font-medium text-foreground";
 const action =
-  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors min-[375px]:gap-2 min-[375px]:px-3 sm:px-4";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium transition-colors min-[390px]:gap-2 min-[390px]:px-3 sm:px-4";
 
 /** A highlighter stroke over a key phrase; it swipes across once on load (`.marker` in globals.css). */
 function Mark({ delay, children }: { delay: number; children: React.ReactNode }) {
@@ -29,21 +30,21 @@ function Mark({ delay, children }: { delay: number; children: React.ReactNode })
 
 function Intro() {
   return (
-    <header className="flex flex-col gap-5">
-      <div className="flex items-center gap-2 min-[360px]:gap-3.5">
+    <header id="home" className="flex scroll-mt-20 flex-col gap-5">
+      <div className="flex items-center gap-2 min-[360px]:gap-2.5 min-[375px]:gap-3.5">
         <Image
           src="/avatar.webp"
           alt=""
           width={56}
           height={56}
           priority
-          className="size-12 min-[360px]:size-14 rounded-[10px] object-cover"
+          className="size-10 min-[340px]:size-12 min-[360px]:size-14 rounded-[10px] object-cover"
         />
         <div className="flex-1">
           <h1 className="text-xl min-[360px]:text-2xl leading-8 font-semibold tracking-tight text-foreground">{profile.name}</h1>
-          <p className="text-[13px] leading-6 text-muted min-[360px]:text-sm sm:text-base">{profile.role}</p>
+          <p className="text-xs leading-5 tracking-tight text-muted min-[340px]:text-[13px] min-[375px]:text-sm sm:text-base">{profile.role}</p>
         </div>
-        <div className="flex shrink-0 gap-1.5">
+        <div className="-mr-1.5 flex shrink-0 [&_button]:relative [&_button]:after:absolute [&_button]:after:-inset-1.5 [&_button]:mx-1.5 max-[360px]:[&_button]:mx-1 max-[360px]:[&_button]:after:-inset-x-1">
           <ClickSound />
           <ThemeToggle />
         </div>
@@ -52,25 +53,26 @@ function Intro() {
         <span className="size-2 shrink-0 rounded-full bg-new ring-4 ring-new/10" aria-hidden="true" />
         {profile.availability}
       </p>
-      <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted">
+      <div className="flex flex-col gap-3 text-base leading-6 text-balance text-muted">
         <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
-          I’m based in <span className={strong}>Islamabad</span> with{" "}
-          <Mark delay={0.7}>8+ years</Mark> building web apps, mobile apps and the APIs behind them.
+          I’m based in <span className={strong}>Islamabad</span>. I’ve spent{" "}
+          <Mark delay={0.7}>8+ years</Mark> building web apps, mobile apps and APIs.
         </p>
         <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
           I led the frontend rebuild of an HR platform used by{" "}
-          <span className={strong}>PepsiCo and Intel</span>. Key pages now load{" "}
+          <span className={`${strong} whitespace-nowrap`}>PepsiCo and Intel</span>. Key pages load{" "}
           <Mark delay={0.95}>35% faster</Mark>.
         </p>
         <p className="focus-in" style={{ "--delay": "0.3s" } as React.CSSProperties}>
-          I lead the frontend of <span className={strong}>Auspira</span> at Nexora AI and build{" "}
+          I founded{" "}
+          <a className={`${strong} underline decoration-faint/60 underline-offset-4`} href={links.rabtx}>RabtX</a>, where I’m building{" "}
           <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
-          , an open-source workspace for developers and AI agents.
+          , an open‑source workspace for developers and AI agents.
         </p>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2">
+      <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2 [&>:is(a,button)]:max-sm:grow">
         <a
           href={links.email}
           className={`${action} bg-foreground text-background hover-capable:hover:opacity-85`}
@@ -83,7 +85,7 @@ function Intro() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View CV (PDF, opens in a new tab)"
-          className={`${action} min-w-10 border border-line hover-capable:hover:bg-surface`}
+          className={`${action} min-w-11 border border-line hover-capable:hover:bg-surface`}
         >
           <FileText className="hidden size-4 min-[350px]:block" aria-hidden />
           CV
@@ -92,7 +94,7 @@ function Intro() {
         <a
           href={links.github}
           aria-label="GitHub"
-          className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium transition-colors hover-capable:hover:bg-surface sm:px-4"
+          className="inline-flex max-sm:grow-0! min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line text-sm font-medium transition-colors hover-capable:hover:bg-surface sm:px-4"
         >
           <Github className="size-4" aria-hidden />
           <span className="hidden sm:inline">GitHub</span>
@@ -103,55 +105,63 @@ function Intro() {
   );
 }
 
+const postDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 async function Writing() {
-  const posts = await getPosts();
-  if (posts.length === 0) return null;
+  const posts = (await getPosts()).slice(0, 4);
+
   return (
-    <section id="writing" className="flex scroll-mt-16 flex-col">
-      <SectionTitle>Writing</SectionTitle>
-      <div className="h-4" />
-      {posts.map((post) => (
+    <section id="writing" className="scroll-mt-8">
+      <div className="flex items-center justify-between gap-4">
+        <SectionTitle>Writing</SectionTitle>
         <a
-          key={post.slug}
-          href={post.url}
-          className="reveal group dotted-t flex items-center gap-4 py-4 last:dotted-y"
+          href="https://rabtx.dev/writing"
+          className="inline-flex min-h-11 items-center gap-1 text-sm text-muted transition-colors hover-capable:hover:text-foreground"
         >
-          {post.thumbnail ? (
-            <Image
-              src={post.thumbnail}
-              alt={`Cover image for ${post.title}`}
-              width={80}
-              height={64}
-              sizes="80px"
-              className="h-16 w-20 shrink-0 rounded-lg object-cover"
-            />
-          ) : (
-            <span className="h-16 w-20 shrink-0 rounded-lg bg-linear-to-r from-raised to-chip" />
-          )}
-          <div className="flex flex-1 flex-col gap-1 text-sm leading-5 sm:text-base sm:leading-6">
-            <p className="font-medium text-foreground">{post.title}</p>
-            <p className="max-w-[400px] text-muted">{post.excerpt}</p>
-          </div>
-          <span
-            className={`${iconButton} group-hover:bg-raised group-hover:text-foreground`}
-            aria-hidden="true"
-          >
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-          </span>
+          All posts <ArrowUpRight aria-hidden className="size-4" />
         </a>
-      ))}
+      </div>
+      <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 empty:hidden min-[370px]:gap-x-4 sm:gap-x-5 sm:gap-y-7">
+        {posts.map((post, index) => (
+          <li key={post.slug} className="min-w-0">
+            <a
+              href={post.url}
+              className="group flex h-full flex-col rounded-xl"
+            >
+              <ArticleCover slug={post.slug} index={index} />
+              <span className="mt-2.5 flex items-center justify-between text-muted">
+                <time dateTime={post.publishedAt} className="font-mono text-[11px] sm:text-xs">
+                  {postDate.format(new Date(post.publishedAt))}
+                </time>
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-4 group-hover:text-foreground motion-safe:transition-transform hover-capable:motion-safe:group-hover:translate-x-0.5 hover-capable:motion-safe:group-hover:-translate-y-0.5"
+                />
+              </span>
+              <span className="mt-1 text-sm leading-5 font-medium text-balance tracking-tight [overflow-wrap:anywhere] min-[370px]:text-[15px] sm:text-[17px] sm:leading-[23px]">
+                {post.title}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
 function Lab() {
   return (
-    <section id="lab" className="flex scroll-mt-16 flex-col">
-      <div className="flex items-end justify-between gap-4">
+    <section id="lab" className="flex scroll-mt-8 flex-col">
+      <div className="flex items-center justify-between gap-4">
         <SectionTitle>Lab</SectionTitle>
         <Link
           href="/lab"
-          className="flex items-center gap-1.5 pb-1 text-[13px] leading-4 text-muted transition-colors hover-capable:hover:text-foreground"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors hover-capable:hover:text-foreground"
         >
           All experiments
           <ArrowRight className="size-3.5" strokeWidth={1.5} />
@@ -161,19 +171,16 @@ function Lab() {
         Small experiments in interaction design, animation and rendering.
       </p>
       <div className="h-5" />
-      <LabList />
+      <LabList compact />
     </section>
   );
 }
 
 function Work() {
   return (
-    <section id="work" className="scroll-mt-16">
-      <div className="mb-6 flex items-center gap-4">
-        <SectionTitle>Experience</SectionTitle>
-        <span className="dotted-t h-0.5 flex-1" aria-hidden />
-      </div>
-      <ol>
+    <section id="work" className="scroll-mt-8">
+      <SectionTitle>Experience</SectionTitle>
+      <ol className="mt-6">
         {work.map((job) => (
           <li key={job.company} className="relative flex gap-3 pb-7 last:pb-0 sm:gap-4">
             {job !== work.at(-1) && (
@@ -188,72 +195,27 @@ function Work() {
                 className="size-10 shrink-0 rounded-xl bg-white object-contain"
               />
             ) : (
-              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-muted">
-                {job.company === "Freelance" ? <BriefcaseBusiness size={19} /> : <Building2 size={19} />}
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-lg font-semibold text-muted">
+                {job.company === "Freelance" ? <BriefcaseBusiness size={19} /> : job.company[0]}
               </span>
             )}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <h3 className="font-medium tracking-tight">{job.company}</h3>
-                <p className="font-mono text-[11px] text-muted sm:text-xs">
+                <p className="font-mono text-[11px] text-muted tabular-nums sm:text-xs">
                   {job.from} — {job.to === "Now" ? (
                     <span className="text-emerald-700 dark:text-new">Now</span>
                   ) : job.to}
                 </p>
               </div>
-              <p className="text-sm leading-5 text-muted">
+              <p className="mt-0.5 text-sm leading-5 text-pretty text-muted">
                 {job.role}{job.type && <span className="whitespace-nowrap"> · {job.type}</span>}
               </p>
-              <p className="mt-2 text-[15px] leading-[22px] text-pretty text-muted">{job.summary}</p>
+              <p className="mt-1.5 text-[15px] leading-[22px] text-pretty text-foreground/80">{job.summary}</p>
             </div>
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-function Skills() {
-  return (
-    <section id="skills" className="flex scroll-mt-16 flex-col">
-      <SectionTitle>Skills</SectionTitle>
-      <div className="h-4" />
-      <dl>
-        {skills.map(({ area, items }) => (
-          <div
-            key={area}
-            className="reveal dotted-t flex flex-col gap-3 py-4 text-sm leading-5 tracking-[-0.0064em] last:dotted-y md:flex-row md:gap-4"
-          >
-            <dt className="font-medium text-foreground md:w-[140px] md:shrink-0 md:pt-1">{area}</dt>
-            <dd className="flex flex-wrap gap-1.5">
-              {items.map((skill) => (
-                <span
-                  key={skill.name}
-                  className="group inline-flex h-7 items-center gap-1.5 rounded-full bg-surface px-2.5 text-[13px] leading-4 text-muted transition-colors hover-capable:hover:bg-raised hover-capable:hover:text-foreground"
-                  style={{ "--brand": skill.hex ? `#${skill.hex}` : "var(--foreground)" } as React.CSSProperties}
-                >
-                  {skill.icon ? (
-                    <span
-                      aria-hidden="true"
-                      className="size-3.5 shrink-0 bg-faint transition-colors duration-300 hover-capable:group-hover:bg-(--brand)"
-                      style={{
-                        maskImage: `url(/skills/${skill.icon}.svg)`,
-                        WebkitMaskImage: `url(/skills/${skill.icon}.svg)`,
-                        maskSize: "contain",
-                        maskRepeat: "no-repeat",
-                        maskPosition: "center",
-                      }}
-                    />
-                  ) : (
-                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-faint/70" />
-                  )}
-                  {skill.name}
-                </span>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }
@@ -270,7 +232,7 @@ const personJsonLd = {
   email: links.email.replace("mailto:", ""),
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
   worksFor: work.filter((job) => job.to === "Now").map((job) => ({ "@type": "Organization", name: job.company })),
-  sameAs: [links.github, links.linkedin, "https://rabtx.dev"],
+  sameAs: [links.github, links.linkedin, links.rabtx],
   knowsAbout: skills.flatMap(({ items }) => items.map((skill) => skill.name)),
 };
 
@@ -282,10 +244,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="flex flex-col gap-14 md:gap-[72px]">
-        <div className="flex flex-col gap-6">
-          <Intro />
-          <Highlights />
-        </div>
+        <Intro />
+        <Highlights />
         <Work />
         <Lab />
         <Skills />

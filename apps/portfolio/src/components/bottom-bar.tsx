@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Briefcase01Icon,
   Layers01Icon,
-  Mail01Icon,
+  Home03Icon,
+  SentIcon,
   QuillWrite02Icon,
   StarsIcon,
   TestTube01Icon,
 } from "@hugeicons/core-free-icons";
 import { links } from "@/data/profile";
 
-const sections: { id: string; label: string; icon: IconSvgElement }[] = [
+const sections = [
+  { id: "home", label: "Home", icon: Home03Icon },
   { id: "highlights", label: "Projects", icon: StarsIcon },
   { id: "work", label: "Experience", icon: Briefcase01Icon },
   { id: "lab", label: "Lab", icon: TestTube01Icon },
@@ -20,112 +22,150 @@ const sections: { id: string; label: string; icon: IconSvgElement }[] = [
   { id: "writing", label: "Writing", icon: QuillWrite02Icon },
 ];
 
-/** Soft glass, shared by the pill and the round button. */
-const glass =
-  "border border-line bg-surface/80 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_16px_40px_-16px_rgb(0_0_0/0.5)] backdrop-blur-xl backdrop-saturate-150";
+function Hint({ children, visible = false, end = false }: { children: string; visible?: boolean; end?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`pointer-events-none absolute bottom-[calc(100%+14px)] left-1/2 -translate-x-1/2 ${end ? "max-[380px]:-ml-2" : ""} rounded-full bg-foreground px-2 py-1.5 text-xs font-medium whitespace-nowrap text-background shadow-sm motion-safe:transition-all group-focus-visible:translate-y-0 group-focus-visible:opacity-100 hover-capable:group-hover:translate-y-0 hover-capable:group-hover:opacity-100 ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
 
-/** One easing for everything in the bar: quick start, long soft landing. */
-const ease = "ease-[cubic-bezier(0.32,0.72,0,1)]";
-
-/**
- * The floating bar from the reading-app reference: one pill of section icons with a raised chip
- * that glides to the section in view, and a separate round button to get in touch.
- */
 export function BottomBar() {
-  const [active, setActive] = useState<string | null>(null);
-  const items = useRef<Record<string, HTMLLIElement | null>>({});
-  const [chip, setChip] = useState<{ x: number; w: number } | null>(null);
+  const [active, setActive] = useState(0);
+  const [preview, setPreview] = useState<number | null>(null);
+  const pointer = useRef<{ id: number; start: number; index: number | null } | null>(null);
+  const selected = preview === null ? active : Math.round(preview);
 
-  // Scrollspy: a section is "in view" when it crosses a thin band just above the middle.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    for (const { id } of sections) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+  function track(event: PointerEvent<HTMLDivElement>) {
+    const drag = pointer.current;
+    if (!drag || event.pointerId !== drag.id) return;
+    if (!(event.buttons & 1)) {
+      pointer.current = null;
+      setPreview(null);
+      return;
     }
-    const onScroll = () => {
-      const first = document.getElementById(sections[0].id);
-      if (first && first.getBoundingClientRect().top > window.innerHeight * 0.45) setActive(null);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    if (drag.index === null && Math.abs(event.clientX - drag.start) < 8) return;
+    const bar = event.currentTarget;
+    // Capture horizontal drags on the bar so a release won't also click the starting link.
+    if (drag.index === null) bar.setPointerCapture(event.pointerId);
+    const { left, width } = bar.getBoundingClientRect();
+    const position = ((event.clientX - left) / width) * sections.length - 0.5;
+    const clamped = Math.max(0, Math.min(sections.length - 1, position));
+    drag.index = Math.round(clamped);
+    setPreview(clamped);
+  }
+
+  function release(event: PointerEvent<HTMLDivElement>) {
+    const drag = pointer.current;
+    if (!drag || event.pointerId !== drag.id) return;
+    pointer.current = null;
+    setPreview(null);
+    if (event.type === "pointerup" && drag.index !== null) {
+      const { top, bottom } = event.currentTarget.getBoundingClientRect();
+      if (event.clientY >= top - 24 && event.clientY <= bottom + 24) {
+        event.currentTarget.querySelectorAll("a")[drag.index]?.click();
+      }
+    }
+  }
+
+  useEffect(() => {
+    const targets = sections.map(({ id }) => document.getElementById(id));
+
+    function update() {
+      const line = Math.min(210, window.innerHeight * 0.32);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let index = targets.length - 1;
+      // A short final section may never reach the reading line.
+      if (!atEnd) {
+        while (index > 0 && (targets[index]?.getBoundingClientRect().top ?? Infinity) > line) index--;
+      }
+      setActive(index);
+    }
+
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, []);
-
-  // The chip follows the active item (measured on its <li>, whose offset parent is the pill), including while its label opens and changes its width.
-  useLayoutEffect(() => {
-    const el = active ? items.current[active] : null;
-    if (!el) return;
-    const place = () => setChip({ x: el.offsetLeft, w: el.offsetWidth });
-    place();
-    const ro = new ResizeObserver(place);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [active]);
 
   return (
     <nav
       aria-label="Sections"
-      className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-2 min-[384px]:px-5"
+      className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex items-center justify-center gap-2 min-[360px]:gap-3"
     >
-      <div className="pointer-events-auto flex w-full max-w-[640px] items-center justify-between gap-2 min-[384px]:gap-3">
-        <ul className={`relative flex items-center rounded-full p-1.5 ${glass}`}>
-          <li
-            aria-hidden="true"
-            className={`absolute top-1.5 bottom-1.5 left-0 rounded-full bg-raised shadow-[inset_0_1px_0_rgb(255_255_255/0.09),0_1px_3px_rgb(0_0_0/0.2)] transition-[transform,width,opacity] duration-500 ${ease} ${
-              active && chip ? "opacity-100" : "opacity-0"
-            }`}
-            style={chip ? { transform: `translateX(${chip.x}px)`, width: chip.w } : undefined}
-          />
-          {sections.map(({ id, label, icon }) => {
-            const on = active === id;
-            return (
-              <li
-                key={id}
-                ref={(el) => {
-                  items.current[id] = el;
-                }}
-                className="relative"
-              >
-                <a
-                  href={`#${id}`}
-                  aria-label={label}
-                  aria-current={on ? "location" : undefined}
-                  title={label}
-                  className={`flex h-11 items-center rounded-full px-3 min-[384px]:px-4 text-sm leading-5 font-medium tracking-[-0.0064em] transition-colors duration-300 active:scale-95 md:h-12 md:px-5 ${
-                    on ? "text-foreground" : "text-muted hover-capable:hover:text-foreground"
-                  }`}
-                >
-                  <HugeiconsIcon icon={icon} size={20} strokeWidth={1.8} />
-                  {/* The label opens beside the icon on wider screens. */}
-                  <span
-                    className={`hidden overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-500 md:block ${ease} ${
-                      on ? "ml-2 max-w-24 opacity-100" : "ml-0 max-w-0 opacity-0"
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        <a
-          href={links.email}
-          aria-label="Email me"
-          title="Email me"
-          className={`grid size-14 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-300 active:scale-95 hover-capable:hover:-translate-y-0.5 md:size-[60px] ${ease} ${glass}`}
+      <div className="section-dock pointer-events-auto rounded-full p-1 sm:p-1.5">
+        <div
+          className="relative flex touch-pan-y select-none"
+          onPointerDown={(event) => {
+            if (event.isPrimary && event.button === 0) {
+              pointer.current = { id: event.pointerId, start: event.clientX, index: null };
+            }
+          }}
+          onPointerMove={track}
+          onPointerUp={release}
+          onPointerCancel={release}
         >
-          <HugeiconsIcon icon={Mail01Icon} size={20} strokeWidth={1.8} />
-        </a>
+          <span
+            aria-hidden
+            className={`absolute inset-y-0 grid place-items-center motion-safe:transition-transform motion-safe:ease-[cubic-bezier(.23,1,.32,1)] ${
+              preview === null ? "motion-safe:duration-300" : "motion-safe:duration-75"
+            }`}
+            style={{
+              width: `${100 / sections.length}%`,
+              transform: `translateX(${(preview ?? active) * 100}%)`,
+            }}
+          >
+            <span className="dock-lens size-[38px] rounded-full min-[360px]:size-10 sm:size-11" />
+          </span>
+          {sections.map(({ id, label, icon }, i) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-label={label}
+              draggable={false}
+              aria-current={active === i ? "location" : undefined}
+              className={`group relative grid h-11 w-[clamp(40px,12.45vw,52px)] place-items-center rounded-full transition-colors sm:h-12 sm:w-14 ${
+                selected === i ? "text-[#31250d]" : "text-muted hover-capable:hover:text-foreground"
+              }`}
+            >
+              <HugeiconsIcon
+                icon={icon}
+                aria-hidden
+                size={20}
+                strokeWidth={selected === i ? 2 : 1.8}
+                className={`motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-active:scale-90 hover-capable:motion-safe:group-hover:-translate-y-0.5 ${
+                  selected === i ? "motion-safe:scale-105" : ""
+                }`}
+              />
+              <Hint visible={preview !== null && selected === i}>{label}</Hint>
+            </a>
+          ))}
+        </div>
       </div>
+      <a
+        href={links.email}
+        aria-label="Email me"
+        className="group pointer-events-auto relative grid size-[54px] place-items-center rounded-full border border-black/5 bg-foreground text-background shadow-[0_5px_16px_#0003] motion-safe:transition-transform motion-safe:active:scale-95 hover-capable:motion-safe:hover:-translate-y-0.5 sm:size-[62px]"
+      >
+        <HugeiconsIcon
+          icon={SentIcon}
+          size={22}
+          strokeWidth={1.9}
+          aria-hidden
+          className="motion-safe:transition-transform hover-capable:motion-safe:group-hover:translate-x-0.5 hover-capable:motion-safe:group-hover:-translate-y-0.5"
+        />
+        <Hint end>Email me</Hint>
+      </a>
     </nav>
   );
 }

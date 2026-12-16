@@ -13,23 +13,7 @@ export type Post = {
   excerpt: string;
   publishedAt: string;
   url: string;
-  thumbnail?: string;
 };
-
-/**
- * Posts with a small cover in public/writing/{slug}.webp, cut from the rabtx.dev cover at 160x128.
- * A post that is not listed gets the plain tile.
- */
-const THUMBNAILS = new Set([
-  "architecture-for-the-agent-era",
-  "building-grid-with-the-agents-it-runs",
-  "building-multi-tenant-admin-systems",
-  "frontend-performance-under-real-traffic",
-  "make-shipping-boring-on-purpose",
-  "synone-a-life-app-that-works-offline",
-  "two-sites-one-bun-workspace",
-  "ui-ux-design-in-the-ai-era",
-]);
 
 function tag(item: string, name: string) {
   const match = item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
@@ -56,12 +40,11 @@ export function parseFeed(xml: string): Post[] {
       excerpt: tag(item, "description"),
       publishedAt: new Date(tag(item, "pubDate")).toISOString(),
       url,
-      thumbnail: THUMBNAILS.has(slug) ? `/writing/${slug}.webp` : undefined,
     };
   });
 }
 
-/** Newest first, refreshed daily. An unreachable feed hides the section rather than failing the build. */
+/** Newest first, refreshed daily. Keep the archive link available if the feed is unreachable. */
 export async function getPosts(): Promise<Post[]> {
   try {
     const res = await fetch(FEED_URL, { next: { revalidate: 86400 } });

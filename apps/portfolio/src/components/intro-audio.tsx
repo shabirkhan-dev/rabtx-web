@@ -152,7 +152,7 @@ export function ListenIntro({ text }: { text: string }) {
         data-silent
         onClick={toggle}
         aria-label={playing ? "Stop introduction" : "Listen to introduction"}
-        className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-surface px-2 min-[375px]:px-3 text-sm font-medium transition-colors hover-capable:hover:bg-raised"
+        className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-surface px-2 min-[375px]:px-3 text-sm font-medium transition-colors hover-capable:hover:bg-raised"
       >
         {playing ? <Square className="size-3 fill-current" aria-hidden /> : <AudioLines className="size-4" aria-hidden />}
         {playing ? "Stop" : "Listen"}
