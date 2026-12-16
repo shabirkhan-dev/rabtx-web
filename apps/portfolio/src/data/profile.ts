@@ -26,7 +26,8 @@ export type Highlight = {
   name: string;
   label: string;
   preview: string;
-  building?: boolean;
+  /** A short description includes the project in Building now. */
+  focus?: string;
   year: string;
   isNew?: boolean;
   /** Product screenshot in public/projects, shown on the card and first in the dialog. */
@@ -46,7 +47,7 @@ export const highlights: Highlight[] = [
     name: "Grid",
     label: "Workspace for AI coding agents",
     preview: "Assign work to AI agents and review their changes from your phone.",
-    building: true,
+    focus: "AI coding workspace",
     year: "2026",
     isNew: true,
     image: "/projects/grid-board.webp",
@@ -78,7 +79,7 @@ export const highlights: Highlight[] = [
     name: "Synone",
     label: "Offline daily planner",
     preview: "Plan meals, workouts and spending on one calendar, even offline.",
-    building: true,
+    focus: "Offline daily planner",
     year: "2026",
     isNew: true,
     image: "/projects/synone-today.webp",
@@ -168,7 +169,7 @@ export const highlights: Highlight[] = [
     name: "School OS",
     label: "Attendance and school management",
     preview: "Manage attendance, homework and student records across schools.",
-    building: true,
+    focus: "School management",
     year: "2025",
     image: "/projects/school-os.webp",
     screens: ["/projects/school-os-students.webp"],
@@ -292,8 +293,8 @@ export const skills: { area: string; items: Skill[] }[] = [
     area: "Delivery",
     items: [
       { name: "Docker", icon: "docker", hex: "2496ED" },
-      { name: "GitHub Actions", icon: "githubactions", hex: "2088FF" },
       { name: "AWS", logo: "amazonwebservices.svg" },
+      { name: "GitHub Actions", icon: "githubactions", hex: "2088FF" },
       { name: "Azure Pipelines", logo: "azurepipelines.svg" },
       { name: "Vitest", icon: "vitest", hex: "6E9F18" },
       { name: "Biome", icon: "biome", hex: "60A5FA" },

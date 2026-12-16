@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
-import { Bot, Cable, FileSearch } from "lucide-react";
+import { useRef, type CSSProperties } from "react";
+import { ArrowUpRight, Bot, Cable, FileSearch, X } from "lucide-react";
 import { skills, type Skill } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
 
@@ -36,59 +36,19 @@ function SkillIcon({ skill }: { skill: Skill }) {
   );
 }
 
-export function Skills() {
-  const [active, setActive] = useState(0);
+function SkillGroups({ full = false }: { full?: boolean }) {
   return (
-    <section id="skills" className="scroll-mt-8">
-      <SectionTitle>Skills</SectionTitle>
-      <div
-        role="tablist"
-        aria-label="Skill categories"
-        className="mt-4 flex rounded-full bg-surface p-1 sm:w-fit"
-      >
-        {skills.map(({ area }, i) => (
-          <button
-            key={area}
-            id={`skill-tab-${i}`}
-            type="button"
-            role="tab"
-            aria-selected={active === i}
-            aria-controls={`skill-panel-${i}`}
-            tabIndex={active === i ? 0 : -1}
-            className="min-h-11 min-w-11 grow cursor-pointer rounded-full px-1 text-[13px] font-medium text-muted transition-colors hover-capable:aria-[selected=false]:hover:text-foreground aria-selected:bg-foreground aria-selected:text-background min-[375px]:px-2 min-[375px]:text-sm sm:px-5"
-            onClick={() => setActive(i)}
-            onKeyDown={(event) => {
-              const count = skills.length;
-              const next = {
-                ArrowRight: (i + 1) % count,
-                ArrowLeft: (i + count - 1) % count,
-                Home: 0,
-                End: count - 1,
-              }[event.key];
-              if (next === undefined) return;
-              event.preventDefault();
-              setActive(next);
-              document.getElementById(`skill-tab-${next}`)?.focus();
-            }}
-          >
-            {area}
-          </button>
-        ))}
-      </div>
-      {skills.map(({ area, items }, i) => (
-        <div
-          key={area}
-          role="tabpanel"
-          id={`skill-panel-${i}`}
-          aria-labelledby={`skill-tab-${i}`}
-          hidden={active !== i}
-          tabIndex={0}
-          className="mt-5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <ul className="grid grid-cols-2 gap-x-2 gap-y-4 min-[350px]:px-1 sm:grid-cols-3 sm:gap-y-5">
-            {items.map((skill) => (
-              <li key={skill.name} className="flex items-center gap-1.5 text-[13px] leading-5 tracking-tight min-[360px]:gap-2.5 min-[360px]:text-sm min-[400px]:text-[15px]">
-                <span aria-hidden className="grid size-6 shrink-0 place-items-center min-[350px]:size-7">
+    <div className="flex flex-col gap-6">
+      {skills.map(({ area, items }) => (
+        <div key={area} className={full ? "" : "sm:grid sm:grid-cols-[7rem_1fr] sm:items-center [&>h3]:sm:mb-0"}>
+          <h3 className="mb-2.5 text-[13px] font-medium text-muted">{area}</h3>
+          <ul className={full
+            ? "grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3"
+            : "grid grid-cols-[1.12fr_.82fr_1.26fr] items-start gap-x-1 min-[390px]:gap-x-2"
+          }>
+            {(full ? items : items.slice(0, 3)).map((skill) => (
+              <li key={skill.name} className="flex items-center gap-1 text-xs leading-5 tracking-tight min-[360px]:gap-1.5 min-[360px]:text-[13px] min-[390px]:gap-2 min-[390px]:text-sm sm:text-[15px]">
+                <span aria-hidden className="grid size-4 shrink-0 place-items-center [&>*]:size-full min-[360px]:size-[18px] min-[390px]:size-5">
                   <SkillIcon skill={skill} />
                 </span>
                 {skill.name}
@@ -97,6 +57,50 @@ export function Skills() {
           </ul>
         </div>
       ))}
+    </div>
+  );
+}
+
+export function Skills() {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  return (
+    <section id="skills" className="scroll-mt-8">
+      <div className="mb-5 flex items-center justify-between">
+        <SectionTitle>Skills</SectionTitle>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            dialog.current?.showModal();
+            dialog.current?.scrollTo(0, 0);
+          }}
+          className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full text-sm text-muted hover-capable:hover:text-foreground"
+        >
+          All skills <ArrowUpRight className="size-4" aria-hidden />
+        </button>
+      </div>
+      <SkillGroups />
+      <dialog
+        ref={dialog}
+        aria-labelledby="all-skills-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="m-auto mb-0 max-h-[88dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-3xl border border-line bg-background text-foreground backdrop:bg-black/60 sm:mb-auto sm:rounded-3xl"
+      >
+        <div className="px-5 pb-[max(24px,env(safe-area-inset-bottom))] sm:px-6">
+          <div className="sticky top-0 z-10 mb-1 flex items-center justify-between bg-background py-3">
+            <h2 id="all-skills-title" className="font-hand text-[32px] leading-10">All skills</h2>
+            <form method="dialog">
+              <button aria-label="Close skills" className="grid size-11 cursor-pointer place-items-center rounded-full bg-surface hover-capable:hover:bg-raised">
+                <X className="size-5" aria-hidden />
+              </button>
+            </form>
+          </div>
+          <SkillGroups full />
+        </div>
+      </dialog>
     </section>
   );
 }

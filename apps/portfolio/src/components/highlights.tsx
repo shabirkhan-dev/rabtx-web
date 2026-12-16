@@ -2,13 +2,17 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ProjectMark } from "@/components/project-mark";
 import { highlights, type Highlight } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
 import { ProjectDialog } from "@/components/project-dialog";
 
+const building = highlights.filter((project) => project.focus);
+
 export function Highlights() {
+  const [selected, setSelected] = useState(0);
+  const current = building[selected];
   const [open, setOpen] = useState<Highlight | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -24,25 +28,46 @@ export function Highlights() {
 
   return (
     <>
-      <section aria-label="Building now" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 className="flex items-center gap-1.5 text-sm font-medium">
-          <Sparkles aria-hidden className="size-4 fill-amber-300 text-amber-600 dark:text-amber-300" strokeWidth={1.6} />
-          Building now
-        </h2>
-        <div className="flex w-full flex-wrap gap-1.5 min-[360px]:gap-2 sm:w-auto">
-          {highlights.filter((project) => project.building).map((project) => (
-            <button
-              type="button"
-              key={project.id}
-              aria-haspopup="dialog"
-              onClick={() => show(project)}
-              data-project={project.id}
-              className="building-pill relative inline-flex min-h-11 grow cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-full border px-1.5 text-xs font-medium min-[350px]:min-h-12 min-[350px]:px-2 min-[350px]:text-[13px] min-[390px]:gap-2 min-[390px]:text-sm sm:grow-0 sm:px-4"
-            >
-              <span className="building-logo inline-flex">
-                <ProjectMark id={project.id} compact />
+      <section aria-label="Building now" className="mt-2 flex items-center justify-between gap-2 sm:justify-start sm:gap-10">
+        <div className="min-w-0 sm:w-52">
+          <h2 className="text-[13px] font-medium text-muted">Building now</h2>
+          <button
+            type="button"
+            id="current-project"
+            className="mt-1 block w-full cursor-pointer rounded-lg text-left"
+            aria-haspopup="dialog"
+            onClick={() => show(current)}
+          >
+            <span aria-live="polite" aria-atomic="true">
+              <span key={current.id} className="current-project block">
+                <span className="flex items-center gap-1.5 text-lg font-semibold leading-6 tracking-tight">
+                  {current.name}
+                  <ArrowUpRight aria-hidden className="size-4 text-muted" />
+                </span>
+                <span className="block text-xs leading-5 tracking-tight text-muted min-[350px]:text-[13px] min-[390px]:text-sm min-[390px]:tracking-normal">
+                  {current.focus}
+                </span>
               </span>
-              {project.name}
+            </span>
+          </button>
+        </div>
+        <div role="group" aria-label="Select current project" className="relative flex shrink-0 rounded-full bg-surface p-1 ring-1 ring-line/70">
+          <span
+            aria-hidden
+            className="absolute inset-y-1 left-1 w-11 rounded-full bg-background shadow-[0_1px_4px_#0002] ring-1 ring-line/50 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.2,.8,.2,1)] min-[390px]:w-12 dark:bg-chip"
+            style={{ transform: `translateX(${selected * 100}%)` }}
+          />
+          {building.map((project, index) => (
+            <button
+              key={project.id}
+              type="button"
+              aria-label={project.name}
+              aria-controls="current-project"
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+              className="relative grid size-11 cursor-pointer place-items-center rounded-full opacity-75 motion-safe:transition-opacity hover-capable:hover:opacity-100 aria-pressed:opacity-100 min-[390px]:size-12"
+            >
+              <ProjectMark id={project.id} compact />
             </button>
           ))}
         </div>
