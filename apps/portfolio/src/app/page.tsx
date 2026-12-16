@@ -53,10 +53,10 @@ function Intro() {
         <span className="size-2 shrink-0 rounded-full bg-new ring-4 ring-new/10" aria-hidden="true" />
         {profile.availability}
       </p>
-      <div className="flex flex-col gap-3 text-base leading-6 text-balance text-muted sm:gap-4 sm:text-lg sm:leading-7 sm:text-pretty">
+      <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted sm:gap-4 sm:text-lg sm:leading-7">
         <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
           I’m based in <span className={strong}>Islamabad</span>. I’ve spent{" "}
-          <Mark delay={0.7}>8+ years</Mark> building web and mobile apps and the APIs behind them.
+          <Mark delay={0.7}>8+ years</Mark> building web and mobile apps and the APIs behind&nbsp;them.
         </p>
         <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
           I led the frontend rebuild of an HR platform used by{" "}
@@ -69,7 +69,7 @@ function Intro() {
           <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
-          , an open‑source workspace for developers and AI agents.
+          , an open‑source workspace for developers and AI&nbsp;agents.
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2 [&>:is(a,button)]:max-sm:grow">
