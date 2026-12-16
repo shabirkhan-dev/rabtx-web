@@ -1,69 +1,13 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-import matter from "gray-matter";
-import { cacheLife } from "next/cache";
-
-const CONTENT_DIR = path.join(process.cwd(), "content", "writing");
-
-export type Post = {
-	slug: string;
-	title: string;
-	excerpt: string;
-	standfirst: string;
-	publishedAt: string;
-	readingTime: string;
-	/** A 1440x900 screenshot in public/writing, shown in lists, on the post and in its share image. */
-	cover?: string;
-	body: string;
+/** Only the editorial links used by RabtX. The portfolio owns the articles and archive. */
+export const articleTitles = {
+	"architecture-for-the-agent-era": "Architecting a project for the agent era",
+	"building-grid-with-the-agents-it-runs": "Building Grid with the agents it runs",
+	"building-multi-tenant-admin-systems": "Building multi-tenant admin systems",
+	"frontend-performance-under-real-traffic": "Frontend performance under real traffic",
+	"make-shipping-boring-on-purpose": "Make shipping boring on purpose",
+	"synone-a-life-app-that-works-offline": "Synone: a life app that works offline first",
+	"two-sites-one-bun-workspace": "Two sites, one Bun workspace",
+	"ui-ux-design-in-the-ai-era": "UI/UX design in the AI era: tips, tricks and a cheat sheet",
 };
 
-type Frontmatter = {
-	title?: string;
-	slug?: string;
-	excerpt?: string;
-	standfirst?: string;
-	publishedAt?: string | Date;
-	cover?: string;
-};
-
-function readingTime(markdown: string) {
-	const words = markdown.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
-	return `${Math.max(1, Math.round(words / 200))} min read`;
-}
-
-function toPost(filename: string, raw: string) {
-	const { data, content } = matter(raw);
-	const fm = data as Frontmatter;
-	const body = content.trim();
-	if (!fm.title || !body) throw new Error(`Post ${filename} needs a title and a body`);
-	const post: Post = {
-		slug: fm.slug ?? filename.replace(/\.md$/, ""),
-		title: fm.title,
-		excerpt: fm.excerpt ?? "",
-		standfirst: fm.standfirst ?? fm.excerpt ?? "",
-		publishedAt: (fm.publishedAt ? new Date(fm.publishedAt) : new Date(0)).toISOString(),
-		readingTime: readingTime(body),
-		cover: fm.cover,
-		body,
-	};
-	return post;
-}
-
-/** Posts newest first. They are files in the repo, so cache them for good. */
-export async function getPosts(): Promise<Post[]> {
-	"use cache";
-	cacheLife("max");
-	const files = (await fs.readdir(CONTENT_DIR)).filter((f) => f.endsWith(".md"));
-	const entries = await Promise.all(
-		files.map(async (f) => toPost(f, await fs.readFile(path.join(CONTENT_DIR, f), "utf8"))),
-	);
-	return entries.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-}
-
-export async function getPost(slug: string) {
-	return (await getPosts()).find((p) => p.slug === slug) ?? null;
-}
-
-export function formatPostDate(iso: string) {
-	return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-}
+export type ArticleSlug = keyof typeof articleTitles;

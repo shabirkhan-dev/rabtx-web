@@ -68,7 +68,7 @@ export const highlights: Highlight[] = [
     live: links.grid,
     writeup: {
       title: "How I built Grid with the agents it runs",
-      url: "https://rabtx.dev/writing/building-grid-with-the-agents-it-runs",
+      url: "/writing/building-grid-with-the-agents-it-runs",
     },
   },
   {
@@ -93,7 +93,7 @@ export const highlights: Highlight[] = [
     github: "https://github.com/shabirkhan-dev/personal-os",
     writeup: {
       title: "How Synone works offline",
-      url: "https://rabtx.dev/writing/synone-a-life-app-that-works-offline",
+      url: "/writing/synone-a-life-app-that-works-offline",
     },
   },
   {

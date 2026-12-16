@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist_Mono, Inter } from "next/font/google";
+import { FOUNDER_LINKS } from "@/lib/site";
 import { ThemeScript } from "@/components/theme-script";
 import { FOUNDER, JsonLd, ORGANIZATION } from "@/lib/schema";
 import "./globals.css";
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 				{/* Tells search engines who runs the site and where else RabtX lives. */}
 				<JsonLd nodes={[ORGANIZATION, FOUNDER]} />
 				{/* Lets feed readers find the writing feed from any page. A page's own `alternates` (its canonical) would replace one set in metadata. */}
-				<link rel="alternate" type="application/rss+xml" title="RabtX — Writing" href="/writing/feed.xml" />
+				<link rel="alternate" type="application/rss+xml" title="Shabir Khan — Writing" href={`${FOUNDER_LINKS.site}/writing/feed.xml`} />
 			</head>
 			<body className="min-h-dvh font-sans">
 				{children}
