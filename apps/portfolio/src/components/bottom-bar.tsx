@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Briefcase01Icon,
@@ -8,14 +9,14 @@ import {
   Home03Icon,
   SentIcon,
   QuillWrite02Icon,
-  StarsIcon,
+  Folder01Icon,
   TestTube01Icon,
 } from "@hugeicons/core-free-icons";
 import { links } from "@/data/profile";
 
 const sections = [
   { id: "home", label: "Home", icon: Home03Icon },
-  { id: "highlights", label: "Projects", icon: StarsIcon },
+  { id: "highlights", label: "Projects", icon: Folder01Icon },
   { id: "work", label: "Experience", icon: Briefcase01Icon },
   { id: "lab", label: "Lab", icon: TestTube01Icon },
   { id: "skills", label: "Skills", icon: Layers01Icon },
@@ -36,6 +37,7 @@ function Hint({ children, visible = false, end = false }: { children: string; vi
 }
 
 export function BottomBar() {
+  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
   const pointer = useRef<{ id: number; start: number; index: number | null } | null>(null);
@@ -76,9 +78,17 @@ export function BottomBar() {
   useEffect(() => {
     const targets = sections.map(({ id }) => document.getElementById(id));
 
+    let lastY = window.scrollY;
+
     function update() {
       const line = Math.min(210, window.innerHeight * 0.32);
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      // Ignore small reversals from touch momentum. Keep navigation reachable at both ends.
+      const y = Math.max(0, window.scrollY);
+      if (y < 40 || atEnd || Math.abs(y - lastY) >= 12) {
+        setHidden(y >= 40 && !atEnd && y > lastY);
+        lastY = y;
+      }
       let index = targets.length - 1;
       // A short final section may never reach the reading line.
       if (!atEnd) {
@@ -101,9 +111,11 @@ export function BottomBar() {
   return (
     <nav
       aria-label="Sections"
-      className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex items-center justify-center gap-2 min-[360px]:gap-3"
+      className={`pointer-events-none fixed inset-x-0 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 flex items-center justify-center gap-2 motion-safe:transition-transform motion-safe:duration-200 has-focus-visible:translate-y-0 ${
+        hidden ? "translate-y-[calc(100%+32px+env(safe-area-inset-bottom))]" : ""
+      }`}
     >
-      <div className="section-dock pointer-events-auto rounded-full p-1 sm:p-1.5">
+      <div className="section-dock pointer-events-auto rounded-full p-0.5 sm:p-1">
         <div
           className="relative flex touch-pan-y select-none"
           onPointerDown={(event) => {
@@ -125,16 +137,16 @@ export function BottomBar() {
               transform: `translateX(${(preview ?? active) * 100}%)`,
             }}
           >
-            <span className="dock-lens size-[38px] rounded-full min-[360px]:size-10 sm:size-11" />
+            <span className="dock-lens size-[38px] rounded-full sm:size-10" />
           </span>
           {sections.map(({ id, label, icon }, i) => (
-            <a
+            <Link
               key={id}
               href={`#${id}`}
               aria-label={label}
               draggable={false}
               aria-current={active === i ? "location" : undefined}
-              className={`group relative grid h-11 w-[clamp(40px,12.45vw,52px)] place-items-center rounded-full transition-colors sm:h-12 sm:w-14 ${
+              className={`group relative grid h-11 w-[clamp(40px,12.45vw,48px)] place-items-center rounded-full transition-colors ${
                 selected === i ? "text-[#31250d]" : "text-muted hover-capable:hover:text-foreground"
               }`}
             >
@@ -148,14 +160,14 @@ export function BottomBar() {
                 }`}
               />
               <Hint visible={preview !== null && selected === i}>{label}</Hint>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
       <a
         href={links.email}
         aria-label="Email me"
-        className="group pointer-events-auto relative grid size-[54px] place-items-center rounded-full border border-black/5 bg-foreground text-background shadow-[0_5px_16px_#0003] motion-safe:transition-transform motion-safe:active:scale-95 hover-capable:motion-safe:hover:-translate-y-0.5 sm:size-[62px]"
+        className="group pointer-events-auto relative grid size-[50px] place-items-center rounded-full border border-black/5 bg-foreground text-background shadow-[0_5px_16px_#0003] motion-safe:transition-transform motion-safe:active:scale-95 hover-capable:motion-safe:hover:-translate-y-0.5 sm:size-[54px]"
       >
         <HugeiconsIcon
           icon={SentIcon}

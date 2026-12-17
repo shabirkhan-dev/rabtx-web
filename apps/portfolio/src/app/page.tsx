@@ -7,7 +7,6 @@ import { links, profile, siteUrl, skills, work } from "@/data/profile";
 import { getPosts } from "@/data/posts";
 import { PostGrid } from "@/components/post-grid";
 import { BottomBar } from "@/components/bottom-bar";
-import { EdgeFade } from "@/components/edge-fade";
 import { Skills } from "@/components/skills";
 import { Highlights } from "@/components/highlights";
 import { PageColumn, SectionTitle } from "@/components/page-column";
@@ -56,11 +55,10 @@ function Intro() {
       </p>
       <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted sm:gap-4 sm:text-lg sm:leading-7">
         <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
-          I’m based in <span className={strong}>{profile.city}</span>. I’ve spent{" "}
-          <Mark delay={0.7}>8+ years</Mark> building web and mobile apps and the APIs behind&nbsp;them.
+          I’ve spent <Mark delay={0.7}>8+ years</Mark> building SaaS platforms, mobile apps and developer tools. At Nexora, I led a team of five frontend engineers.
         </p>
         <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
-          I led the frontend rebuild of an HR platform used by{" "}
+          My team at Excelorithm rebuilt the frontend of an HR platform used by{" "}
           <span className={`${strong} whitespace-nowrap`}>PepsiCo and Intel</span>. <span className="whitespace-nowrap">Key pages</span> load{" "}
           <Mark delay={0.95}>35% faster</Mark>.
         </p>
@@ -71,6 +69,9 @@ function Intro() {
             <Mark delay={1.2}>Grid</Mark>
           </a>
           , an open‑source workspace for developers and AI&nbsp;agents.
+        </p>
+        <p className="focus-in text-sm leading-5 sm:text-base" style={{ "--delay": "0.4s" } as React.CSSProperties}>
+          Based in <span className={strong}>{profile.location}</span>. Open to remote work or relocation.
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2 [&>:is(a,button)]:max-sm:grow">
@@ -213,7 +214,6 @@ export default function Home() {
         <Writing />
         <SiteFooter />
       </div>
-      <EdgeFade />
       <BottomBar />
     </PageColumn>
   );
