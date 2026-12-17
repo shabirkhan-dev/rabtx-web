@@ -8,17 +8,22 @@ export const links = {
   linkedin: "https://linkedin.com/in/shabirkhan23",
   email: "mailto:shabirkhan.dev@gmail.com",
   cv: "/shabir-khan-cv.pdf",
+  frontendCv: "/shabir-khan-frontend-cv.pdf",
+  markhor: "https://shabirkhan-dev.github.io/markhor-campaign/",
 };
+
+const city = "Gilgit";
 
 export const profile = {
   name: "Shabir Khan",
   role: "Senior Full-Stack Engineer",
-  location: "Islamabad, Pakistan",
+  city,
+  location: `${city}, Pakistan`,
   availability: "Open to full-time and contract work",
   introduction:
-    "Hi, I’m Shabir Khan, a senior full-stack engineer in Islamabad. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.",
+    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.`,
   description:
-    "Senior full-stack engineer in Islamabad with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.",
+    `Senior full-stack engineer in ${city} with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.`,
 };
 
 export type Highlight = {

@@ -10,7 +10,7 @@ const LINKS = [
 const FACTS = [
 	["Experience", "8+ years, TypeScript first"],
 	["Before RabtX", "Led the rebuild of BullseyeEngagement, an HR platform used by PepsiCo, Intel and Emory"],
-	["Based in", "Islamabad, working with teams remotely"],
+	["Based in", "Gilgit, working with teams remotely"],
 ];
 
 /** Who runs the studio. Every fact here comes from Shabir's CV. */

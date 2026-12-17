@@ -159,29 +159,9 @@ html {
   }
 }
 
-/* A brief response when the cat is tapped, with a still heart for reduced motion. */
-.rooftop-heart {
-  animation: rooftop-heart 1.35s ease-out;
-}
-
-@keyframes rooftop-heart {
-  0%, 70% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .rooftop-heart {
-    animation-name: rooftop-heart, rooftop-lift;
-  }
-
   .rooftop-star {
     animation: rooftop-star 9s linear 2s infinite;
-  }
-
-  @keyframes rooftop-lift {
-    from { transform: translateY(30%) scale(.5); }
-    28% { transform: translateY(-8%) scale(1.12); }
-    to { transform: translateY(-82%) scale(.95); }
   }
 
   @keyframes rooftop-star {

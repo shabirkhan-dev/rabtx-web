@@ -1,14 +1,14 @@
-import { ArrowUpRight, FileText, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Github, Linkedin } from "@/components/brand-icons";
 import { links, profile } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
 import { LocalTime } from "@/components/local-time";
-import { IslamabadSkyline } from "@/components/islamabad-skyline";
+import { GilgitValley } from "@/components/gilgit-valley";
+import { CvPicker } from "@/components/cv-picker";
 
 const social = [
   { label: "GitHub", href: links.github, Icon: Github },
   { label: "LinkedIn", href: links.linkedin, Icon: Linkedin },
-  { label: "CV", href: links.cv, Icon: FileText },
 ];
 
 export function SiteFooter() {
@@ -41,12 +41,15 @@ export function SiteFooter() {
               </a>
             </li>
           ))}
+          <li>
+            <CvPicker compact className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted transition-colors hover-capable:hover:text-foreground" />
+          </li>
         </ul>
       </div>
-      <IslamabadSkyline />
+      <GilgitValley />
       <div className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs text-muted">
         <p>© {new Date().getFullYear()} {profile.name}</p>
-        <p className="inline-flex items-baseline gap-2">Islamabad <LocalTime /></p>
+        <p className="inline-flex items-baseline gap-2">{profile.city} <LocalTime /></p>
       </div>
     </footer>
   );
