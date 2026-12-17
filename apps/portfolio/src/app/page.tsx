@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, FileText, Mail } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Mail } from "lucide-react";
 import { ClickSound, ListenIntro } from "@/components/intro-audio";
+import { CvPicker } from "@/components/cv-picker";
 import { Github } from "@/components/brand-icons";
 import { links, profile, siteUrl, skills, work } from "@/data/profile";
 import { getPosts } from "@/data/posts";
@@ -55,7 +56,7 @@ function Intro() {
       </p>
       <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted sm:gap-4 sm:text-lg sm:leading-7">
         <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
-          I’m based in <span className={strong}>Islamabad</span>. I’ve spent{" "}
+          I’m based in <span className={strong}>{profile.city}</span>. I’ve spent{" "}
           <Mark delay={0.7}>8+ years</Mark> building web and mobile apps and the APIs behind&nbsp;them.
         </p>
         <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
@@ -80,17 +81,7 @@ function Intro() {
           <Mail className="hidden size-4 min-[350px]:block" aria-hidden />
           Email me
         </a>
-        <a
-          href={links.cv}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View CV (PDF, opens in a new tab)"
-          className={`${action} min-w-11 border border-line hover-capable:hover:bg-surface`}
-        >
-          <FileText className="hidden size-4 min-[350px]:block" aria-hidden />
-          CV
-          <ArrowUpRight className="hidden size-3.5 sm:block" aria-hidden />
-        </a>
+        <CvPicker className={`${action} min-w-11 border border-line hover-capable:hover:bg-surface`} />
         <a
           href={links.github}
           aria-label="GitHub"
@@ -200,7 +191,7 @@ const personJsonLd = {
   url: siteUrl,
   image: `${siteUrl}/avatar.png`,
   email: links.email.replace("mailto:", ""),
-  address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+  address: { "@type": "PostalAddress", addressLocality: profile.city, addressCountry: "PK" },
   worksFor: work.filter((job) => job.to === "Now").map((job) => ({ "@type": "Organization", name: job.company })),
   sameAs: [links.github, links.linkedin, links.rabtx],
   knowsAbout: skills.flatMap(({ items }) => items.map((skill) => skill.name)),
