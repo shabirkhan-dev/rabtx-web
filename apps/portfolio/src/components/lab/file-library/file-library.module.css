@@ -1407,6 +1407,10 @@ button.ghostButton:hover {
   color: inherit;
   font-weight: inherit;
 }
+.cellName .sort {
+  margin-left: 0;
+  padding-left: 0;
+}
 .sort:hover {
   background: var(--hover);
   color: var(--ink);
