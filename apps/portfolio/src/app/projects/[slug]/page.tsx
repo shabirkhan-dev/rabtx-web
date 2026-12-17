@@ -6,7 +6,7 @@ import { PageColumn } from "@/components/page-column";
 import { ProjectDetails } from "@/components/project-details";
 import { ProjectMark } from "@/components/project-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { highlights, profile } from "@/data/profile";
+import { highlights, profile, siteUrl } from "@/data/profile";
 
 export const dynamicParams = false;
 
@@ -39,8 +39,19 @@ export async function generateMetadata(props: PageProps<"/projects/[slug]">): Pr
 
 export default async function ProjectPage(props: PageProps<"/projects/[slug]">) {
   const project = await findProject(props);
+  const software = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: project.name,
+    description: project.about.join(" "),
+    url: `${siteUrl}/projects/${project.id}`,
+    image: `${siteUrl}${project.image}`,
+    codeRepository: project.github,
+    author: { "@type": "Person", "@id": `${siteUrl}/#shabir-khan`, name: profile.name, url: siteUrl },
+  };
   return (
     <PageColumn wide>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(software).replace(/</g, "\\u003c") }} />
       <nav aria-label="Project" className="flex items-center justify-between">
         <Link href="/#highlights" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-foreground">
           <ArrowLeft aria-hidden className="size-4" /> {profile.name} / Projects

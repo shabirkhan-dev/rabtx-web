@@ -142,6 +142,11 @@ export function BottomBar() {
           {sections.map(({ id, label, icon }, i) => (
             <Link
               key={id}
+              prefetch={false}
+              onClick={(event) => {
+                // Resolve all section heights before Next scrolls to the anchor.
+                event.currentTarget.closest("main")?.setAttribute("data-section-jump", "");
+              }}
               href={`#${id}`}
               aria-label={label}
               draggable={false}

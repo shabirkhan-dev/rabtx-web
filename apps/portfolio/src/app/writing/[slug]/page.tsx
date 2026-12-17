@@ -55,7 +55,7 @@ export default async function PostPage(props: PageProps<"/writing/[slug]">) {
     datePublished: post.publishedAt,
     mainEntityOfPage: url,
     image: `${url}/opengraph-image`,
-    author: { "@type": "Person", name: profile.name, url: siteUrl },
+    author: { "@type": "Person", "@id": `${siteUrl}/#shabir-khan`, name: profile.name, url: siteUrl },
   };
 
   return (
@@ -84,7 +84,7 @@ export default async function PostPage(props: PageProps<"/writing/[slug]">) {
             </span>
           </div>
           {post.cover && (
-            <Image src={post.cover} alt="" width={1440} height={900} loading="eager"
+            <Image src={post.cover} alt="" width={1440} height={900} fetchPriority="high" loading="eager"
               className="mt-8 h-auto w-full rounded-2xl border border-line" />
           )}
         </header>

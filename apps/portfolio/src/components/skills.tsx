@@ -1,7 +1,5 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import Image from "next/image";
-import { cache, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { ArrowUpRight, Bot, Cable, FileSearch, X } from "lucide-react";
 import { highlights, skills, type Skill, type SkillGroup } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
@@ -15,31 +13,21 @@ const symbols = {
   api: <Cable className="text-violet-600 dark:text-violet-400" />,
 };
 
-// Embed the local artwork when the page is built. Hidden dialogs otherwise defer
-// image and mask requests until the first tap, leaving empty slots on slow networks.
-const skillImage = cache((filename: string) => {
-  const file = readFileSync(path.join(process.cwd(), "public", "skills", filename));
-  if (filename.endsWith(".webp")) return `data:image/webp;base64,${file.toString("base64")}`;
-  return `data:image/svg+xml,${encodeURIComponent(file.toString("utf8"))}`;
-});
-
 function SkillIcon({ skill }: { skill: Skill }) {
   if ("symbol" in skill) return symbols[skill.symbol];
   if ("logo" in skill) {
     return (
       <Image
         alt=""
-        src={skillImage(skill.logo)}
+        src={`/skills/${skill.logo}`}
         width={24}
         height={24}
-        loading="eager"
-        decoding="sync"
         className={skill.logo === "amazonwebservices.svg" ? "rounded-md dark:bg-white" : "rounded-sm"}
       />
     );
   }
 
-  const image = skillImage(`${skill.icon}.svg`);
+  const image = `/skills/${skill.icon}.svg`;
   return (
     <span
       style={{

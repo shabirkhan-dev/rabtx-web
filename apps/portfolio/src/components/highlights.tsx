@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { ArrowUpRight, Play, Star } from "lucide-react";
 import { ProjectMark } from "@/components/project-mark";
 import { highlights, type Highlight } from "@/data/profile";
 import { SectionTitle } from "@/components/page-column";
-import { ProjectDialog } from "@/components/project-dialog";
+import dynamic from "next/dynamic";
 import { ProjectActions } from "@/components/project-details";
+
+const ProjectDialog = dynamic(() => import("./project-dialog").then((m) => m.ProjectDialog));
 
 // Keep the homepage mounted for ordinary clicks. Opening a link in another tab
 // or reloading renders the same details in a standalone, shareable page.
@@ -64,7 +66,7 @@ function GridDemo() {
       className="group relative flex aspect-video w-full cursor-pointer items-end justify-start overflow-hidden rounded-xl bg-black p-3 sm:p-5"
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized static asset */}
-      <img src="/projects/grid-board.webp" alt="" className="absolute inset-0 size-full object-cover object-top" />
+      <img src="/projects/cards/grid-board.webp" width={800} height={500} fetchPriority="high" alt="" className="absolute inset-0 size-full object-cover object-top" />
       <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
       <span className="relative flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-medium text-black shadow-lg motion-safe:transition-transform hover-capable:group-hover:scale-105">
         <Play aria-hidden className="size-4 fill-current" /> Play demo
@@ -115,36 +117,38 @@ export function Highlights() {
       <section id="highlights" className="flex scroll-mt-8 flex-col gap-4" aria-labelledby="projects-title">
         <SectionTitle><span id="projects-title">Projects</span></SectionTitle>
         {grid && <FeaturedGrid project={grid} />}
-        <div className="grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
-          {others.map((project, i) => (
-            <ProjectLink
-              key={project.id}
-              project={project}
-              className={`group flex min-w-0 flex-col rounded-[18px] border border-line bg-inset p-1.5 transition-colors hover-capable:hover:border-faint/50 hover-capable:hover:bg-surface motion-safe:active:scale-[.99] ${
-                i === others.length - 1 && i % 2 === 0 ? "min-[560px]:col-span-2 min-[560px]:flex-row min-[560px]:items-center min-[560px]:gap-4 min-[560px]:[&>img]:max-w-[48%]" : ""
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized static asset */}
-              <img
-                src={project.image.replace("/projects/", "/projects/cards/")}
-                alt=""
-                width={800}
-                height={500}
-                loading="lazy"
-                className="aspect-[16/10] w-full rounded-xl bg-surface object-contain"
-              />
-              <div className="flex flex-1 flex-col gap-2 px-2 pt-3 pb-2.5">
-                <div className="flex items-center gap-2">
-                  <ProjectMark id={project.id} />
-                  <h3 className="flex-1 font-medium tracking-tight">{project.name}</h3>
-                  <span className="font-mono text-[11px] text-muted">{project.year}</span>
-                  <ArrowUpRight aria-hidden className="size-4 text-muted group-focus-visible:text-foreground hover-capable:group-hover:text-foreground" />
+        <Suspense fallback={null}>
+          <div className="other-projects grid grid-cols-1 gap-4 min-[560px]:grid-cols-2">
+            {others.map((project, i) => (
+              <ProjectLink
+                key={project.id}
+                project={project}
+                className={`group flex min-w-0 flex-col rounded-[18px] border border-line bg-inset p-1.5 transition-colors hover-capable:hover:border-faint/50 hover-capable:hover:bg-surface motion-safe:active:scale-[.99] ${
+                  i === others.length - 1 && i % 2 === 0 ? "min-[560px]:col-span-2 min-[560px]:flex-row min-[560px]:items-center min-[560px]:gap-4 min-[560px]:[&>img]:max-w-[48%]" : ""
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized static asset */}
+                <img
+                  src={project.image.replace("/projects/", "/projects/cards/")}
+                  alt=""
+                  width={800}
+                  height={500}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full rounded-xl bg-surface object-contain"
+                />
+                <div className="flex flex-1 flex-col gap-2 px-2 pt-3 pb-2.5">
+                  <div className="flex items-center gap-2">
+                    <ProjectMark id={project.id} />
+                    <h3 className="flex-1 font-medium tracking-tight">{project.name}</h3>
+                    <span className="font-mono text-[11px] text-muted">{project.year}</span>
+                    <ArrowUpRight aria-hidden className="size-4 text-muted group-focus-visible:text-foreground hover-capable:group-hover:text-foreground" />
+                  </div>
+                  <p className="text-[15px] leading-[22px] text-pretty text-muted">{project.preview}</p>
                 </div>
-                <p className="text-[15px] leading-[22px] text-pretty text-muted">{project.preview}</p>
-              </div>
-            </ProjectLink>
-          ))}
-        </div>
+              </ProjectLink>
+            ))}
+          </div>
+        </Suspense>
       </section>
       {open && <ProjectDialog project={open} />}
     </>

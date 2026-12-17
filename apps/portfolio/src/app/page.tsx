@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import { ArrowRight, BriefcaseBusiness, Mail } from "lucide-react";
 import { ClickSound, ListenIntro } from "@/components/intro-audio";
@@ -12,7 +13,7 @@ import { Highlights } from "@/components/highlights";
 import { PageColumn, SectionTitle } from "@/components/page-column";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { LabList } from "@/components/lab/lab-list";
+import { CompactLabList } from "@/components/lab/compact-list";
 import Link from "next/link";
 
 const strong = "font-medium text-foreground";
@@ -49,20 +50,20 @@ function Intro() {
           <ThemeToggle />
         </div>
       </div>
-      <p className="focus-in flex items-center gap-2.5 pl-1 text-sm leading-5 text-muted">
+      <p className="flex items-center gap-2.5 pl-1 text-sm leading-5 text-muted">
         <span className="size-2 shrink-0 rounded-full bg-new ring-4 ring-new/10" aria-hidden="true" />
         {profile.availability}
       </p>
       <div className="flex flex-col gap-3 text-base leading-6 text-pretty text-muted sm:gap-4 sm:text-lg sm:leading-7">
-        <p className="focus-in" style={{ "--delay": "0.1s" } as React.CSSProperties}>
+        <p>
           I’ve spent <Mark delay={0.7}>8+ years</Mark> building SaaS platforms, mobile apps and developer tools. At Nexora, I led a team of five frontend engineers.
         </p>
-        <p className="focus-in" style={{ "--delay": "0.2s" } as React.CSSProperties}>
+        <p>
           My team at Excelorithm rebuilt the frontend of an HR platform used by{" "}
           <span className={`${strong} whitespace-nowrap`}>PepsiCo and Intel</span>. <span className="whitespace-nowrap">Key pages</span> load{" "}
           <Mark delay={0.95}>35% faster</Mark>.
         </p>
-        <p className="focus-in" style={{ "--delay": "0.3s" } as React.CSSProperties}>
+        <p>
           I founded{" "}
           <a className={`${strong} underline decoration-faint/60 underline-offset-4`} href={links.rabtx}>RabtX</a>, where I’m building{" "}
           <a href={links.grid} className="underline underline-offset-4">
@@ -70,7 +71,7 @@ function Intro() {
           </a>
           , an open‑source workspace for developers and AI&nbsp;agents.
         </p>
-        <p className="focus-in text-sm leading-5 sm:text-base" style={{ "--delay": "0.4s" } as React.CSSProperties}>
+        <p className="text-sm leading-5 sm:text-base">
           Based in <span className={strong}>{profile.location}</span>. Open to remote work or relocation.
         </p>
       </div>
@@ -133,7 +134,7 @@ function Lab() {
         Small experiments in interaction design, animation and rendering.
       </p>
       <div className="h-5" />
-      <LabList compact />
+      <CompactLabList />
     </section>
   );
 }
@@ -154,7 +155,7 @@ function Work() {
                 alt=""
                 width={40}
                 height={40}
-                className="size-10 shrink-0 rounded-xl bg-white object-contain"
+                className={`size-10 shrink-0 rounded-xl bg-white object-contain ${job.company === "Excelorithm" ? "p-1.5" : ""}`}
               />
             ) : (
               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-lg font-semibold text-muted">
@@ -184,7 +185,7 @@ function Work() {
 
 /** Person structured data, so search engines can show a profile result. */
 const personJsonLd = {
-  "@context": "https://schema.org",
+  "@id": `${siteUrl}/#shabir-khan`,
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.role,
@@ -193,9 +194,17 @@ const personJsonLd = {
   image: `${siteUrl}/avatar.png`,
   email: links.email.replace("mailto:", ""),
   address: { "@type": "PostalAddress", addressLocality: profile.city, addressCountry: "PK" },
-  worksFor: work.filter((job) => job.to === "Now").map((job) => ({ "@type": "Organization", name: job.company })),
-  sameAs: [links.github, links.linkedin, links.rabtx],
+  worksFor: work.filter((job) => job.to === "Now").map((job) => ({ "@type": "Organization", name: job.company, url: job.company === "RabtX" ? links.rabtx : undefined })),
+  sameAs: [links.github, links.linkedin],
   knowsAbout: skills.flatMap(({ items }) => items.map((skill) => skill.name)),
+};
+
+const profilePage = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: siteUrl,
+  name: `${profile.name} — ${profile.role}`,
+  mainEntity: personJsonLd,
 };
 
 export default function Home() {
@@ -203,18 +212,18 @@ export default function Home() {
     <PageColumn wide>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage).replace(/</g, "\\u003c") }}
       />
       <div className="flex flex-col gap-14 md:gap-[72px]">
         <Intro />
         <Highlights />
-        <Work />
-        <Lab />
-        <Skills />
-        <Writing />
-        <SiteFooter />
+        <Suspense fallback={null}><Work /></Suspense>
+        <Suspense fallback={null}><Lab /></Suspense>
+        <Suspense fallback={null}><Skills /></Suspense>
+        <Suspense fallback={null}><Writing /></Suspense>
+        <Suspense fallback={null}><SiteFooter /></Suspense>
       </div>
-      <BottomBar />
+      <Suspense fallback={null}><BottomBar /></Suspense>
     </PageColumn>
   );
 }
