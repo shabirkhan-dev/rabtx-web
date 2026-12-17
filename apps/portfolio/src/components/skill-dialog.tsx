@@ -23,8 +23,7 @@ export function SkillDialog({
         aria-haspopup="dialog"
         className="group -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-2xl px-2 py-3 text-left transition-colors hover-capable:hover:bg-inset active:bg-surface min-[390px]:gap-4 sm:gap-5"
         onClick={() => {
-          // The page already contains the artwork. Mount it once before focus moves
-          // into the dialog so the initial HTML need not duplicate the hidden icons.
+          // Mount the contents before the browser moves focus into the dialog.
           if (!mounted) flushSync(() => setMounted(true));
           dialog.current?.showModal();
           dialog.current?.scrollTo(0, 0);

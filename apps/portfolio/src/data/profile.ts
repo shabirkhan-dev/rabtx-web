@@ -21,7 +21,7 @@ export const profile = {
   location: `${city}, Pakistan`,
   availability: "Open to full-time and contract work",
   introduction:
-    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}. For over eight years, I’ve built web and mobile products. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work.`,
+    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work, remotely or with relocation.`,
   description:
     `Senior full-stack engineer in ${city} with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.`,
 };
@@ -61,7 +61,8 @@ export const highlights: Highlight[] = [
     ],
     about: [
       "I built Grid to keep a task, its code and the agent working on it in one place. You can start a task on your laptop and review the changes on your phone.",
-      "A Rust runner works in the project folder and streams edits, commands and test results over WebSockets. The work keeps running when you close the browser.",
+      "Closing a browser shouldn’t stop a task. I built a Rust runner that stays with the code and streams edits, commands and test results over WebSockets.",
+      "On a shared server, each teammate gets a separate Docker container. Each task gets its own Git worktree so agents can edit the same project without overwriting each other’s changes.",
     ],
     facts: [
       ["Role", "Founder and lead engineer"],
@@ -204,7 +205,7 @@ export const work: Job[] = [
     company: "RabtX",
     logo: "/companies/rabtx.png",
     role: "Founder and Lead Engineer",
-    summary: "Launched Grid in public beta. Built the web app, API and Rust runner.",
+    summary: "Shipped Grid’s public beta in 18 days. Built the web app, API and Rust runner.",
     from: "Jul 2025",
     to: "Now",
   },
@@ -212,7 +213,7 @@ export const work: Job[] = [
     company: "Nexora AI",
     role: "Senior Frontend Lead",
     type: "Contract",
-    summary: "Built shared UI components that cut duplicate code in Auspira by over 50%.",
+    summary: "Led five frontend engineers and redesigned Auspira’s frontend around shared components, cutting duplicate code by over 50%.",
     from: "Aug",
     to: "Nov 2026",
   },
@@ -221,7 +222,7 @@ export const work: Job[] = [
     logo: "/companies/kansai.png",
     role: "Frontend Engineer, Web and Mobile",
     type: "Part-time",
-    summary: "Built vehicle listings and an Expo app for an Osaka exporter. Cut API response sizes by 50%.",
+    summary: "Built the web and mobile apps for an Osaka vehicle exporter. Halved API payloads by returning only the data each screen needed.",
     from: "2024",
     to: "2026",
   },
@@ -229,7 +230,7 @@ export const work: Job[] = [
     company: "Excelorithm",
     logo: "/companies/excelorithm.png",
     role: "Lead Frontend Engineer",
-    summary: "Led the BullseyeEngagement rebuild. Key pages loaded 35% faster and server load fell 20%.",
+    summary: "Led the frontend rebuild of BullseyeEngagement. Server rendering and caching helped key pages load 35% faster. Redesigning data access cut server load by 20%.",
     from: "2023",
     to: "2025",
   },

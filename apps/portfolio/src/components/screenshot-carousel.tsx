@@ -47,6 +47,9 @@ export function ScreenshotCarousel({ images, alt }: { images: string[]; alt: str
               key={src}
               src={src}
               alt={`${alt}, screen ${i + 1} of ${images.length}`}
+              fetchPriority={i === 0 ? "high" : "low"}
+              width={1440}
+              height={900}
               loading={i === 0 ? "eager" : "lazy"}
               className="aspect-[16/10] w-full shrink-0 snap-center object-cover object-left-top"
             />

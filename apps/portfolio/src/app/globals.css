@@ -76,11 +76,6 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* Reading focus. The intro paragraphs come into focus one after another on load. */
-.focus-in {
-  animation: focus-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
-}
-
 /* A progress bar filling from the left (Lab remixes). */
 @keyframes grow {
   from {
@@ -148,7 +143,6 @@ html {
     scroll-behavior: auto;
   }
 
-  .focus-in,
   .reveal {
     animation: none;
   }
@@ -187,4 +181,40 @@ html {
 
 [data-theme="dark"] .dock-lens {
   box-shadow: inset 0 1px 1px #fff9, 0 0 15px #ffcf6126, 0 2px 5px #0004;
+}
+
+/* Keep offscreen sections in the HTML while deferring their layout and paint. */
+#work, #lab, #skills, #writing, #contact, .other-projects {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 480px;
+}
+#work { contain-intrinsic-block-size: auto 840px; }
+#skills { contain-intrinsic-block-size: auto 370px; }
+@media (width >= 640px) {
+  #work { contain-intrinsic-block-size: auto 720px; }
+  #writing { contain-intrinsic-block-size: auto 540px; }
+}
+
+@media (max-width: 639px) {
+  .section-dock {
+    backdrop-filter: none;
+    background-color: var(--surface);
+  }
+  .marker {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+
+/* Card proportions are fixed, so reserve room before they enter view. */
+.other-projects {
+  contain-intrinsic-block-size: auto calc(312.5vw + 460px);
+}
+@media (width >= 560px) {
+  .other-projects { contain-intrinsic-block-size: auto 840px; }
+}
+
+/* Anchor jumps need exact offsets, including direct visits to a fragment. */
+main:is([data-section-jump], :has(:target)) :is(#work, #lab, #skills, #writing, #contact, .other-projects) {
+  content-visibility: visible;
 }

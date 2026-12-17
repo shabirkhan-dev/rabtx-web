@@ -14,6 +14,7 @@ const inter = Inter({
 // Caveat and Plex Mono only set section titles and small labels, so they load after the page
 // instead of competing with the text font and the first screenshot.
 const caveat = Caveat({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-caveat",
   display: "swap",
@@ -68,7 +69,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

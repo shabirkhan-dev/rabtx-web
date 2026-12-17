@@ -16,6 +16,7 @@ export function experimentMetadata(slug: string): Metadata {
   return {
     title: `${e.name} — Lab`,
     description: e.summary,
+    openGraph: { title: e.name, description: e.summary, url: `/lab/${e.slug}` },
     alternates: { canonical: `/lab/${e.slug}` },
   };
 }
