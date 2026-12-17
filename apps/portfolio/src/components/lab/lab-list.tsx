@@ -21,7 +21,7 @@ export function LabList() {
               <div className="flex flex-1 flex-col gap-1">
                 <p className="flex items-baseline gap-2">
                   <span className="font-medium text-foreground">{e.name}</span>
-                  <span className="font-mono text-[10px] text-faint">{e.date}</span>
+                  <span className="font-mono text-[10px] text-muted">{e.date}</span>
                 </p>
                 <p className="max-w-[420px] text-muted">{e.summary}</p>
                 <p className="mt-1.5 flex flex-wrap gap-1.5">

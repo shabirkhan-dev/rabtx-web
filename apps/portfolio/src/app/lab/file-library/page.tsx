@@ -7,7 +7,10 @@ export const metadata = experimentMetadata("file-library");
 export default function FileLibraryPage() {
   return (
     <ExperimentPage slug="file-library" remix={<GridArtifacts />}>
-      <FileLibrary />
+      <section aria-labelledby="library-demo">
+        <h2 id="library-demo" className="sr-only">File library demo</h2>
+        <FileLibrary />
+      </section>
     </ExperimentPage>
   );
 }

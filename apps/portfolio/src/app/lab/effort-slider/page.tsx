@@ -62,7 +62,7 @@ export default function EffortSliderPage() {
     <ExperimentPage slug="effort-slider" remix={<RunSettings />}>
       <div className="flex flex-col gap-3">
         <EffortSlider />
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {themes.map(({ name, note, props }) => (
             <li key={name} className="flex flex-col gap-3">
               <EffortSlider {...props} />

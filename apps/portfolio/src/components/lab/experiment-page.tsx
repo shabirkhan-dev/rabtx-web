@@ -1,10 +1,8 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Undo2 } from "lucide-react";
 import { getExperiment, type Experiment } from "@/data/lab";
-import { SourceViewer, Snippet, type SourceFile } from "@/components/lab/source-viewer";
+import { SourceViewer, Snippet } from "@/components/lab/source-viewer";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -19,12 +17,6 @@ export function experimentMetadata(slug: string): Metadata {
     openGraph: { title: e.name, description: e.summary, url: `/lab/${e.slug}` },
     alternates: { canonical: `/lab/${e.slug}` },
   };
-}
-
-/** The experiment's files, read at build time from its folder, so the page shows what runs. */
-function readSources(e: Experiment): SourceFile[] {
-  const folder = path.join(process.cwd(), "src/components/lab", e.slug);
-  return e.files.map((name) => ({ name, code: readFileSync(path.join(folder, name), "utf8") }));
 }
 
 function Tags({ tags }: { tags: string[] }) {
@@ -53,13 +45,13 @@ function Header({ experiment: e }: { experiment: Experiment }) {
         <ThemeToggle />
       </div>
       <div className="flex flex-col gap-2">
-        <p className="font-mono text-[11px] leading-4 text-faint">Lab · {e.date}</p>
+        <p className="font-mono text-[11px] leading-4 text-muted">Lab · {e.date}</p>
         <h1 className="text-[28px] leading-8 font-semibold tracking-[-0.03em] text-foreground">{e.name}</h1>
       </div>
       <p className={`${text} text-muted`}>{e.description}</p>
       <Tags tags={e.tags} />
       {e.credit ? (
-        <p className={`${text} text-faint`}>
+        <p className={`${text} text-muted`}>
           Based on the component by{" "}
           <a
             href={e.credit.href}
@@ -72,7 +64,7 @@ function Header({ experiment: e }: { experiment: Experiment }) {
           ({e.credit.license} License).{e.hint ? ` ${e.hint}` : ""}
         </p>
       ) : e.hint ? (
-        <p className={`${text} text-faint`}>{e.hint}</p>
+        <p className={`${text} text-muted`}>{e.hint}</p>
       ) : null}
     </header>
   );
@@ -118,7 +110,6 @@ export function ExperimentPage({
   children: React.ReactNode;
 }) {
   const e = getExperiment(slug)!;
-  const files = readSources(e);
   return (
     <div className="overflow-x-clip">
       <main className="mx-auto flex w-full max-w-[976px] flex-col gap-12 px-5 pt-10 pb-24 md:gap-16 md:pt-[88px]">
@@ -149,7 +140,7 @@ export function ExperimentPage({
                 They are this site&rsquo;s copy, so they include my changes.
               </p>
               {e.changes?.length ? (
-                <ul className="mt-3 flex list-disc flex-col gap-1 pl-5 text-faint">
+                <ul className="mt-3 flex list-disc flex-col gap-1 pl-5 text-muted">
                   {e.changes.map((change) => (
                     <li key={change}>{change}</li>
                   ))}
@@ -162,7 +153,7 @@ export function ExperimentPage({
             {e.install ? <Snippet title="Install" code={e.install} /> : null}
             <Snippet title="Use" code={e.usage} />
           </div>
-          <SourceViewer files={files} />
+          <SourceViewer key={slug} slug={slug} count={e.files.length} />
         </Section>
 
         <div className="mx-auto w-full max-w-[550px]">

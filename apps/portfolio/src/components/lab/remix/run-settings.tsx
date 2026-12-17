@@ -33,7 +33,7 @@ export function RunSettings() {
   };
 
   return (
-    <div className="grid gap-3 rounded-2xl bg-surface p-3 md:grid-cols-[minmax(0,1fr)_240px] md:p-4">
+    <div className="grid grid-cols-1 gap-3 rounded-2xl bg-surface p-3 md:grid-cols-[minmax(0,1fr)_240px] md:p-4">
       <EffortSlider
         levels={LEVELS}
         value={step}
