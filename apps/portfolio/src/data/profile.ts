@@ -21,7 +21,7 @@ export const profile = {
   location: `${city}, Pakistan`,
   availability: "Open to full-time and contract work",
   introduction:
-    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work, remotely or with relocation.`,
+    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, a workspace for developers and AI agents. I’m open to full-time and contract work, remotely or with relocation.`,
   description:
     `Senior full-stack engineer in ${city} with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.`,
 };
@@ -67,10 +67,8 @@ export const highlights: Highlight[] = [
     facts: [
       ["Role", "Founder and lead engineer"],
       ["Stack", "SolidJS, Hono, PostgreSQL, Bun, Rust"],
-      ["Status", "Public beta"],
-      ["License", "MIT / Apache-2.0"],
+      ["Status", "Beta, by license"],
     ],
-    github: "https://github.com/Rabtx/grid",
     live: links.grid,
     writeup: {
       title: "How I built Grid with the agents it runs",
@@ -163,7 +161,7 @@ export const highlights: Highlight[] = [
       ["Stack", "Next.js, Expo, NestJS, Bun, Turborepo"],
       ["License", "MIT / Apache-2.0"],
     ],
-    github: "https://github.com/Rabtx/starter",
+    github: "https://github.com/shabirkhan-dev/starter",
     live: "https://starter-two-henna.vercel.app",
   },
   {
@@ -183,7 +181,6 @@ export const highlights: Highlight[] = [
       ["Stack", "Next.js, Expo, NestJS, PostgreSQL"],
       ["Status", "In development"],
     ],
-    github: "https://github.com/Rabtx/school-os",
   },
 ];
 
