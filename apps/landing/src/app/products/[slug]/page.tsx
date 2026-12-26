@@ -161,7 +161,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
 					{ownSite && (
 						<aside className="mt-14 rounded-[20px] border border-line bg-surface p-6">
 							<p className="text-[15px] leading-6 text-muted">
-								{product.name} has its own site with the install guide, docs and changelog.
+								{product.name} has its own site, where you can see it work and apply for a license.
 							</p>
 							<a href={ownSite} className={`${pill} mt-4 bg-ink text-inv`}>
 								Go to {new URL(ownSite).host}

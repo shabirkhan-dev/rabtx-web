@@ -56,10 +56,4 @@ Grid is a working development workspace, not yet the startup operating system I 
 
 ## Try it
 
-Grid is open source under MIT or Apache-2.0. On Linux or macOS:
-
-```bash
-curl -fsSL https://grid.rabtx.dev/install.sh | bash
-```
-
-It starts on port 8080 and prints a link that creates your account. The code, the board and every one of those cards are at [github.com/rabtx/grid](https://github.com/rabtx/grid).
+Grid is now available by license. [Apply on its website](https://grid.rabtx.dev/#license), and we will contact you.

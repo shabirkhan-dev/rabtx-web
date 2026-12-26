@@ -42,8 +42,8 @@ function GridDemo() {
 
   if (failed) {
     return (
-      <a className="block p-5 underline" href="https://github.com/Rabtx/grid/releases/tag/v0.2.0-beta">
-        Watch the Grid demo on GitHub
+      <a className="block p-5 underline" href="https://grid.rabtx.dev/#film">
+        Watch the Grid film on its website
       </a>
     );
   }

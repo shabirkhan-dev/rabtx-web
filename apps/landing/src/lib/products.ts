@@ -34,9 +34,9 @@ export const PRODUCTS: Product[] = [
 	{
 		name: "Grid",
 		slug: "grid",
-		updatedAt: "2026-10-12",
+		updatedAt: "2026-12-26",
 		label: "Agent workspace",
-		status: { label: "Open-source beta", tone: "blue" },
+		status: { label: "Beta, by license", tone: "blue" },
 		desc: "A workspace where AI agents take tasks, work in their own environment and open pull requests.",
 		stack: "SolidJS · Hono · Bun · PostgreSQL",
 		category: "DeveloperApplication",
@@ -51,16 +51,16 @@ export const PRODUCTS: Product[] = [
 			["Any agent, any model", "Claude Code, Codex, opencode, Antigravity or any ACP agent, with the model and effort picked per thread."],
 			["Files, terminals and pull requests", "Edit files in the browser, use persistent terminals on the machine with the code, and hand a failing pull request to an agent."],
 			["From any device", "An installable app with one inbox for approvals, so work started on a laptop can be checked from a phone."],
-			["Self-hosted", "One command installs it on a laptop, a VPS or a Codespace. The code stays on your machine."],
+			["Self-hosted", "It runs on your laptop or your own server. The code stays on your machine."],
 		],
 		built: [
 			"The console is a Solid 2 single-page app built for speed. The API is Hono on Bun with PostgreSQL, and a small runner on each machine that holds a project streams agent and terminal work back to the console.",
-			"Grid is open source under MIT or Apache-2.0. Its own site has the install guide and the docs.",
+			"Grid is available by license. Apply on its own site, and we will contact you.",
 		],
 		posts: ["building-grid-with-the-agents-it-runs", "make-shipping-boring-on-purpose", "ui-ux-design-in-the-ai-era", "architecture-for-the-agent-era"],
 		facts: [
 			["Stack", "SolidJS, Hono, PostgreSQL, Bun"],
-			["Status", "Open-source beta"],
+			["Status", "Beta, by license"],
 			["Started", "2025"],
 		],
 		screens: [
@@ -70,9 +70,8 @@ export const PRODUCTS: Product[] = [
 			"/projects/grid-pr.webp",
 			"/projects/grid-ship.webp",
 		],
-		github: "https://github.com/rabtx/grid",
 		live: "https://grid.rabtx.dev",
-		action: "Try Grid",
+		action: "Apply for a license",
 	},
 	{
 		name: "Synone",
@@ -112,9 +111,9 @@ export const PRODUCTS: Product[] = [
 	{
 		name: "School OS",
 		slug: "school-os",
-		updatedAt: "2026-10-12",
+		updatedAt: "2026-12-26",
 		label: "School platform",
-		status: { label: "Open source", tone: "green" },
+		status: { label: "In development", tone: "blue" },
 		desc: "Attendance, homework, guardians and WhatsApp messages for schools. Each school gets its own tenant.",
 		stack: "Next.js · NestJS · Expo · PostgreSQL",
 		category: "EducationalApplication",
@@ -132,7 +131,7 @@ export const PRODUCTS: Product[] = [
 		],
 		built: [
 			"A Next.js admin app, an Expo mobile app and a NestJS API over PostgreSQL. Each school is its own tenant, so data never mixes between schools.",
-			"School OS is open source and in active development.",
+			"School OS is in active development.",
 		],
 		posts: ["building-multi-tenant-admin-systems", "ui-ux-design-in-the-ai-era"],
 		facts: [
@@ -141,7 +140,6 @@ export const PRODUCTS: Product[] = [
 			["Started", "2025"],
 		],
 		screens: ["/projects/school-os.webp", "/projects/school-os-students.webp"],
-		github: "https://github.com/rabtx/school-os",
 	},
 	{
 		name: "Starter",
@@ -173,7 +171,7 @@ export const PRODUCTS: Product[] = [
 			["Started", "2025"],
 		],
 		screens: ["/projects/starter.webp"],
-		github: "https://github.com/rabtx/starter",
+		github: "https://github.com/shabirkhan-dev/starter",
 		live: "https://starter-two-henna.vercel.app",
 		action: "Open the live demo",
 	},
