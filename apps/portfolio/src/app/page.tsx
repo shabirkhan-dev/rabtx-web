@@ -69,7 +69,7 @@ function Intro() {
           <a href={links.grid} className="underline underline-offset-4">
             <Mark delay={1.2}>Grid</Mark>
           </a>
-          , an open‑source workspace for developers and AI&nbsp;agents.
+          , an AI workspace for software teams, and <span className={strong}>Rahl</span>, an education platform for schools and families.
         </p>
         <p className="text-sm leading-5 sm:text-base">
           Based in <span className={strong}>{profile.location}</span>. Open to remote work or relocation.
