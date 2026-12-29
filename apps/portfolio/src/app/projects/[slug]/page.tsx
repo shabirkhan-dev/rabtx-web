@@ -41,7 +41,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   const project = await findProject(props);
   const software = {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
+    "@type": project.github ? "SoftwareSourceCode" : "SoftwareApplication",
     name: project.name,
     description: project.about.join(" "),
     url: `${siteUrl}/projects/${project.id}`,

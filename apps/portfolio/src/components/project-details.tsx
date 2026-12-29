@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Globe } from "lucide-react";
 import { Github } from "@/components/brand-icons";
 import type { Highlight } from "@/data/profile";
+import { GridDemo } from "@/components/grid-demo";
 import { ScreenshotCarousel } from "@/components/screenshot-carousel";
 
 const pill =
@@ -31,7 +32,7 @@ export function ProjectActions({ project, compact = false }: { project: Highligh
           className={`${pill} ${project.live ? "border border-line text-foreground" : "bg-foreground text-background"}`}
         >
           <Github className="size-4" strokeWidth={1.5} />
-          {project.id === "grid" ? "V1 source" : project.live ? "Source" : "View on GitHub"}
+          {project.live ? "Source" : "View on GitHub"}
           <ArrowUpRight className={arrow} strokeWidth={1.5} />
         </a>
       ) : null}
@@ -42,6 +43,7 @@ export function ProjectActions({ project, compact = false }: { project: Highligh
 export function ProjectDetails({ project }: { project: Highlight }) {
   return (
     <>
+      {project.id === "grid" && <GridDemo />}
       <ScreenshotCarousel
         key={project.id}
         images={[project.image, ...(project.screens ?? [])]}
@@ -78,6 +80,11 @@ export function ProjectDetails({ project }: { project: Highlight }) {
         </dl>
 
         <ProjectActions project={project} />
+        {project.archiveSource && (
+          <p className="border-t border-line pt-3 text-xs leading-5 text-muted">
+            Earlier work: <a href={project.archiveSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">original Grid V1 public archive</a>. Current source is private; <a href="mailto:shabirkhan.dev@gmail.com?subject=Grid%20source%20evaluation" className="underline underline-offset-2">contact me for evaluation access</a>.
+          </p>
+        )}
       </div>
     </>
   );
