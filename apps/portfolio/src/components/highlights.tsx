@@ -42,8 +42,8 @@ function GridDemo() {
 
   if (failed) {
     return (
-      <a className="block p-5 underline" href="https://github.com/Rabtx/grid/releases/tag/v0.2.0-beta">
-        Watch the Grid demo on GitHub
+      <a className="block p-5 underline" href="https://github.com/shabirkhan-dev/grid-v1">
+        Explore the original Grid V1 source
       </a>
     );
   }
@@ -69,7 +69,7 @@ function GridDemo() {
       <img src="/projects/cards/grid-board.webp" width={800} height={500} fetchPriority="high" alt="" className="absolute inset-0 size-full object-cover object-top" />
       <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
       <span className="relative flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-medium text-black shadow-lg motion-safe:transition-transform hover-capable:group-hover:scale-105">
-        <Play aria-hidden className="size-4 fill-current" /> Play demo
+        <Play aria-hidden className="size-4 fill-current" /> Play V1 demo
         <span className="font-mono text-xs text-black/65">0:55</span>
       </span>
     </button>
@@ -93,7 +93,7 @@ function FeaturedGrid({ project }: { project: Highlight }) {
       <GridDemo />
       <div className="flex flex-col gap-3.5 px-3 pt-4 pb-3">
         <p className="text-[15px] leading-[22px] text-pretty text-muted">
-          I built a <span className="font-medium text-foreground">Rust runner</span> so agents keep working when you close the browser. It streams edits and test results over WebSockets. Each teammate works in a separate Docker container.
+          Grid brings <span className="font-medium text-foreground">AI teammates, projects and automation</span> into one workspace. The original V1 is public, while the rebuilt V2 is in private alpha.
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <ProjectActions project={project} compact />

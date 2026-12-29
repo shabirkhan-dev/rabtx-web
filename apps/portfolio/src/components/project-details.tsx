@@ -31,7 +31,7 @@ export function ProjectActions({ project, compact = false }: { project: Highligh
           className={`${pill} ${project.live ? "border border-line text-foreground" : "bg-foreground text-background"}`}
         >
           <Github className="size-4" strokeWidth={1.5} />
-          {project.live ? "Source" : "View on GitHub"}
+          {project.id === "grid" ? "V1 source" : project.live ? "Source" : "View on GitHub"}
           <ArrowUpRight className={arrow} strokeWidth={1.5} />
         </a>
       ) : null}

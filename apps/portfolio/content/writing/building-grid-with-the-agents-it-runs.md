@@ -54,12 +54,6 @@ The busiest day, 28 September, had 98 commits. That pace is only safe because ev
 
 Grid is a working development workspace, not yet the startup operating system I want it to become. Deploying, operating and running a business from it are later areas. Agents still need a person to decide what to build and to review what they wrote. Grid is designed around that, not around pretending otherwise.
 
-## Try it
+## Where Grid is now
 
-Grid is open source under MIT or Apache-2.0. On Linux or macOS:
-
-```bash
-curl -fsSL https://grid.rabtx.dev/install.sh | bash
-```
-
-It starts on port 8080 and prints a link that creates your account. The code, the board and every one of those cards are at [github.com/rabtx/grid](https://github.com/rabtx/grid).
+This article describes the original Grid. Its V1 source is available at [github.com/shabirkhan-dev/grid-v1](https://github.com/shabirkhan-dev/grid-v1). The legacy installer is no longer supported. Grid V2 is in private alpha with a rebuilt web and mobile experience. Learn about the current product at [grid.rabtx.dev](https://grid.rabtx.dev).

@@ -21,9 +21,9 @@ export const profile = {
   location: `${city}, Pakistan`,
   availability: "Open to full-time and contract work",
   introduction:
-    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an open-source workspace for developers and AI agents. I’m open to full-time and contract work, remotely or with relocation.`,
+    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an AI workspace for software teams, and Rahl, an education platform for schools and families. I’m open to full-time and contract work, remotely or with relocation.`,
   description:
-    `Senior full-stack engineer in ${city} with 8+ years building TypeScript web and mobile products end to end: React, Next.js, Node.js, NestJS and React Native.`,
+    `Senior full-stack engineer and founder of RabtX in ${city}, Pakistan. Building Grid and Rahl with 8+ years of experience across web, mobile, backend systems and AI agents.`,
 };
 
 export type Highlight = {
@@ -48,8 +48,8 @@ export const highlights: Highlight[] = [
   {
     id: "grid",
     name: "Grid",
-    label: "Workspace for AI coding agents",
-    preview: "Assign work to AI agents and review their changes from your phone.",
+    label: "Model-agnostic AI workspace",
+    preview: "Manage projects, collaborate with AI teammates and review work from desktop or phone.",
     year: "2026",
     isNew: true,
     image: "/projects/grid-board.webp",
@@ -61,21 +61,39 @@ export const highlights: Highlight[] = [
     ],
     about: [
       "I built Grid to keep a task, its code and the agent working on it in one place. You can start a task on your laptop and review the changes on your phone.",
-      "Closing a browser shouldn’t stop a task. I built a Rust runner that stays with the code and streams edits, commands and test results over WebSockets.",
-      "On a shared server, each teammate gets a separate Docker container. Each task gets its own Git worktree so agents can edit the same project without overwriting each other’s changes.",
+      "Grid’s runner stays with the project when you close the browser, streaming agent activity and results. The workspace brings conversations, documents, issues and automation together.",
+      "Grid V1 is public on GitHub. Grid V2 has a rebuilt web and mobile experience and remains in private alpha. The screens and demo here represent the earlier version.",
     ],
     facts: [
       ["Role", "Founder and lead engineer"],
-      ["Stack", "SolidJS, Hono, PostgreSQL, Bun, Rust"],
-      ["Status", "Public beta"],
-      ["License", "MIT / Apache-2.0"],
+      ["Stack", "Next.js, Capacitor, Hono, PostgreSQL, Bun"],
+      ["Status", "V2 · Private alpha"],
+      ["Source", "V1 · Public"],
     ],
-    github: "https://github.com/Rabtx/grid",
+    github: "https://github.com/shabirkhan-dev/grid-v1",
     live: links.grid,
     writeup: {
       title: "How I built Grid with the agents it runs",
       url: "/writing/building-grid-with-the-agents-it-runs",
     },
+  },
+  {
+    id: "school-os",
+    name: "Rahl",
+    label: "School and education platform",
+    preview: "Connect teachers, students and families through school operations and learning.",
+    year: "2025",
+    image: "/projects/school-os.webp",
+    screens: ["/projects/school-os-students.webp"],
+    about: [
+      "Teachers can record attendance and manage homework and assessments. Principals can see attendance across the school from one dashboard.",
+      "Rahl brings school operations and learning together, with dedicated experiences for teachers, parents and students. The screenshots show earlier administration work.",
+    ],
+    facts: [
+      ["Role", "Founder and lead engineer"],
+      ["Stack", "Next.js, Expo, NestJS, PostgreSQL"],
+      ["Status", "In development"],
+    ],
   },
   {
     id: "synone",
@@ -163,28 +181,10 @@ export const highlights: Highlight[] = [
       ["Stack", "Next.js, Expo, NestJS, Bun, Turborepo"],
       ["License", "MIT / Apache-2.0"],
     ],
-    github: "https://github.com/Rabtx/starter",
+    github: "https://github.com/shabirkhan-dev/starter",
     live: "https://starter-two-henna.vercel.app",
   },
-  {
-    id: "school-os",
-    name: "School OS",
-    label: "Attendance and school management",
-    preview: "Manage attendance, homework and student records across schools.",
-    year: "2025",
-    image: "/projects/school-os.webp",
-    screens: ["/projects/school-os-students.webp"],
-    about: [
-      "Teachers can record attendance and manage homework and assessments. Principals can see attendance across the school from one dashboard.",
-      "I built one platform for multiple schools. Each school manages its own student, guardian and staff records.",
-    ],
-    facts: [
-      ["Role", "Author"],
-      ["Stack", "Next.js, Expo, NestJS, PostgreSQL"],
-      ["Status", "In development"],
-    ],
-    github: "https://github.com/Rabtx/school-os",
-  },
+
 ];
 
 export type Job = {
@@ -205,7 +205,7 @@ export const work: Job[] = [
     company: "RabtX",
     logo: "/companies/rabtx.png",
     role: "Founder and Lead Engineer",
-    summary: "Shipped Grid’s public beta in 18 days. Built the web app, API and Rust runner.",
+    summary: "Building Grid, an AI workspace for software teams, and Rahl, an education platform for schools and families.",
     from: "Jul 2025",
     to: "Now",
   },
@@ -288,7 +288,7 @@ export const skills: SkillGroup[] = [
     area: "Backend & data",
     art: "database",
     project: "grid",
-    example: "In Grid, a Rust runner keeps tasks going even after you close the browser. It streams edits and test results over WebSockets.",
+    example: "In Grid, the runner keeps tasks going even after you close the browser. It streams agent activity and results over WebSockets.",
     items: [
       { name: "Node.js", icon: "nodedotjs", hex: "5FA04E" },
       { name: "Rust", icon: "rust" },
