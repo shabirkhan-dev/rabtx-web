@@ -6,7 +6,7 @@ import type { Highlight } from "@/data/profile";
 const images = {
   synone: "/marks/synone-mark.webp",
   studia: "/marks/studia.svg",
-  "school-os": "/marks/school-os-mark.webp",
+  "school-os": "/marks/rahl-mark.webp",
 };
 
 export function ProjectMark({ id }: { id: Highlight["id"] }) {

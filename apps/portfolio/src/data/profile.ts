@@ -21,7 +21,7 @@ export const profile = {
   location: `${city}, Pakistan`,
   availability: "Open to full-time and contract work",
   introduction:
-    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an AI workspace for software teams, and Rahl, an education platform for schools and families. I’m open to full-time and contract work, remotely or with relocation.`,
+    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an AI workspace for software teams, and Rahl, a B2B SaaS platform for schools. I’m open to full-time and contract work, remotely or with relocation.`,
   description:
     `Senior full-stack engineer and founder of RabtX in ${city}, Pakistan. Building Grid and Rahl with 8+ years of experience across web, mobile, backend systems and AI agents.`,
 };
@@ -40,6 +40,8 @@ export type Highlight = {
   about: string[];
   facts: [label: string, value: string][];
   github?: string;
+  /** Historical public source for a private flagship, not its current code. */
+  archiveSource?: string;
   writeup?: { title: string; url: string };
   live?: string;
 };
@@ -48,29 +50,30 @@ export const highlights: Highlight[] = [
   {
     id: "grid",
     name: "Grid",
-    label: "Model-agnostic AI workspace",
-    preview: "Manage projects, collaborate with AI teammates and review work from desktop or phone.",
+    label: "AI workspace and software factory",
+    preview: "A model-agnostic workspace where AI teammates plan, build, review and operate software together.",
     year: "2026",
     isNew: true,
-    image: "/projects/grid-board.webp",
+    image: "/projects/grid-v2-chat.webp",
     screens: [
-      "/projects/grid-thread.webp",
-      "/projects/grid-home.webp",
-      "/projects/grid-pr.webp",
-      "/projects/grid-ship.webp",
+      "/projects/grid-v2-issues.webp",
+      "/projects/grid-v2-autopilot.webp",
+      "/projects/grid-v2-team.webp",
+      "/projects/grid-v2-review.webp",
+      "/projects/grid-v2-pulse.webp",
     ],
     about: [
-      "I built Grid to keep a task, its code and the agent working on it in one place. You can start a task on your laptop and review the changes on your phone.",
-      "Grid’s runner stays with the project when you close the browser, streaming agent activity and results. The workspace brings conversations, documents, issues and automation together.",
-      "Grid V1 is public on GitHub. Grid V2 has a rebuilt web and mobile experience and remains in private alpha. The screens and demo here represent the earlier version.",
+      "Grid is a model-agnostic workspace for software teams. AI teammates work in shared projects with issues, conversational workbenches, documents, rooms and pull request reviews. Users can bring their own supported AI subscriptions.",
+      "I built Grid to coordinate an end-to-end software workflow: assign a task, agree on a plan, execute work with agents, run checks and review results. The runner stays with the project and streams activity; the web and mobile clients keep the work accessible.",
+      "The current Grid is in private alpha. Its rebuilt interface, agent orchestration and permission controls are the focus of this showcase.",
     ],
     facts: [
       ["Role", "Founder and lead engineer"],
       ["Stack", "Next.js, Capacitor, Hono, PostgreSQL, Bun"],
-      ["Status", "V2 · Private alpha"],
-      ["Source", "V1 · Public"],
+      ["Status", "Private alpha"],
+      ["Source", "Available for evaluation on request"],
     ],
-    github: "https://github.com/shabirkhan-dev/grid-v1",
+    archiveSource: "https://github.com/shabirkhan-dev/grid-v1",
     live: links.grid,
     writeup: {
       title: "How I built Grid with the agents it runs",
@@ -80,19 +83,22 @@ export const highlights: Highlight[] = [
   {
     id: "school-os",
     name: "Rahl",
-    label: "School and education platform",
-    preview: "Connect teachers, students and families through school operations and learning.",
+    label: "B2B SaaS for schools",
+    preview: "A connected education platform that helps schools manage daily operations, teaching and student progress.",
     year: "2025",
     image: "/projects/school-os.webp",
     screens: ["/projects/school-os-students.webp"],
     about: [
-      "Teachers can record attendance and manage homework and assessments. Principals can see attendance across the school from one dashboard.",
-      "Rahl brings school operations and learning together, with dedicated experiences for teachers, parents and students. The screenshots show earlier administration work.",
+      "Rahl is a private B2B SaaS product for schools, designed to strengthen the relationship between schools, teachers and families rather than become another administrative ERP.",
+      "Today, the product brings school administration, attendance, class schedules, homework, assessments and student records together. Dedicated teacher, parent and student mobile experiences are in development; the preview shows the administration interface.",
+      "The longer-term vision extends beyond operations: live online courses, school supplies and learning resources, and student portfolios that help young people demonstrate their work and discover opportunities. These are planned capabilities, not shipped features.",
     ],
     facts: [
       ["Role", "Founder and lead engineer"],
       ["Stack", "Next.js, Expo, NestJS, PostgreSQL"],
-      ["Status", "In development"],
+      ["Status", "Private · In development"],
+      ["Market", "Schools and education organisations"],
+      ["Source", "Private"],
     ],
   },
   {
@@ -205,7 +211,7 @@ export const work: Job[] = [
     company: "RabtX",
     logo: "/companies/rabtx.png",
     role: "Founder and Lead Engineer",
-    summary: "Building Grid, an AI workspace for software teams, and Rahl, an education platform for schools and families.",
+    summary: "Building two flagship products: Grid, an agentic software workspace, and Rahl, a B2B SaaS platform for schools.",
     from: "Jul 2025",
     to: "Now",
   },
