@@ -59,8 +59,8 @@ function Intro() {
           I’ve spent <Mark delay={0.7}>8+ years</Mark> building SaaS platforms, mobile apps and developer tools. At Nexora, I led a team of five frontend engineers.
         </p>
         <p>
-          My team at Excelorithm rebuilt the frontend of an HR platform used by{" "}
-          <span className={`${strong} whitespace-nowrap`}>PepsiCo and Intel</span>. <span className="whitespace-nowrap">Key pages</span> load{" "}
+          My team at Excelorithm rebuilt the frontend of BullseyeEngagement, an HR platform used by{" "}
+          <span className={`${strong} whitespace-nowrap`}>PepsiCo, Intel</span> and Emory University. <span className="whitespace-nowrap">Key pages</span> load{" "}
           <Mark delay={0.95}>35% faster</Mark>.
         </p>
         <p>
@@ -72,7 +72,7 @@ function Intro() {
           , an AI workspace for software teams, and <span className={strong}>Rahl</span>, a B2B SaaS platform for schools.
         </p>
         <p className="text-sm leading-5 sm:text-base">
-          Based in <span className={strong}>{profile.location}</span>. Open to remote work or relocation.
+          Based in <span className={strong}>{profile.location} (UTC+5)</span>. Open to remote work or relocation.
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-1.5 min-[375px]:gap-2 [&>:is(a,button)]:max-sm:grow">
@@ -159,7 +159,7 @@ function Work() {
               />
             ) : (
               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-lg font-semibold text-muted">
-                {job.company === "Freelance" ? <BriefcaseBusiness size={19} /> : job.company[0]}
+                {job.company === "Independent" ? <BriefcaseBusiness size={19} /> : job.company[0]}
               </span>
             )}
             <div className="min-w-0 flex-1">
@@ -194,7 +194,7 @@ const personJsonLd = {
   image: `${siteUrl}/avatar.png`,
   email: links.email.replace("mailto:", ""),
   address: { "@type": "PostalAddress", addressLocality: profile.city, addressCountry: "PK" },
-  worksFor: work.filter((job) => job.to === "Now").map((job) => ({ "@type": "Organization", name: job.company, url: job.company === "RabtX" ? links.rabtx : undefined })),
+  worksFor: { "@type": "Organization", name: "RabtX", url: links.rabtx },
   sameAs: [links.github, links.linkedin],
   knowsAbout: skills.flatMap(({ items }) => items.map((skill) => skill.name)),
 };

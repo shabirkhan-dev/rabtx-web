@@ -21,7 +21,7 @@ export const profile = {
   location: `${city}, Pakistan`,
   availability: "Open to full-time and contract work",
   introduction:
-    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. I’ve led a team of five frontend engineers. I led the frontend rebuild of an HR platform used by PepsiCo and Intel, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an AI workspace for software teams, and Rahl, a B2B SaaS platform for schools. I’m open to full-time and contract work, remotely or with relocation.`,
+    `Hi, I’m Shabir Khan, a senior full-stack engineer in ${city}, Pakistan. I’ve spent over eight years building SaaS platforms, mobile apps and developer tools. At Nexora, I led a team of five frontend engineers. At Excelorithm, my team rebuilt BullseyeEngagement, an HR platform used by PepsiCo, Intel and Emory University, making key pages load 35 percent faster. I founded RabtX, where I’m building Grid, an AI workspace for software teams, and Rahl, a B2B SaaS platform for schools. I’m based in Pakistan, UTC plus five, and open to full-time and contract work, remotely or with relocation.`,
   description:
     `Senior full-stack engineer and founder of RabtX in ${city}, Pakistan. Building Grid and Rahl with 8+ years of experience across web, mobile, backend systems and AI agents.`,
 };
@@ -65,11 +65,11 @@ export const highlights: Highlight[] = [
     about: [
       "Grid is a model-agnostic workspace for software teams. AI teammates work in shared projects with issues, conversational workbenches, documents, rooms and pull request reviews. Users can bring their own supported AI subscriptions.",
       "I built Grid to coordinate an end-to-end software workflow: assign a task, agree on a plan, execute work with agents, run checks and review results. The runner stays with the project and streams activity; the web and mobile clients keep the work accessible.",
-      "The current Grid is in private alpha. Its rebuilt interface, agent orchestration and permission controls are the focus of this showcase.",
+      "The original public beta launched in 18 days, as documented in the engineering write-up. The current Grid is in private alpha; its rebuilt interface, agent orchestration and permission controls are the focus of this showcase.",
     ],
     facts: [
-      ["Role", "Founder and lead engineer"],
-      ["Stack", "Next.js, Capacitor, Hono, PostgreSQL, Bun"],
+      ["Role", "RabtX founder and lead engineer · Jul 2025–present"],
+      ["Stack", "Next.js, Capacitor, Hono, Drizzle, PostgreSQL, Bun / TypeScript"],
       ["Status", "Private alpha"],
       ["Source", "Available for evaluation on request"],
     ],
@@ -94,7 +94,7 @@ export const highlights: Highlight[] = [
       "The longer-term vision extends beyond operations: live online courses, school supplies and learning resources, and student portfolios that help young people demonstrate their work and discover opportunities. These are planned capabilities, not shipped features.",
     ],
     facts: [
-      ["Role", "Founder and lead engineer"],
+      ["Role", "RabtX founder and lead engineer · Jul 2025–present"],
       ["Stack", "Next.js, Expo, NestJS, PostgreSQL"],
       ["Status", "Private · In development"],
       ["Market", "Schools and education organisations"],
@@ -205,22 +205,14 @@ export type Job = {
   to: string;
 };
 
-/** Current roles first, then past roles by end date. */
+/** Client and employment roles by end date; independently founded products are in Highlights. */
 export const work: Job[] = [
-  {
-    company: "RabtX",
-    logo: "/companies/rabtx.png",
-    role: "Founder and Lead Engineer",
-    summary: "Building two flagship products: Grid, an agentic software workspace, and Rahl, a B2B SaaS platform for schools.",
-    from: "Jul 2025",
-    to: "Now",
-  },
   {
     company: "Nexora AI",
     role: "Senior Frontend Lead",
     type: "Contract",
     summary: "Led five frontend engineers and redesigned Auspira’s frontend around shared components, cutting duplicate code by over 50%.",
-    from: "Aug",
+    from: "Aug 2026",
     to: "Nov 2026",
   },
   {
@@ -229,30 +221,30 @@ export const work: Job[] = [
     role: "Frontend Engineer, Web and Mobile",
     type: "Part-time",
     summary: "Built the web and mobile apps for an Osaka vehicle exporter. Halved API payloads by returning only the data each screen needed.",
-    from: "2024",
-    to: "2026",
+    from: "May 2024",
+    to: "Jun 2026",
   },
   {
     company: "Excelorithm",
     logo: "/companies/excelorithm.png",
     role: "Lead Frontend Engineer",
-    summary: "Led the frontend rebuild of BullseyeEngagement. Server rendering and caching helped key pages load 35% faster. Redesigning data access cut server load by 20%.",
-    from: "2023",
-    to: "2025",
+    summary: "Led the frontend rebuild of BullseyeEngagement, a US HR platform used by PepsiCo, Intel and Emory University. Server rendering and caching helped key pages load 35% faster. Redesigning data access cut server load by 20%.",
+    from: "May 2023",
+    to: "Jul 2025",
   },
   {
     company: "Revoxai",
     role: "Senior Full-Stack Developer",
     summary: "Connected a Next.js learning platform to AI services through Node.js APIs.",
-    from: "2021",
-    to: "2023",
+    from: "Mar 2021",
+    to: "May 2023",
   },
   {
-    company: "Freelance",
+    company: "Independent",
     role: "Software Developer",
-    summary: "Built web and mobile apps for direct clients and customers on Fiverr.",
-    from: "2018",
-    to: "2021",
+    summary: "Built web and mobile applications for freelance and direct client engagements.",
+    from: "Feb 2018",
+    to: "Jan 2021",
   },
 ];
 
